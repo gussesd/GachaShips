@@ -43,7 +43,7 @@ jobs:
 
       - name: Build static site
         env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_BASE_PATH: './'
           VITE_ENABLE_GAME_WOWS: 'true'
           VITE_INCLUDE_EDITOR: 'false'
         run: npm run build
