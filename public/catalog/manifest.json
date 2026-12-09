@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T09:35:28.688Z",
+  "totalExternalCards": 33756,
+  "localWebpBudgetMB": 600,
+  "localWebpCount": 4602,
+  "remoteCdnCount": 29154,
+  "shards": [
+    {
+      "id": "history-000",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-000.json",
+      "count": 2500,
+      "rarityCounts": [
+        0,
+        0,
+        0,
+        2196,
+        304
+      ]
+    },
+    {
+      "id": "history-001",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-001.json",
+      "count": 2500,
+      "rarityCounts": [
+        0,
+        0,
+        2372,
+        128,
+        0
+      ]
+    },
+    {
+      "id": "history-002",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-002.json",
+      "count": 2500,
+      "rarityCounts": [
+        0,
+        0,
+        2500,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "history-003",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-003.json",
+      "count": 2500,
+      "rarityCounts": [
+        0,
+        0,
+        2500,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "history-004",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-004.json",
+      "count": 2500,
+      "rarityCounts": [
+        0,
+        1028,
+        1472,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "history-005",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-005.json",
+      "count": 2500,
+      "rarityCounts": [
+        0,
+        2500,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "history-006",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-006.json",
+      "count": 2500,
+      "rarityCounts": [
+        0,
+        2500,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "history-007",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-007.json",
+      "count": 2500,
+      "rarityCounts": [
+        0,
+        2500,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "history-008",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-008.json",
+      "count": 2500,
+      "rarityCounts": [
+        0,
+        2500,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "history-009",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-009.json",
+      "count": 2500,
+      "rarityCounts": [
+        2096,
+        404,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "history-010",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-010.json",
+      "count": 2500,
+      "rarityCounts": [
+        2500,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "history-011",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-011.json",
+      "count": 2500,
+      "rarityCounts": [
+        2500,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "history-012",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-012.json",
+      "count": 2500,
+      "rarityCounts": [
+        2500,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "history-013",
+      "moduleId": "history-core",
+      "file": "catalog/shards/history-013.json",
+      "count": 1256,
+      "rarityCounts": [
+        1256,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
