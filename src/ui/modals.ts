@@ -124,6 +124,15 @@ export class ModalHost {
       })
       .join('');
 
+    const totalCards = engine.getTotalCatalogCount();
+    const storageBackend = engine.getStorageBackendName();
+    const storageLabel =
+      storageBackend === 'indexeddb+local'
+        ? 'IndexedDB + localStorage 双层持久化'
+        : storageBackend === 'indexeddb'
+          ? 'IndexedDB 大容量模式（突破 5MB 上限）'
+          : 'localStorage 本地持久化';
+
     const body = this.openBox(
       '关于与内容模块',
       `
@@ -134,6 +143,14 @@ export class ModalHost {
             减弱动效：${save.settings.reducedMotion ? '开' : '关'}
           </button>
           <a href="./editor.html" class="modal-pill">本地配卡预览器 ↗</a>
+        </div>
+        <div class="modal-paper-card">
+          <h3>百万级图鉴底座状态</h3>
+          <p>
+            当前已加载档案：<strong>${totalCards.toLocaleString()}</strong> 张（分片按需流式加载 + O(1) 索引）<br/>
+            存档引擎：<strong>${storageLabel}</strong><br/>
+            图像策略：<strong>600 MB 稀有度优先本地 WebP</strong> + 多 Wiki / Wikimedia CDN + 本地 SVG 剪影兜底
+          </p>
         </div>
         ${rows}
       `,

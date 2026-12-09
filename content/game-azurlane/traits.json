@@ -1,0 +1,72 @@
+[
+  {
+    "id": "al:trait:barrage",
+    "name": "全弹发射",
+    "tier": 1,
+    "description": "主炮累计攻击触发专属弹幕覆盖海面",
+    "scoreBonus": 3
+  },
+  {
+    "id": "al:trait:airstrike",
+    "name": "航空强袭",
+    "tier": 3,
+    "description": "舰载机编队起飞实施高爆鱼雷与轰炸打击",
+    "scoreBonus": 5
+  },
+  {
+    "id": "al:trait:lucky_e",
+    "name": "Lucky E · 传奇闪避",
+    "tier": 4,
+    "description": "空袭触发双倍伤害并进入短暂无敌规避状态",
+    "scoreBonus": 8
+  },
+  {
+    "id": "al:trait:torp_burst",
+    "name": "雷击齐射",
+    "tier": 2,
+    "description": "高雷装贴脸齐射鱼雷制造瞬间爆发",
+    "scoreBonus": 4
+  },
+  {
+    "id": "al:trait:vanguard_shield",
+    "name": "前锋防空护盾",
+    "tier": 2,
+    "description": "先锋编队展开护盾并提升全队防空拦截效率",
+    "scoreBonus": 4
+  },
+  {
+    "id": "al:trait:retrofit",
+    "name": "近代化改造",
+    "tier": 2,
+    "description": "通过改造解锁全新技能与属性跃升",
+    "scoreBonus": 4
+  },
+  {
+    "id": "al:trait:pr_research",
+    "name": "科研开发计划",
+    "tier": 3,
+    "description": "军部科研室开发的特别计划舰，满破后战力惊人",
+    "scoreBonus": 6
+  },
+  {
+    "id": "al:trait:meta_sync",
+    "name": "余烬同步",
+    "tier": 3,
+    "description": "来自平行时间线的 META 化舰船，拥有独特黑化弹幕",
+    "scoreBonus": 6
+  },
+  {
+    "id": "al:trait:fleet_buff",
+    "name": "阵营旗舰光环",
+    "tier": 4,
+    "description": "担任旗舰时大幅强化同阵营舰娘炮击、装填与防空",
+    "scoreBonus": 7
+  },
+  {
+    "id": "al:trait:sub_wolfpack",
+    "name": "水下狼群",
+    "tier": 2,
+    "description": "潜艇编队潜航突袭，对主力舰造成高额雷击伤害",
+    "scoreBonus": 4
+  }
+]

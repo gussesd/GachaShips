@@ -1,0 +1,37 @@
+[
+  {
+    "id": "leg:syn:myth_pantheon",
+    "name": "传奇 · 神话与史诗之舟",
+    "description": "收录 5 艘神话、传说或文学名船",
+    "requirement": { "type": "tag_count", "tag": "leg:myth_ship", "count": 5 },
+    "rewardExp": 4
+  },
+  {
+    "id": "leg:syn:ghost_fleet",
+    "name": "传奇 · 迷雾幽灵舰队",
+    "description": "收录 3 艘幽灵船或神秘失踪船只",
+    "requirement": { "type": "tag_count", "tag": "leg:ghost_ship", "count": 3 },
+    "rewardExp": 3
+  },
+  {
+    "id": "leg:syn:pirate_golden_age",
+    "name": "传奇 · 海盗黄金时代",
+    "description": "收录 5 名历史上赫赫有名的海盗或私掠船长",
+    "requirement": { "type": "tag_count", "tag": "leg:pirate", "count": 5 },
+    "rewardExp": 4
+  },
+  {
+    "id": "leg:syn:age_of_discovery",
+    "name": "传奇 · 地理大发现先驱",
+    "description": "收录 5 名大航海探险家与极地航海家",
+    "requirement": { "type": "tag_count", "tag": "leg:explorer", "count": 5 },
+    "rewardExp": 4
+  },
+  {
+    "id": "leg:syn:seven_seas_legend",
+    "name": "传奇 · 七海传说收集者",
+    "description": "在「神话名船与大航海传奇」模块累计收录 15 张卡牌",
+    "requirement": { "type": "tag_count", "tag": "mod:legend-voyage", "count": 15 },
+    "rewardExp": 5
+  }
+]

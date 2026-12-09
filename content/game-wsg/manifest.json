@@ -1,0 +1,13 @@
+{
+  "id": "game-wsg",
+  "name": "战舰少女R 专题 (舰R)",
+  "version": "0.4.0",
+  "kind": "game_extension",
+  "description": "《战舰少女R (Warship Girls R / 舰R)》全港区舰娘收藏模块：涵盖中、美、英、日、德、苏、法、意与欧洲各国舰娘立绘与技能，支持与史实原型战舰跨模块对照。",
+  "defaultEnabled": true,
+  "badge": {
+    "label": "舰R",
+    "color": "#7c3aed"
+  },
+  "licenseNotice": "本模块为非商业粉丝向收藏展示。《战舰少女R (Warship Girls R)》角色立绘、名称与设定版权归幻萌网络 (Moefantasy) 所有。数据与立绘整理自玩家自由编辑的舰R百科 (zjsnrwiki.com)，可在「关于与模块」中随时一键停用。"
+}

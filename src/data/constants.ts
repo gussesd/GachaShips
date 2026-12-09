@@ -135,6 +135,8 @@ export const PACK_SHELVES: Record<PackShelf, string> = {
   faction: '海军阵营',
   category: '品类专包',
   game: '游戏专题模块',
+  legend: '神话与大航海传奇',
+  cinema: '银幕航海影史',
   rare: '稀有臻品',
 };
 

@@ -1,0 +1,13 @@
+{
+  "id": "game-kancolle",
+  "name": "舰队Collection 专题 (舰C)",
+  "version": "0.4.0",
+  "kind": "game_extension",
+  "description": "《舰队Collection (KanColle / 舰C)》镇守府舰娘收藏模块：涵盖日本联合舰队与美、英、德、意、苏、法、欧洲海外舰娘，支持与史实原型战舰双向对照。",
+  "defaultEnabled": true,
+  "badge": {
+    "label": "舰C",
+    "color": "#dc2626"
+  },
+  "licenseNotice": "本模块为非商业粉丝向收藏展示。《舰队Collection (艦隊これくしょん -艦これ-)》角色立绘、名称与设定版权归 DMM GAMES / C2机关 / KADOKAWA 所有。数据整理自公开社区 KCWiki / en.kancollewiki.net，可在「关于与模块」中随时一键停用。"
+}

@@ -126,7 +126,13 @@ function escapeHtml(text: string): string {
 
 const BINDER_PAGE_SIZE = 20;
 
-export function mountAppUI(root: HTMLElement, engine: GachaEngine): void {
+export interface AppUIHandle {
+  setCatalogSyncStatus(text: string | null): void;
+  onCatalogUpdated(): void;
+  onSaveHydrated(): void;
+}
+
+export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle {
   const sound = new SoundEngine();
   sound.setEnabled(engine.getSave().settings.soundEnabled);
 
@@ -146,6 +152,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): void {
 
   root.innerHTML = `
     <header class="topbar" id="topBar"></header>
+    <div id="catalogSyncPill" class="catalog-sync-pill" hidden aria-live="polite"></div>
     <main id="mainView"></main>
     <footer id="sharedDock" class="shared-dock"></footer>
     <div id="modalRoot"></div>
@@ -153,6 +160,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): void {
   `;
 
   const topBar = root.querySelector<HTMLElement>('#topBar')!;
+  const catalogSyncPill = root.querySelector<HTMLElement>('#catalogSyncPill')!;
   const mainView = root.querySelector<HTMLElement>('#mainView')!;
   const sharedDock = root.querySelector<HTMLElement>('#sharedDock')!;
   const modalRoot = root.querySelector<HTMLElement>('#modalRoot')!;
@@ -1721,35 +1729,53 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): void {
 
   function renderMarketView(): void {
     const packs = engine.getAvailablePacks();
-    const shelves: PackShelf[] = ['featured', 'faction', 'game', 'era', 'category', 'rare'];
+    const shelves: PackShelf[] = ['featured', 'faction', 'legend', 'cinema', 'game', 'era', 'category', 'rare'];
+
+    const renderOffers = (list: PackDefinition[]) =>
+      list
+        .map((p) => {
+          const count = engine.getPackCount(p.id);
+          const poolCount = engine.getPackCardCount(p.id);
+          const theme = shelfThemeForFoil(p.foilStyle);
+          const thumb = getPackThumbDataUrl(p);
+          return `
+            <div class="offer ${theme}">
+              <button type="button" class="offer-pack" data-go-open="${p.id}" title="点击切换至该卡包并开包">
+                <img src="${thumb}" alt="${escapeHtml(p.name)}" />
+                <i class="offer-shine" aria-hidden="true"></i>
+              </button>
+              <div class="offer-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
+              <div class="offer-sub">持有 ${count} · 池${poolCount}</div>
+              <button type="button" class="claim" data-claim-pack="${p.id}">领取 +3</button>
+            </div>
+          `;
+        })
+        .join('');
 
     const groupsHtml = shelves
       .map((shelf) => {
         const list = packs.filter((p) => p.shelf === shelf);
         if (list.length === 0) return '';
-        const offersHtml = list
-          .map((p) => {
-            const count = engine.getPackCount(p.id);
-            const poolCount = engine.getPackCardCount(p.id);
-            const theme = shelfThemeForFoil(p.foilStyle);
-            const thumb = getPackThumbDataUrl(p);
-            return `
-              <div class="offer ${theme}">
-                <button type="button" class="offer-pack" data-go-open="${p.id}" title="点击切换至该卡包并开包">
-                  <img src="${thumb}" alt="${escapeHtml(p.name)}" />
-                  <i class="offer-shine" aria-hidden="true"></i>
-                </button>
-                <div class="offer-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
-                <div class="offer-sub">持有 ${count} · 池${poolCount}</div>
-                <button type="button" class="claim" data-claim-pack="${p.id}">领取 +3</button>
-              </div>
-            `;
-          })
-          .join('');
-
+        if (shelf === 'game') {
+          const byMod = new Map<string, PackDefinition[]>();
+          for (const p of list) {
+            const arr = byMod.get(p.moduleId) ?? [];
+            arr.push(p);
+            byMod.set(p.moduleId, arr);
+          }
+          const manifests = new Map(engine.getAllManifests().map((m) => [m.id, m.name]));
+          return Array.from(byMod.entries())
+            .map(
+              ([modId, modPacks]) => `
+                <div class="market-group">${escapeHtml(manifests.get(modId) ?? PACK_SHELVES[shelf])}<span>${modPacks.length} 款</span></div>
+                <div class="market-row">${renderOffers(modPacks)}</div>
+              `,
+            )
+            .join('');
+        }
         return `
           <div class="market-group">${PACK_SHELVES[shelf]}<span>${list.length} 款</span></div>
-          <div class="market-row">${offersHtml}</div>
+          <div class="market-row">${renderOffers(list)}</div>
         `;
       })
       .join('');
@@ -1861,7 +1887,10 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): void {
       pagerHost.innerHTML = `
         <button type="button" id="pagerFirst" ${binderPage <= 0 ? 'disabled' : ''} aria-label="首页">«</button>
         <button type="button" id="pagerPrev" ${binderPage <= 0 ? 'disabled' : ''} aria-label="上一页">${icon('back')}</button>
-        <span class="notranslate" translate="no"><b>${binderPage + 1}</b> / ${totalPages} · ${filtered.length}张</span>
+        <span class="pager-jump-wrap notranslate" translate="no">
+          <input type="number" id="pagerJump" class="pager-jump-input" min="1" max="${totalPages}" value="${binderPage + 1}" aria-label="跳转页码" />
+          / ${totalPages} · ${filtered.length.toLocaleString()}张
+        </span>
         <button type="button" id="pagerNext" ${binderPage >= totalPages - 1 ? 'disabled' : ''} aria-label="下一页">${icon('arrow')}</button>
         <button type="button" id="pagerLast" ${binderPage >= totalPages - 1 ? 'disabled' : ''} aria-label="末页">»</button>
       `;
@@ -1876,6 +1905,17 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): void {
       pagerHost.querySelector('#pagerPrev')?.addEventListener('click', () => goPage(binderPage - 1));
       pagerHost.querySelector('#pagerNext')?.addEventListener('click', () => goPage(binderPage + 1));
       pagerHost.querySelector('#pagerLast')?.addEventListener('click', () => goPage(totalPages - 1));
+      const jumpInput = pagerHost.querySelector<HTMLInputElement>('#pagerJump');
+      jumpInput?.addEventListener('change', () => {
+        const parsed = parseInt(jumpInput.value, 10);
+        if (!Number.isNaN(parsed)) goPage(parsed - 1);
+      });
+      jumpInput?.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') {
+          const parsed = parseInt(jumpInput.value, 10);
+          if (!Number.isNaN(parsed)) goPage(parsed - 1);
+        }
+      });
     }
   }
 
@@ -2017,10 +2057,14 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): void {
         renderBinderView();
       });
 
+      let searchDebounce = 0;
       mainView.querySelector<HTMLInputElement>('#fSearch')?.addEventListener('input', (e) => {
         binderFilter.search = (e.target as HTMLInputElement).value;
         binderPage = 0;
-        renderBinderCardsArea();
+        window.clearTimeout(searchDebounce);
+        searchDebounce = window.setTimeout(() => {
+          renderBinderCardsArea();
+        }, 120);
       });
 
       renderBinderCardsArea();
@@ -2143,4 +2187,37 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): void {
   );
 
   renderAll();
+
+  return {
+    setCatalogSyncStatus(text: string | null): void {
+      if (!text) {
+        catalogSyncPill.hidden = true;
+        catalogSyncPill.textContent = '';
+      } else {
+        catalogSyncPill.textContent = text;
+        catalogSyncPill.hidden = false;
+      }
+    },
+    onCatalogUpdated(): void {
+      if (activeTab === 'binder') {
+        const stats = engine.getCollectionStats();
+        const subEl = mainView.querySelector<HTMLElement>('#binderView > p');
+        if (subEl) {
+          subEl.textContent = `已收录 ${stats.ownedCards.toLocaleString()} / ${stats.totalCards.toLocaleString()} · 舰船 ${stats.byCategory.ship.owned}/${stats.byCategory.ship.total.toLocaleString()} · 装备 ${stats.byCategory.equipment.owned}/${stats.byCategory.equipment.total.toLocaleString()} · 人物 ${stats.byCategory.figure.owned}/${stats.byCategory.figure.total.toLocaleString()} · 战役 ${stats.byCategory.battle.owned}/${stats.byCategory.battle.total.toLocaleString()}`;
+        }
+        if (binderSubTab !== 'synergies') {
+          renderBinderCardsArea();
+        }
+      } else if (activeTab === 'market') {
+        renderMarketView();
+      }
+    },
+    onSaveHydrated(): void {
+      sound.setEnabled(engine.getSave().settings.soundEnabled);
+      fx.setReducedMotion(engine.getSave().settings.reducedMotion);
+      if (activeTab !== 'reveal') {
+        renderAll();
+      }
+    },
+  };
 }

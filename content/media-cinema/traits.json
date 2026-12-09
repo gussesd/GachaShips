@@ -1,0 +1,58 @@
+[
+  {
+    "id": "cin:trait:silver_classic",
+    "name": "影史不朽经典",
+    "tier": 4,
+    "description": "载入世界电影史册的现象级航海巨制，跨越世代的集体记忆",
+    "scoreBonus": 8
+  },
+  {
+    "id": "cin:trait:naval_epic",
+    "name": "巨舰海战史诗",
+    "tier": 3,
+    "description": "全景还原大舰巨炮、航母决战或护航血战的震撼海上交锋",
+    "scoreBonus": 6
+  },
+  {
+    "id": "cin:trait:sub_tension",
+    "name": "深海潜艇窒息张力",
+    "tier": 3,
+    "description": "声呐滴答、深水炸弹与密闭铁棺构筑的极致心理悬疑",
+    "scoreBonus": 6
+  },
+  {
+    "id": "cin:trait:pirate_swag",
+    "name": "加勒比海盗传奇",
+    "tier": 3,
+    "description": "风帆接舷、藏宝海图与奇幻诅咒交织的浪漫冒险",
+    "scoreBonus": 5
+  },
+  {
+    "id": "cin:trait:ocean_disaster",
+    "name": "怒海求生与人性光辉",
+    "tier": 3,
+    "description": "直面冰山、飓风与海难绝境，刻画惊心动魄的生死考验",
+    "scoreBonus": 5
+  },
+  {
+    "id": "cin:trait:poetic_sea",
+    "name": "海洋诗意与孤舟哲思",
+    "tier": 2,
+    "description": "以无垠大洋映照孤独、自由与命运，余韵绵长",
+    "scoreBonus": 4
+  },
+  {
+    "id": "cin:trait:true_story",
+    "name": "真实海难/战史改编",
+    "tier": 2,
+    "description": "取材于真实历史战役、沉船或远洋营救事件",
+    "scoreBonus": 4
+  },
+  {
+    "id": "cin:trait:oscar_craft",
+    "name": "顶级视听与特效工艺",
+    "tier": 3,
+    "description": "实景造船、水下摄影与配乐荣获重要电影奖项肯定",
+    "scoreBonus": 5
+  }
+]

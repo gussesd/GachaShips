@@ -3544,3 +3544,43 @@ h1 .number {
   from { opacity: 0; transform: scale(.55) rotate(-4deg); }
   to { opacity: 1; transform: none; }
 }
+
+.catalog-sync-pill {
+  margin: 0 auto 6px;
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: #4b4266;
+  background: rgba(255, 253, 249, .86);
+  border: 1px solid rgba(114, 96, 158, .22);
+  box-shadow: 0 2px 6px rgba(34, 24, 58, .06);
+  width: fit-content;
+}
+
+.pager-jump-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pager-jump-input {
+  width: 52px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(55, 45, 82, .22);
+  background: #fffdf8;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 750;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+
+.pager-jump-input::-webkit-inner-spin-button,
+.pager-jump-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

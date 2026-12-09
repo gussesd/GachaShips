@@ -24,11 +24,14 @@ export function renderCardMediaHtml(
   const usePhoto = visualMode === 'auto' && Boolean(card.media.imagePath);
   const imgUrl = usePhoto && card.media.imagePath ? resolveAssetUrl(card.media.imagePath) : '';
 
-  const isGame = card.moduleId === 'game-wows';
+  const isGame = card.moduleId.startsWith('game-');
   const gameTier = card.category === 'ship' && card.detail.gameMeta ? toRomanTier(card.detail.gameMeta.tier) : '';
-  const serialText = isGame
-    ? `WoWS · ${gameTier}级`
-    : `${moduleBadge.label} · ${formatYear(card.yearStart)} · ${faction.short}`;
+  const serialText =
+    card.moduleId === 'game-wows'
+      ? `WoWS · ${gameTier}级`
+      : isGame
+        ? `${moduleBadge.label} · ${faction.short}`
+        : `${moduleBadge.label} · ${formatYear(card.yearStart)} · ${faction.short}`;
 
   if (variant === 'tile') {
     return `
@@ -40,12 +43,12 @@ export function renderCardMediaHtml(
         </div>
         ${
           usePhoto && !isGame
-            ? `<img class="media-photo-blur" src="${imgUrl}" alt="" aria-hidden="true" loading="lazy" draggable="false" />`
+            ? `<img class="media-photo-blur" src="${imgUrl}" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" />`
             : ''
         }
         ${
           usePhoto
-            ? `<img class="media-photo-img" src="${imgUrl}" alt="${card.name}" loading="lazy" draggable="false"
+            ? `<img class="media-photo-img" src="${imgUrl}" alt="${card.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"
                  onerror="const box=this.closest('.card-media');box?.classList.remove('mode-photo');box?.classList.add('mode-silhouette');box?.querySelector('.media-photo-blur')?.remove();this.remove();" />`
             : ''
         }
@@ -68,7 +71,7 @@ export function renderCardMediaHtml(
 
       ${
         usePhoto
-          ? `<img class="media-photo-img" src="${imgUrl}" alt="${card.name}" loading="lazy" draggable="false"
+          ? `<img class="media-photo-img" src="${imgUrl}" alt="${card.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false"
                onerror="this.closest('.card-media')?.classList.remove('mode-photo');this.closest('.card-media')?.classList.add('mode-silhouette');this.remove();" />`
           : ''
       }

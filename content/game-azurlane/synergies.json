@@ -1,0 +1,44 @@
+[
+  {
+    "id": "al:syn:eagle_union",
+    "name": "碧蓝 · 白鹰主力编队",
+    "description": "收录 6 名碧蓝航线白鹰阵营舰娘",
+    "requirement": { "type": "tag_count", "tag": "al:faction:us", "count": 6 },
+    "rewardExp": 3
+  },
+  {
+    "id": "al:syn:royal_navy",
+    "name": "碧蓝 · 皇家女王与女仆队",
+    "description": "收录 6 名碧蓝航线皇家阵营舰娘",
+    "requirement": { "type": "tag_count", "tag": "al:faction:uk", "count": 6 },
+    "rewardExp": 3
+  },
+  {
+    "id": "al:syn:sakura_empire",
+    "name": "碧蓝 · 重樱联合舰队",
+    "description": "收录 6 名碧蓝航线重樱阵营舰娘",
+    "requirement": { "type": "tag_count", "tag": "al:faction:jp", "count": 6 },
+    "rewardExp": 3
+  },
+  {
+    "id": "al:syn:iron_blood",
+    "name": "碧蓝 · 铁血钢铁之翼",
+    "description": "收录 5 名碧蓝航线铁血阵营舰娘",
+    "requirement": { "type": "tag_count", "tag": "al:faction:de", "count": 5 },
+    "rewardExp": 3
+  },
+  {
+    "id": "al:syn:dragon_empery",
+    "name": "碧蓝 · 东煌海天",
+    "description": "收录 3 名碧蓝航线东煌阵营舰娘",
+    "requirement": { "type": "tag_count", "tag": "al:faction:cn", "count": 3 },
+    "rewardExp": 3
+  },
+  {
+    "id": "al:syn:meta_embers",
+    "name": "碧蓝 · 余烬航迹",
+    "description": "收录 3 名碧蓝航线 META / 特型联动角色",
+    "requirement": { "type": "tag_count", "tag": "al:special", "count": 3 },
+    "rewardExp": 4
+  }
+]

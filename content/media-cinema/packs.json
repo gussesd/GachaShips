@@ -1,0 +1,46 @@
+[
+  {
+    "id": "cin:pack:all",
+    "moduleId": "media-cinema",
+    "name": "银幕航海影史综合包",
+    "subtitle": "Maritime Cinema All · 5张",
+    "shelf": "cinema",
+    "cardsPerPack": 5,
+    "foilStyle": "prismatic",
+    "emblemId": "medal",
+    "filter": { "moduleIds": ["media-cinema"] }
+  },
+  {
+    "id": "cin:pack:naval_war",
+    "moduleId": "media-cinema",
+    "name": "海战与潜艇大片包",
+    "subtitle": "Naval War & Submarine Films · 3张",
+    "shelf": "cinema",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "turret",
+    "filter": { "moduleIds": ["media-cinema"], "tagsAny": ["cin:naval_war"] }
+  },
+  {
+    "id": "cin:pack:pirate",
+    "moduleId": "media-cinema",
+    "name": "海盗与奇幻航海电影包",
+    "subtitle": "Pirate & Adventure Films · 3张",
+    "shelf": "cinema",
+    "cardsPerPack": 3,
+    "foilStyle": "gold",
+    "emblemId": "swords",
+    "filter": { "moduleIds": ["media-cinema"], "tagsAny": ["cin:pirate"] }
+  },
+  {
+    "id": "cin:pack:voyage",
+    "moduleId": "media-cinema",
+    "name": "远洋史诗与海难电影包",
+    "subtitle": "Ocean Epics & Shipwrecks · 3张",
+    "shelf": "cinema",
+    "cardsPerPack": 3,
+    "foilStyle": "cobalt",
+    "emblemId": "sail",
+    "filter": { "moduleIds": ["media-cinema"], "tagsAny": ["cin:voyage"] }
+  }
+]

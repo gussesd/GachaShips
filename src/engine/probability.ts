@@ -123,6 +123,31 @@ export function filterPackCards(pack: PackDefinition, allCards: readonly NavalCa
   });
 }
 
+export function buildRarityBuckets(pool: readonly NavalCard[]): NavalCard[][] {
+  const buckets: NavalCard[][] = [[], [], [], [], []];
+  for (let i = 0; i < pool.length; i++) {
+    const c = pool[i];
+    buckets[c.rarity]?.push(c);
+  }
+  return buckets;
+}
+
+function selectBucketFromBuckets(
+  buckets: readonly (readonly NavalCard[])[],
+  targetTier: RarityTier,
+): readonly NavalCard[] {
+  if (buckets[targetTier]?.length) return buckets[targetTier];
+  for (let d = 1; d <= 4; d++) {
+    const lower = targetTier - d;
+    if (lower >= 0 && buckets[lower]?.length) return buckets[lower];
+  }
+  for (let d = 1; d <= 4; d++) {
+    const higher = targetTier + d;
+    if (higher <= 4 && buckets[higher]?.length) return buckets[higher];
+  }
+  return [];
+}
+
 function selectBucketWithFallback(pool: readonly NavalCard[], targetTier: RarityTier): NavalCard[] {
   const exact = pool.filter((c) => c.rarity === targetTier);
   if (exact.length > 0) return exact;
@@ -151,35 +176,68 @@ export function pickSnapshotIndex(card: NavalCard, rng: () => number = Math.rand
   return rollWeightedIndex(weights, rng);
 }
 
+function pickCardWithAntiDup(
+  candidates: readonly NavalCard[],
+  collection: Readonly<Record<string, CollectionEntry>>,
+  rng: () => number,
+): NavalCard {
+  const n = candidates.length;
+  if (n <= 1) return candidates[0];
+
+  // O(1) exact rejection sampling for large pools (257 .. 1,000,000+ cards).
+  // Every weight is in [0.25, 1.0], so expected attempts <= 4 with exact anti-dup distribution.
+  if (n > 256) {
+    for (let attempt = 0; attempt < 32; attempt++) {
+      const idx = Math.min(n - 1, Math.floor(rng() * n));
+      const card = candidates[idx];
+      const count = collection[card.id]?.count ?? 0;
+      const w = count <= 0 ? 1.0 : Math.max(0.25, Math.pow(0.55, count));
+      if (w >= 1.0 || rng() < w) {
+        return card;
+      }
+    }
+    return candidates[Math.min(n - 1, Math.floor(rng() * n))];
+  }
+
+  // Exact deterministic scan for small pools (preserves seeded test determinism)
+  const weights = candidates.map((card) => {
+    const count = collection[card.id]?.count ?? 0;
+    if (count <= 0) return 1.0;
+    return Math.max(0.25, Math.pow(0.55, count));
+  });
+  return candidates[rollWeightedIndex(weights, rng)];
+}
+
 export function pickCardInPack(
   pack: PackDefinition,
   targetTier: RarityTier,
   packPool: readonly NavalCard[],
   collection: Readonly<Record<string, CollectionEntry>>,
   rng: () => number = Math.random,
+  precomputedBuckets?: readonly (readonly NavalCard[])[],
 ): { card: NavalCard; snapshotIndex: number } {
-  const bucket = selectBucketWithFallback(packPool, targetTier);
+  const bucket = precomputedBuckets
+    ? selectBucketFromBuckets(precomputedBuckets, targetTier)
+    : selectBucketWithFallback(packPool, targetTier);
 
   // If pack defines categoryRatio, pick category first among categories present in bucket
-  let candidates = bucket;
+  let candidates: readonly NavalCard[] = bucket.length > 0 ? bucket : packPool;
   if (pack.categoryRatio) {
-    const presentCats = Array.from(new Set(bucket.map((c) => c.category)));
+    const presentSet = new Set<NavalCard['category']>();
+    for (let i = 0; i < candidates.length; i++) {
+      presentSet.add(candidates[i].category);
+      if (presentSet.size === 4) break;
+    }
+    const presentCats = Array.from(presentSet);
     if (presentCats.length > 1) {
       const catWeights = presentCats.map((cat) => pack.categoryRatio?.[cat] ?? 0.1);
       const chosenCat = presentCats[rollWeightedIndex(catWeights, rng)];
-      const filtered = bucket.filter((c) => c.category === chosenCat);
+      const filtered = candidates.filter((c) => c.category === chosenCat);
       if (filtered.length > 0) candidates = filtered;
     }
   }
 
-  // Anti-duplicate soft decay weight: max(0.25, 0.55 ^ count)
-  const weights = candidates.map((card) => {
-    const count = collection[card.id]?.count ?? 0;
-    if (count <= 0) return 1.0;
-    return Math.max(0.25, Math.pow(0.55, count));
-  });
-
-  const chosen = candidates[rollWeightedIndex(weights, rng)];
+  const chosen = pickCardWithAntiDup(candidates, collection, rng);
   const snapshotIndex = pickSnapshotIndex(chosen, rng);
   return { card: chosen, snapshotIndex };
 }

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "leg:trait:myth_hull",
+    "name": "神话不朽船体",
+    "tier": 4,
+    "description": "承载创世神话与史诗传说的非凡舟楫，超越凡俗钢铁的象征力量",
+    "scoreBonus": 8
+  },
+  {
+    "id": "leg:trait:ghost_mist",
+    "name": "幽灵迷雾航迹",
+    "tier": 3,
+    "description": "出没于风暴与浓雾间的神秘船影，令无数水手敬畏传颂",
+    "scoreBonus": 6
+  },
+  {
+    "id": "leg:trait:literary_icon",
+    "name": "文学经典意象",
+    "tier": 3,
+    "description": "出自世界经典航海名著的标志性船只，启迪数代人的海洋想象",
+    "scoreBonus": 5
+  },
+  {
+    "id": "leg:trait:jolly_roger",
+    "name": "黑旗劫掠威慑",
+    "tier": 3,
+    "description": "升起骷髅黑旗即令商船望风而降，称霸大航海黄金海盗时代",
+    "scoreBonus": 5
+  },
+  {
+    "id": "leg:trait:privateer_letter",
+    "name": "皇家私掠特许状",
+    "tier": 2,
+    "description": "奉王室密令破交劫掠敌国宝船舰队，游走于英雄与海盗之间",
+    "scoreBonus": 4
+  },
+  {
+    "id": "leg:trait:circumnavigate",
+    "name": "环球航行壮举",
+    "tier": 4,
+    "description": "跨越未知大洋、开辟全新航路与地理大发现的航海先驱",
+    "scoreBonus": 8
+  },
+  {
+    "id": "leg:trait:polar_pioneer",
+    "name": "极地冰海拓荒",
+    "tier": 3,
+    "description": "直面南北极浮冰与极夜风暴，突破人类远洋探索极限",
+    "scoreBonus": 6
+  },
+  {
+    "id": "leg:trait:compass_chart",
+    "name": "星象海图测绘",
+    "tier": 2,
+    "description": "以六分仪与航海日志绘制新世界海岸线，改写世界地图",
+    "scoreBonus": 4
+  }
+]

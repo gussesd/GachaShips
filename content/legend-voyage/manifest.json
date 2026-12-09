@@ -1,0 +1,13 @@
+{
+  "id": "legend-voyage",
+  "name": "神话名船与大航海传奇",
+  "version": "0.4.0",
+  "kind": "community_pack",
+  "description": "收录人类神话、传说、经典文学中的传奇名船与幽灵船（诺亚方舟、阿尔戈号、飞翔的荷兰人、鹦鹉螺号、佩科德号、黑珍珠号等），以及历史上赫赫有名的海盗王与大航海探险家。",
+  "defaultEnabled": true,
+  "badge": {
+    "label": "传奇",
+    "color": "#d97706"
+  },
+  "licenseNotice": "本模块人物肖像、古典名画与航海档案素材整理自 Wikimedia Commons（PD/CC 授权）及多语种 Wikipedia 公开条目，仅用于非商业文化科普与收藏展示。"
+}

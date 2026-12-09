@@ -161,7 +161,15 @@ export interface ModuleManifest {
   licenseNotice: string;
 }
 
-export type PackShelf = 'featured' | 'era' | 'faction' | 'category' | 'game' | 'rare';
+export type PackShelf =
+  | 'featured'
+  | 'era'
+  | 'faction'
+  | 'category'
+  | 'game'
+  | 'legend'
+  | 'cinema'
+  | 'rare';
 export type FoilStyle = 'paper' | 'steel' | 'cobalt' | 'amethyst' | 'gold' | 'prismatic';
 
 export interface PackFilter {
@@ -230,6 +238,7 @@ export interface SaveDataV1 {
   settings: {
     visualMode: VisualMode;
     enabledModules: string[];
+    knownModules?: string[];
     soundEnabled: boolean;
     reducedMotion: boolean;
   };

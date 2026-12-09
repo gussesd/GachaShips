@@ -38,7 +38,12 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('content/history-core/')) return 'catalog-history';
+          if (id.includes('content/legend-voyage/')) return 'catalog-legend';
+          if (id.includes('content/media-cinema/')) return 'catalog-cinema';
           if (id.includes('content/game-wows/')) return 'catalog-wows';
+          if (id.includes('content/game-azurlane/')) return 'catalog-azurlane';
+          if (id.includes('content/game-kancolle/')) return 'catalog-kancolle';
+          if (id.includes('content/game-wsg/')) return 'catalog-wsg';
           return undefined;
         },
       },

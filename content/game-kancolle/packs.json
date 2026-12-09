@@ -1,0 +1,79 @@
+[
+  {
+    "id": "kc:pack:all",
+    "moduleId": "game-kancolle",
+    "name": "舰C·镇守府综合建造池",
+    "subtitle": "KanColle All · 5张",
+    "shelf": "game",
+    "cardsPerPack": 5,
+    "foilStyle": "steel",
+    "emblemId": "sun",
+    "filter": { "moduleIds": ["game-kancolle"] }
+  },
+  {
+    "id": "kc:pack:jp",
+    "moduleId": "game-kancolle",
+    "name": "舰C·日本联合舰队包",
+    "subtitle": "KanColle IJN · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "sun",
+    "filter": { "moduleIds": ["game-kancolle"], "factions": ["jp"] }
+  },
+  {
+    "id": "kc:pack:us",
+    "moduleId": "game-kancolle",
+    "name": "舰C·美国海军舰娘包",
+    "subtitle": "KanColle USN · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "cobalt",
+    "emblemId": "star",
+    "filter": { "moduleIds": ["game-kancolle"], "factions": ["us"] }
+  },
+  {
+    "id": "kc:pack:uk",
+    "moduleId": "game-kancolle",
+    "name": "舰C·皇家海军舰娘包",
+    "subtitle": "KanColle RN · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "cobalt",
+    "emblemId": "crown",
+    "filter": { "moduleIds": ["game-kancolle"], "factions": ["uk"] }
+  },
+  {
+    "id": "kc:pack:de",
+    "moduleId": "game-kancolle",
+    "name": "舰C·德国海军舰娘包",
+    "subtitle": "KanColle KMS · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "cross",
+    "filter": { "moduleIds": ["game-kancolle"], "factions": ["de"] }
+  },
+  {
+    "id": "kc:pack:it",
+    "moduleId": "game-kancolle",
+    "name": "舰C·意大利海军舰娘包",
+    "subtitle": "KanColle RM · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "paper",
+    "emblemId": "sail",
+    "filter": { "moduleIds": ["game-kancolle"], "factions": ["it"] }
+  },
+  {
+    "id": "kc:pack:euro",
+    "moduleId": "game-kancolle",
+    "name": "舰C·苏法欧海外舰娘包",
+    "subtitle": "USSR / France / Europe · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "amethyst",
+    "emblemId": "compass",
+    "filter": { "moduleIds": ["game-kancolle"], "factions": ["ru", "fr", "nordic", "nl", "pan_america"] }
+  }
+]

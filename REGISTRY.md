@@ -24,12 +24,20 @@
 | `src/data/index.ts` | 数据域总接口，导出领域类型、常量与资源路径解析 | 是 | `src/data/*` | 全域 | 外部禁止直连内部文件 |
 | `src/data/types.ts` | 卡牌、模块、卡包、存档与引擎契约 TypeScript 类型定义 | 否 | 无 | `src/data/index.ts` | 内部类型定义 |
 | `src/data/constants.ts` | 稀有度、6维雷达轴名、时代/阵营枚举、剪影清单与保底常数 | 否 | `src/data/types.ts` | `src/data/index.ts` | 内部配置表 |
-| `src/data/assets.ts` | 基于 `BASE_URL` 的同域名资源解析与年份格式化 | 否 | `src/data/constants.ts` | `src/data/index.ts` | 兼容子路径部署 |
-| `src/modules/index.ts` | 模块域总接口，提供默认注册表与构建期 WoWS 开关 | 是 | `src/data/index.ts`, `src/modules/*` | `src/engine/index.ts`, `src/app/main.ts`, `src/editor/main.ts` | 物理隔离双轨道 |
-| `src/modules/historyCore.ts` | 聚合 `content/history-core/` 史实档案 JSON 数据 | 否 | `@content/history-core/*`, `src/data/index.ts` | `src/modules/index.ts` | — |
+| `src/data/assets.ts` | 基于 `BASE_URL` 的本地/直连 Wikimedia CDN (`wm:`/`wmo:`)/多 Wiki HTTPS 混合资源解析与年份格式化 | 否 | `src/data/constants.ts` | `src/data/index.ts` | 兼容子路径与自定义域名 |
+| `src/data/shardTypes.ts` | 百万级紧凑元组分片 (`CompactCardTuple`)、清单契约与 `inflateCompactCard` 实时水合器 | 否 | `src/data/constants.ts`, `src/data/types.ts` | `src/data/index.ts` | 单卡约 180B raw / 45B gzip |
+| `src/modules/index.ts` | 模块域总接口，提供默认注册表、构建期 WoWS 开关与外部分片流式加载 (`loadExternalCatalogShards`) | 是 | `src/data/index.ts`, `src/modules/*` | `src/engine/index.ts`, `src/app/main.ts`, `src/editor/main.ts` | 物理隔离双轨道 |
+| `src/modules/catalogLoader.ts` | 并发流式拉取 `public/catalog/manifest.json` 与分片 JSON 并水合至注册表 | 否 | `src/data/index.ts`, `src/modules/registry.ts` | `src/modules/index.ts` | 4 并发后台加载不阻塞首屏 |
+| `src/modules/historyCore.ts` | 聚合 `content/history-core/` 核心史实档案 JSON 数据 | 否 | `@content/history-core/*`, `src/data/index.ts` | `src/modules/index.ts` | — |
 | `src/modules/gameWows.ts` | 聚合 `content/game-wows/` WoWS 游戏专题 JSON 数据 | 否 | `@content/game-wows/*`, `src/data/index.ts` | `src/modules/index.ts` | — |
-| `src/modules/registry.ts` | 可插拔模块注册表管理与卡池/词条/羁绊聚合 | 否 | `src/data/index.ts` | `src/modules/index.ts` | — |
-| `src/engine/index.ts` | 引擎域总接口，封装抽卡、评分、保底、羁绊、奖杯与存档 | 是 | `src/data/index.ts`, `src/modules/index.ts`, `src/engine/*` | `src/app/main.ts`, `src/ui/index.ts`, `src/editor/main.ts` | 纯逻辑零 DOM |
+| `src/modules/gameAzurLane.ts` | 聚合 `content/game-azurlane/` 碧蓝航线模块 JSON 数据（613 卡 / 10 包） | 否 | `@content/game-azurlane/*`, `src/data/index.ts` | `src/modules/index.ts` | 独立分包 `catalog-azurlane` |
+| `src/modules/gameKanColle.ts` | 聚合 `content/game-kancolle/` 舰队Collection 模块 JSON 数据（330 卡 / 7 包） | 否 | `@content/game-kancolle/*`, `src/data/index.ts` | `src/modules/index.ts` | 独立分包 `catalog-kancolle` |
+| `src/modules/gameWsg.ts` | 聚合 `content/game-wsg/` 战舰少女R 模块 JSON 数据（658 卡 / 9 包） | 否 | `@content/game-wsg/*`, `src/data/index.ts` | `src/modules/index.ts` | 独立分包 `catalog-wsg` |
+| `src/modules/legendVoyage.ts` | 聚合 `content/legend-voyage/` 神话名船、海盗与大航海家模块 JSON 数据（214 卡 / 3 包） | 否 | `@content/legend-voyage/*`, `src/data/index.ts` | `src/modules/index.ts` | 独立分包 `catalog-legend` |
+| `src/modules/mediaCinema.ts` | 聚合 `content/media-cinema/` 航海与海战经典电影模块 JSON 数据（180 卡 / 4 包） | 否 | `@content/media-cinema/*`, `src/data/index.ts` | `src/modules/index.ts` | 独立分包 `catalog-cinema` |
+| `src/modules/registry.ts` | 可插拔模块注册表、`Map` O(1) 卡片检索、版本化缓存、`WeakMap` 搜索索引与动态分片追加 | 否 | `src/data/index.ts` | `src/modules/index.ts` | 支持 10万–100万级图鉴 |
+| `src/engine/index.ts` | 引擎域总接口，封装抽卡、评分、保底、羁绊、奖杯与 IndexedDB/localStorage 双层存档 | 是 | `src/data/index.ts`, `src/modules/index.ts`, `src/engine/*` | `src/app/main.ts`, `src/ui/index.ts`, `src/editor/main.ts` | 纯逻辑零 DOM |
+| `src/engine/idbStorage.ts` | 零依赖原生 `IndexedDB` 大容量存档持久化层 | 否 | 无 | `src/engine/storage.ts` | 突破 5MB 限制，支持百万收藏 |
 | `src/engine/scoring.ts` | 卡牌 0–200 综合评分计算 | 否 | `src/data/index.ts` | `src/engine/index.ts` | — |
 | `src/engine/probability.ts` | 等级成长概率插值、三层保底、防重复倾斜与卡包过滤 | 否 | `src/data/index.ts` | `src/engine/index.ts`, `scripts/validate-content.ts` | — |
 | `src/engine/progression.ts` | 经验升级、升级宝箱、羁绊判定与 12 条奖杯计算 | 否 | `src/data/index.ts`, `src/engine/probability.ts` | `src/engine/index.ts` | — |
@@ -48,5 +56,5 @@
 | `src/ui/styles.css` | 1:1 复刻 `100bcards` 暖白桌面、实体印刷卡与紫金 Dock 样式表 | 否 | 无 | `src/app/main.ts`, `src/editor/main.ts` | — |
 | `src/app/main.ts` | 主站启动组合根 | 否 | `src/modules/index.ts`, `src/engine/index.ts`, `src/ui/index.ts` | `index.html` | — |
 | `src/editor/main.ts` | 本地可视化配卡预览器逻辑与 WebP 裁切导出 | 否 | 各域总接口 | `editor.html` | — |
-| `scripts/*` | 离线数据与视觉管线：`fetch-wikimedia.ts`、`sync-history-wikidata.ts`、`sync-history-equipment.ts`、`sync-wows.ts`、`sync-wows-full.ts`、`link-modules.ts`、`compress-assets.ts`（10 并发增量+竖像装裱+≤50 KB 压缩）、`import-csv.ts`、`validate-content.ts`（16 并发全量体检） | 否 | `src/data/*`, `src/engine/probability.ts` | npm scripts / CI | 不打入前端包 |
+| `scripts/*` | 离线数据与视觉管线：`harvest-encyclopedia.ts`（Wikidata 90+ 校对船型子类 + 6 语种 Wikipedia 抓取 3.3万+ 紧凑分片）、`rebalance-rarity.ts`（按 `sitelinks` 主序+并列加权细分重排 UR 1% / SSR 7.5% / SR 26.5% / R 34% / N 31%）、`cache-local-webp.ts`（600 MB 稀有度优先断点续传自适应限速压图器）、`download-images.bat`（一键双启动 UR/SSR/SR 独立 CMD 压图批处理）、`fetch-wikimedia.ts`、`sync-history-wikidata.ts`、`sync-history-equipment.ts`、`sync-wows.ts`、`sync-wows-full.ts`、`sync-azurlane.ts`、`sync-kancolle.ts`、`sync-wsg.ts`、`sync-legend-voyage.ts`（神话/文学/幽灵名船与海盗/大航海家抓取压图）、`sync-media-cinema.ts`（海战/潜艇/海盗/远洋电影与原版海报抓取压图）、`lib/portrait-webp.ts`（立绘透明裁边装裱、名画/竖版电影海报智能装裱与史实舰名匹配）、`link-modules.ts`、`compress-assets.ts`、`import-csv.ts`、`validate-content.ts`（16 并发全量核心+扩展模块+分片体检） | 否 | `src/data/*`, `src/engine/probability.ts` | npm scripts / CI | 不打入前端包 |
 | `tests/engine.test.ts` | 核心抽卡、保底、评分、存档与分享码单元测试 | 否 | 各域总接口 | `vitest` | — |

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "kc:syn:combined_jp",
+    "name": "舰C · 镇守府联合舰队",
+    "description": "收录 6 名舰C 日本舰娘",
+    "requirement": { "type": "tag_count", "tag": "kc:faction:jp", "count": 6 },
+    "rewardExp": 3
+  },
+  {
+    "id": "kc:syn:allied_overseas",
+    "name": "舰C · 海外援军舰队",
+    "description": "收录 5 名舰C 海外阵营舰娘（美/英/德/意/苏/法/欧）",
+    "requirement": { "type": "tag_count", "tag": "kc:overseas", "count": 5 },
+    "rewardExp": 4
+  },
+  {
+    "id": "kc:syn:us_taskforce",
+    "name": "舰C · 太平洋特遣队",
+    "description": "收录 3 名舰C 美国海军舰娘",
+    "requirement": { "type": "tag_count", "tag": "kc:faction:us", "count": 3 },
+    "rewardExp": 3
+  },
+  {
+    "id": "kc:syn:euro_axis",
+    "name": "舰C · 欧陆海军名舰",
+    "description": "收录 3 名舰C 德/意海军舰娘",
+    "requirement": { "type": "tag_count", "tag": "kc:euro_axis", "count": 3 },
+    "rewardExp": 3
+  },
+  {
+    "id": "kc:syn:torpedo_squadron",
+    "name": "舰C · 水雷战队先锋",
+    "description": "收录 6 名舰C 驱逐/轻巡舰娘",
+    "requirement": { "type": "tag_count", "tag": "kc:light_hull", "count": 6 },
+    "rewardExp": 3
+  }
+]

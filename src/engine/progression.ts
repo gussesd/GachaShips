@@ -48,7 +48,26 @@ export function evaluateSynergies(
   synergies: readonly SynergyDefinition[],
   collection: Readonly<Record<string, unknown>>,
   allCards: readonly NavalCard[],
+  findCardById?: (id: string) => NavalCard | undefined,
 ): SynergyState[] {
+  // O(owned) pre-index of synergy tags so evaluating against 100k–1M catalog takes <1ms
+  let ownedByTag: Map<string, string[]> | null = null;
+  if (findCardById) {
+    ownedByTag = new Map<string, string[]>();
+    for (const id of Object.keys(collection)) {
+      const card = findCardById(id);
+      if (!card) continue;
+      for (const tag of card.synergyTags) {
+        let arr = ownedByTag.get(tag);
+        if (!arr) {
+          arr = [];
+          ownedByTag.set(tag, arr);
+        }
+        arr.push(id);
+      }
+    }
+  }
+
   return synergies.map((def) => {
     if (def.requirement.type === 'cards') {
       const matched = def.requirement.cardIds.filter((id) => Boolean(collection[id]));
@@ -63,9 +82,11 @@ export function evaluateSynergies(
     }
     const reqTag = def.requirement.tag;
     const reqCount = def.requirement.count;
-    const matched = allCards
-      .filter((c) => Boolean(collection[c.id]) && c.synergyTags.includes(reqTag))
-      .map((c) => c.id);
+    const matched = ownedByTag
+      ? ownedByTag.get(reqTag) ?? []
+      : allCards
+          .filter((c) => Boolean(collection[c.id]) && c.synergyTags.includes(reqTag))
+          .map((c) => c.id);
     return {
       definition: def,
       unlocked: matched.length >= reqCount,

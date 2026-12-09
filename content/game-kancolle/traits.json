@@ -1,0 +1,58 @@
+[
+  {
+    "id": "kc:trait:cutin",
+    "name": "夜战 Cut-In",
+    "tier": 3,
+    "description": "夜战阶段发动鱼雷或主炮连击 Cut-In，精准击穿敌方旗舰装甲",
+    "scoreBonus": 5
+  },
+  {
+    "id": "kc:trait:kai_ni",
+    "name": "改二近代化",
+    "tier": 3,
+    "description": "完成二阶段近代化改装，火力、装甲与专属装备适性全面跃升",
+    "scoreBonus": 5
+  },
+  {
+    "id": "kc:trait:combined_fleet",
+    "name": "联合舰队旗舰",
+    "tier": 4,
+    "description": "统率水上打击部队或空母机动部队，提供舰队司令部与特殊炮击加成",
+    "scoreBonus": 8
+  },
+  {
+    "id": "kc:trait:opening_torp",
+    "name": "先制雷击",
+    "tier": 2,
+    "description": "炮击战开始前即可抢先发射甲标的/鱼雷削弱敌舰编队",
+    "scoreBonus": 4
+  },
+  {
+    "id": "kc:trait:opening_asw",
+    "name": "先制反潜",
+    "tier": 2,
+    "description": "高对潜值触发开幕反潜暴击，守护舰队水下安全",
+    "scoreBonus": 4
+  },
+  {
+    "id": "kc:trait:aaci",
+    "name": "对空 Cut-In",
+    "tier": 2,
+    "description": "高角炮与防空电探联动展开弹幕，击落敌方舰载机群",
+    "scoreBonus": 4
+  },
+  {
+    "id": "kc:trait:carrier_cutin",
+    "name": "战爆联合 Cut-In",
+    "tier": 3,
+    "description": "舰战、舰爆、舰攻协同发动高倍率昼战航空打击",
+    "scoreBonus": 6
+  },
+  {
+    "id": "kc:trait:special_touch",
+    "name": "一齐射击 · Touch",
+    "tier": 4,
+    "description": "旗舰协同僚舰发动多轮大口径齐射，扭转决战局势",
+    "scoreBonus": 7
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cin:syn:naval_war_shelf",
+    "name": "影史 · 炮火与深海潜航",
+    "description": "收录 5 部海战或潜艇题材经典电影",
+    "requirement": { "type": "tag_count", "tag": "cin:naval_war", "count": 5 },
+    "rewardExp": 4
+  },
+  {
+    "id": "cin:syn:pirate_shelf",
+    "name": "影史 · 银幕海盗传奇",
+    "description": "收录 4 部海盗与奇幻航海题材电影",
+    "requirement": { "type": "tag_count", "tag": "cin:pirate", "count": 4 },
+    "rewardExp": 4
+  },
+  {
+    "id": "cin:syn:voyage_shelf",
+    "name": "影史 · 远洋史诗与海难",
+    "description": "收录 5 部远洋航行、邮轮或灾难求生题材电影",
+    "requirement": { "type": "tag_count", "tag": "cin:voyage", "count": 5 },
+    "rewardExp": 4
+  },
+  {
+    "id": "cin:syn:cinema_master",
+    "name": "影史 · 航海电影策展人",
+    "description": "在「银幕航海与海战影史」模块累计收录 15 部电影卡",
+    "requirement": { "type": "tag_count", "tag": "mod:media-cinema", "count": 15 },
+    "rewardExp": 5
+  }
+]

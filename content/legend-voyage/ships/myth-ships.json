@@ -1,0 +1,2938 @@
+[
+  {
+    "id": "leg:ship:flying_dutchman",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "飞翔的荷兰人号",
+    "nameEn": "Flying Dutchman",
+    "subtitle": "诅咒幽灵大帆船",
+    "era": "sail",
+    "faction": "nl",
+    "rarity": 4,
+    "yearStart": 1641,
+    "yearEnd": null,
+    "radar": [
+      90,
+      92,
+      99,
+      99,
+      96,
+      99
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1641,
+        "title": "迷雾海上传说",
+        "quote": "受诅咒永世漂泊于好望角狂涛之间的幽灵巨舰，见者无不胆寒。"
+      }
+    ],
+    "summary": "飞翔的荷兰人（荷兰语：De Vliegende Hollander；英语：The Flying Dutchman。又译作漂泊的荷兰人、飞行的荷兰人等），是传说中一艘永远无法返乡的幽灵船，注定在海上漂泊航行。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/flying_dutchman.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Flying Dutchman Prop at Castaway Cay.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Flying_Dutchman"
+      }
+    },
+    "detail": {
+      "shipType": "诅咒幽灵大帆船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:noah_s_ark",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "诺亚方舟",
+    "nameEn": "Noah's Ark",
+    "subtitle": "创世神话巨舟",
+    "era": "ancient",
+    "faction": "med_ancient",
+    "rarity": 4,
+    "yearStart": -2300,
+    "yearEnd": null,
+    "radar": [
+      90,
+      99,
+      94,
+      96,
+      96,
+      100
+    ],
+    "traitIds": [
+      "leg:trait:myth_hull",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": -2300,
+        "title": "神话传说纪元",
+        "quote": "大洪水吞没大地之际，承载世间生灵火种的终极神启方舟。"
+      }
+    ],
+    "summary": "诺亚方舟或译诺厄方舟（希伯来语：תיבת נח，转写：Teyvat Noaḥ；英语：Noah's Ark），是《希伯来圣经·创世纪》中的故事，一艘根据上帝耶和华的指示而建造的大船，其依原说记载为方形船只，但也有许多的形象绘画描绘为近似船形船只，其建造的目的是为…",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/noah_s_ark.webp",
+      "silhouetteId": "ship_trireme",
+      "accentColor": "#d97706",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Noahs Ark.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Noah's_Ark"
+      }
+    },
+    "detail": {
+      "shipType": "创世神话巨舟",
+      "shipClassName": "神话传说名船",
+      "mainArmament": "神话庇佑与史诗航力",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:argo",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "阿尔戈号",
+    "nameEn": "Argo",
+    "subtitle": "希腊神话五十桨战船",
+    "era": "ancient",
+    "faction": "med_ancient",
+    "rarity": 3,
+    "yearStart": -1250,
+    "yearEnd": null,
+    "radar": [
+      81,
+      91,
+      85,
+      87,
+      87,
+      90
+    ],
+    "traitIds": [
+      "leg:trait:myth_hull",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": -1250,
+        "title": "神话传说纪元",
+        "quote": "伊阿宋率领半神英雄远征科尔基斯夺取金羊毛的传奇神舟。"
+      }
+    ],
+    "summary": "阿尔戈号（/ˈɑːrɡoʊ/；古希腊语：Ἀργώ）为希腊神话中的一条船，由伊阿宋等希腊英雄在雅典娜帮助下建成。众英雄乘该船取得金羊毛。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/argo.webp",
+      "silhouetteId": "ship_trireme",
+      "accentColor": "#d97706",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Constantine Volanakis Argo.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Argo"
+      }
+    },
+    "detail": {
+      "shipType": "希腊神话五十桨战船",
+      "shipClassName": "神话传说名船",
+      "mainArmament": "神话庇佑与史诗航力",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:hms_beagle",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "小猎犬号",
+    "nameEn": "HMS Beagle",
+    "subtitle": "达尔文环球科考双桅舰",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 3,
+    "yearStart": 1831,
+    "yearEnd": null,
+    "radar": [
+      85,
+      83,
+      85,
+      87,
+      87,
+      91
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1831,
+        "title": "经典航海篇章",
+        "quote": "伴随年轻的达尔文环游世界五年，在加拉帕戈斯群岛孕育出《物种起源》。"
+      }
+    ],
+    "summary": "HMS小猎犬号（HMS Beagle，或译贝格尔号，Beagle就是知名的米格鲁猎兔犬）是一艘属于英国皇家海军的双桅横帆船。于1820年5月11日下水启航。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/hms_beagle.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: PSM V57 D097 Hms beagle in the straits of magellan.png",
+        "sourceUrl": "https://en.wikipedia.org/wiki/HMS_Beagle"
+      }
+    },
+    "detail": {
+      "shipType": "达尔文环球科考双桅舰",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "leg:ship:mary_celeste",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "玛丽·西莱斯特号",
+    "nameEn": "Mary Celeste",
+    "subtitle": "双桅横帆幽灵商船",
+    "era": "ironclad",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1872,
+    "yearEnd": null,
+    "radar": [
+      81,
+      83,
+      93,
+      97,
+      87,
+      90
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1872,
+        "title": "迷雾海上传说",
+        "quote": "大西洋上风帆完好、餐桌未凉却空无一人的百年航海第一悬案。"
+      }
+    ],
+    "summary": "玛丽·赛勒斯特号（英语：Mary Celeste，又作Marie Celeste）是一艘美国贸易前桅横帆双桅船。1872年，在大西洋被一艘加拿大前桅横帆双桅船主恩号于亚述群岛附近发现，当时此船正朝向直布罗陀海峡航行，然而船上并没有目击到任何人。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/mary_celeste.webp",
+      "silhouetteId": "ship_ironclad",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Mary Celeste as Amazon in 1861.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mary_Celeste"
+      }
+    },
+    "detail": {
+      "shipType": "双桅横帆幽灵商船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:mayflower",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "五月花号",
+    "nameEn": "Mayflower",
+    "subtitle": "大西洋远航传奇帆船",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 3,
+    "yearStart": 1620,
+    "yearEnd": null,
+    "radar": [
+      85,
+      83,
+      85,
+      87,
+      87,
+      92
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1620,
+        "title": "经典航海篇章",
+        "quote": "满载百余名清教徒横渡冬季北大西洋，成为北美拓荒史最具象征意义的木帆船。"
+      }
+    ],
+    "summary": "五月花号（英语：Mayflower）是一艘英国船只，于1620年将一群英国的英格兰教会分离主义者（当时被称为separatists，今天被称为天路客，英语：pilgrims）从英格兰运送到新大陆。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/mayflower.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Mayflower in Plymouth Harbor, by William Halsall.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mayflower"
+      }
+    },
+    "detail": {
+      "shipType": "大西洋远航传奇帆船",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "leg:ship:santa_maria",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "圣玛丽亚号",
+    "nameEn": "Santa María",
+    "subtitle": "哥伦布大航海旗舰",
+    "era": "sail",
+    "faction": "es",
+    "rarity": 3,
+    "yearStart": 1492,
+    "yearEnd": null,
+    "radar": [
+      85,
+      83,
+      85,
+      87,
+      87,
+      90
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1492,
+        "title": "经典航海篇章",
+        "quote": "1492年哥伦布首航美洲时的旗舰克拉克帆船，彻底连接了旧大陆与新世界。"
+      }
+    ],
+    "summary": "圣玛利亚号（西班牙语：Santa María）是1492-1493年，克里斯多福·哥伦布首航美洲舰队三艘船中的旗舰。圣玛利亚号可能是一艘中等大小的克拉克帆船。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/santa_maria.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Christopher Columbus on Santa Maria in 1492..jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Santa_Mar%C3%ADa_(ship)"
+      }
+    },
+    "detail": {
+      "shipType": "哥伦布大航海旗舰",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "leg:ship:chinese_treasure_ship",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "郑和宝船",
+    "nameEn": "Chinese treasure ship",
+    "subtitle": "大明七下西洋九桅宝船",
+    "era": "ancient",
+    "faction": "cn",
+    "rarity": 2,
+    "yearStart": 1405,
+    "yearEnd": null,
+    "radar": [
+      76,
+      74,
+      76,
+      78,
+      78,
+      81
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:myth_hull"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1405,
+        "title": "经典航海篇章",
+        "quote": "“云帆高张，昼夜星驰”，郑和船队纵横印度洋的东方大航海传奇象征。"
+      }
+    ],
+    "summary": "宝船，又名宝舟，为郑和下西洋时所用船队中最大的海船，是郑和船队中的主力旗舰。宝船的具体形制结构及尺度大小一直存有争议。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/chinese_treasure_ship.webp",
+      "silhouetteId": "ship_junk",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: IMMH Chinese treasure ship model.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Chinese_treasure_ship"
+      }
+    },
+    "detail": {
+      "shipType": "大明七下西洋九桅宝船",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:endurance",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "坚忍号",
+    "nameEn": "Endurance",
+    "subtitle": "南极传奇三桅探险帆船",
+    "era": "dreadnought",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1914,
+    "yearEnd": null,
+    "radar": [
+      76,
+      74,
+      76,
+      78,
+      78,
+      82
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:myth_hull"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1914,
+        "title": "经典航海篇章",
+        "quote": "在威德尔海遭浮冰碾碎后，沙克尔顿率全员28人创造零伤亡生还的极地奇迹。"
+      }
+    ],
+    "summary": "坚忍号（英语：Endurance）是1914至1917年坚忍号远征期间，欧内斯特·沙克尔顿爵士以及27位海员所乘之三桅帆船。此船1912年自挪威桑讷菲尤尔驶出，直到3年后于南极海域威德尔海为浮冰所困以致其最终沉入深海。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/endurance.webp",
+      "silhouetteId": "ship_ironclad",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: The 'Endurance' under full sail, held up in the Weddell Sea, 1915 - by Frank Hurley (3534619009).jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Endurance_(1912_ship)"
+      }
+    },
+    "detail": {
+      "shipType": "南极传奇三桅探险帆船",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "leg:ship:fram",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "前进号",
+    "nameEn": "Fram",
+    "subtitle": "南北双极圆底冰海探险船",
+    "era": "ironclad",
+    "faction": "nordic",
+    "rarity": 2,
+    "yearStart": 1892,
+    "yearEnd": null,
+    "radar": [
+      76,
+      74,
+      76,
+      78,
+      78,
+      82
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:myth_hull"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1892,
+        "title": "经典航海篇章",
+        "quote": "南森、斯韦德鲁普与阿蒙森三代极地传奇座驾，人类驶向南北两极最远的木船。"
+      }
+    ],
+    "summary": "前进号（挪威语：Fram）是挪威探险家弗里乔夫·南森、奥托·斯维尔德鲁普、奥斯卡·威斯丁和罗尔德·亚孟森于1893年和1912年间两极地区探险使用的帆船。该船由苏格兰裔挪威船员科林·阿切尔为南森1893年北极探险定造，原计划被冰块封冻，随冰漂浮于北极。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/fram.webp",
+      "silhouetteId": "ship_ironclad",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Amundsen-Fram.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Fram_(ship)"
+      }
+    },
+    "detail": {
+      "shipType": "南北双极圆底冰海探险船",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "museum"
+    }
+  },
+  {
+    "id": "leg:ship:golden_hind",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "金鹿号",
+    "nameEn": "Golden Hind",
+    "subtitle": "德雷克环球私掠盖伦船",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1577,
+    "yearEnd": null,
+    "radar": [
+      76,
+      74,
+      76,
+      78,
+      78,
+      82
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1577,
+        "title": "经典航海篇章",
+        "quote": "弗朗西斯·德雷克驾它劫掠西班牙秘鲁宝船并完成英国首次环球航行。"
+      }
+    ],
+    "summary": "弗朗西斯·德雷克驾它劫掠西班牙秘鲁宝船并完成英国首次环球航行。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/golden_hind.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Francis-drake-galleon-southwark-london-uk.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Golden_Hind"
+      }
+    },
+    "detail": {
+      "shipType": "德雷克环球私掠盖伦船",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "leg:ship:hms_bounty",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "邦蒂号",
+    "nameEn": "HMS Bounty",
+    "subtitle": "南太平洋叛变传奇帆船",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1789,
+    "yearEnd": null,
+    "radar": [
+      76,
+      74,
+      76,
+      78,
+      78,
+      81
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1789,
+        "title": "经典航海篇章",
+        "quote": "一场震撼英国海军的海上兵变，让叛变水手的后裔在皮特凯恩孤岛延续至今。"
+      }
+    ],
+    "summary": "邦蒂号（英语：HMS Bounty），又译邦蒂舰，是一艘英格兰三桅商船，总排水量215吨，并配备4座加农炮。1784年，邦蒂舰开始在赫尔河畔京斯敦建造。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/hms_bounty.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Yasmina.Bounty.JPG",
+        "sourceUrl": "https://en.wikipedia.org/wiki/HMS_Bounty"
+      }
+    },
+    "detail": {
+      "shipType": "南太平洋叛变传奇帆船",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "leg:ship:hms_endeavour",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "奋进号",
+    "nameEn": "HMS Endeavour",
+    "subtitle": "库克船长太平洋探险船",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1768,
+    "yearEnd": null,
+    "radar": [
+      76,
+      74,
+      76,
+      78,
+      78,
+      82
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1768,
+        "title": "经典航海篇章",
+        "quote": "詹姆斯·库克首航太平洋座驾，改绘澳大利亚东岸与新西兰全境海图。"
+      }
+    ],
+    "summary": "奋进号（英语：HMS Endeavour，又称为HM Bark Endeavour）是一艘排水量为368吨，可乘载94人的三桅帆船。詹姆斯·库克船长的第一次航行，便是指挥这艘船。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/hms_endeavour.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: HMS Endeavour off the coast of New Holland, by Samuel Atkins c.1794.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/HMS_Endeavour"
+      }
+    },
+    "detail": {
+      "shipType": "库克船长太平洋探险船",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "leg:ship:hms_terror",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "恐怖号极地探险船",
+    "nameEn": "HMS Terror",
+    "subtitle": "北极冰海臼炮探险船",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1845,
+    "yearEnd": null,
+    "radar": [
+      72,
+      74,
+      84,
+      88,
+      78,
+      81
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1845,
+        "title": "迷雾海上传说",
+        "quote": "随富兰克林北极远征队冰封于西北航道，沉睡168年后方在海底重见天日。"
+      }
+    ],
+    "summary": "恐惧号（英语：HMS Terror）是英国皇家海军于1813年建造的一艘投弹舰。该舰曾参与1812年战争期间多场重要军事行动，包括在巴尔的摩战役中炮击麦克亨利堡。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/hms_terror.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: HMSTerrorThrownUpByIce.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/HMS_Terror_(1813)"
+      }
+    },
+    "detail": {
+      "shipType": "北极冰海臼炮探险船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "leg:ship:khufu_ship",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "胡夫太阳船",
+    "nameEn": "Khufu ship",
+    "subtitle": "古埃及王室雪松木圣船",
+    "era": "ancient",
+    "faction": "med_ancient",
+    "rarity": 2,
+    "yearStart": -2500,
+    "yearEnd": null,
+    "radar": [
+      72,
+      82,
+      76,
+      78,
+      78,
+      82
+    ],
+    "traitIds": [
+      "leg:trait:myth_hull",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": -2500,
+        "title": "神话传说纪元",
+        "quote": "封存于吉萨大金字塔旁的四千五百年古舟，送法老飞渡冥海。"
+      }
+    ],
+    "summary": "胡夫船是在吉萨金字塔附近发现的两艘古代木船，建造于公元前2500年左右，相当于古埃及古王国时期的第四王朝期间。 胡夫船被埋葬在吉萨金字塔群的胡夫金字塔附近的凹槽中，分别在1954年及1987年时被人发现。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/khufu_ship.webp",
+      "silhouetteId": "ship_trireme",
+      "accentColor": "#d97706",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Barque Solaire4.JPG",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Khufu_ship"
+      }
+    },
+    "detail": {
+      "shipType": "古埃及王室雪松木圣船",
+      "shipClassName": "神话传说名船",
+      "mainArmament": "神话庇佑与史诗航力",
+      "fate": "museum"
+    }
+  },
+  {
+    "id": "leg:ship:naglfar",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "纳吉尔法号",
+    "nameEn": "Naglfar",
+    "subtitle": "北欧末日冥船",
+    "era": "ancient",
+    "faction": "nordic",
+    "rarity": 2,
+    "yearStart": -500,
+    "yearEnd": null,
+    "radar": [
+      72,
+      82,
+      76,
+      78,
+      78,
+      81
+    ],
+    "traitIds": [
+      "leg:trait:myth_hull",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": -500,
+        "title": "神话传说纪元",
+        "quote": "诸神黄昏降临时，载着洛基与霜巨人驶向战场维格里德的亡灵巨舰。"
+      }
+    ],
+    "summary": "纳吉尔法（Naglfar），是北欧神话中的大船，整个船据说是用死者的指甲所建成。当这艘船完成的时候，就是北欧诸神和巨人族的最后大战“诸神的黄昏”之时。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/naglfar.webp",
+      "silhouetteId": "ship_trireme",
+      "accentColor": "#d97706",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Skepp_på_runsten_Ledberg.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Naglfar"
+      }
+    },
+    "detail": {
+      "shipType": "北欧末日冥船",
+      "shipClassName": "神话传说名船",
+      "mainArmament": "神话庇佑与史诗航力",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:nautilus",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "鹦鹉螺号潜艇",
+    "nameEn": "Nautilus",
+    "subtitle": "凡尔纳科幻电动潜艇",
+    "era": "ironclad",
+    "faction": "fr",
+    "rarity": 2,
+    "yearStart": 1870,
+    "yearEnd": null,
+    "radar": [
+      76,
+      74,
+      76,
+      78,
+      78,
+      81
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:myth_hull"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1870,
+        "title": "经典航海篇章",
+        "quote": "尼摩船长驾驭它纵横海底两万里，“在流动的海洋中自由流动”。"
+      }
+    ],
+    "summary": "鹦鹉螺号潜艇（法语：Nautilus）是一艘出现在著名小说家儒勒·凡尔纳的小说《海底两万里》与《神秘岛》当中的潜舰。距《海底两万里》出版近半个世纪后，世界上第一艘可实际运作的核子动力潜艇也被命名为鹦鹉螺号（USS Nautilus SSN-571），虽然该命名…",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/nautilus.webp",
+      "silhouetteId": "ship_sub_ww2",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Nautilus Neuville.JPG",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nautilus_(fictional_submarine)"
+      }
+    },
+    "detail": {
+      "shipType": "凡尔纳科幻电动潜艇",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:pinta",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "平塔号",
+    "nameEn": "Pinta",
+    "subtitle": "哥伦布首望美洲快帆船",
+    "era": "sail",
+    "faction": "es",
+    "rarity": 2,
+    "yearStart": 1492,
+    "yearEnd": null,
+    "radar": [
+      76,
+      74,
+      76,
+      78,
+      78,
+      82
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1492,
+        "title": "经典航海篇章",
+        "quote": "1492年10月12日凌晨，船上瞭望手率先高呼“陆地！”，开启美洲新纪元。"
+      }
+    ],
+    "summary": "平塔号是哥伦布首航美洲舰队三条船中的其中一条直角帆船或方帆船。平塔号是西班牙帕洛斯市本地制造。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/pinta.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: La Pinta. Muelle de las Carabelas. Palos de la Frontera (Huelva).jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pinta_(ship)"
+      }
+    },
+    "detail": {
+      "shipType": "哥伦布首望美洲快帆船",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:queen_anne_s_revenge",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "安妮女王复仇号",
+    "nameEn": "Queen Anne's Revenge",
+    "subtitle": "黑胡子海盗旗舰",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1717,
+    "yearEnd": null,
+    "radar": [
+      76,
+      74,
+      76,
+      78,
+      78,
+      81
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1717,
+        "title": "经典航海篇章",
+        "quote": "传奇海盗“黑胡子”爱德华·蒂奇的四十四炮巨舰，令大西洋商船闻风丧胆。"
+      }
+    ],
+    "summary": "安妮女王复仇号（Queen Anne's Revenge） 是18世纪海盗黑胡子的旗舰。常见的说法是这艘船原为1710年在布里斯托尔建造的一艘商船“和谐号”（Concord） ，但这一说法可能并不正确。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/queen_anne_s_revenge.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Queen Anne's Revenge.JPG",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Queen_Anne's_Revenge"
+      }
+    },
+    "detail": {
+      "shipType": "黑胡子海盗旗舰",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "leg:ship:ski_bla_nir",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "斯基德普拉特尼号",
+    "nameEn": "Skíðblaðnir",
+    "subtitle": "北欧神匠折叠神船",
+    "era": "ancient",
+    "faction": "nordic",
+    "rarity": 2,
+    "yearStart": -500,
+    "yearEnd": null,
+    "radar": [
+      72,
+      82,
+      76,
+      78,
+      78,
+      81
+    ],
+    "traitIds": [
+      "leg:trait:myth_hull",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": -500,
+        "title": "神话传说纪元",
+        "quote": "侏儒神匠为丰饶之神弗雷锻造，出航必遇顺风、收拢可纳衣袋。"
+      }
+    ],
+    "summary": "斯基德普拉特尼（古诺斯语：Skíðblaðnir）是弗雷（Freyr）所拥有的船，在希芙（Sif）之发的事件里，侏儒伊瓦尔迪的儿子们建造献给弗雷的礼物。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/ski_bla_nir.webp",
+      "silhouetteId": "ship_trireme",
+      "accentColor": "#d97706",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: The_third_gift_—_an_enormous_hammer_by_Elmer_Boyd_Smith.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sk%C3%AD%C3%B0bla%C3%B0nir"
+      }
+    },
+    "detail": {
+      "shipType": "北欧神匠折叠神船",
+      "shipClassName": "神话传说名船",
+      "mainArmament": "神话庇佑与史诗航力",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:victoria",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "维多利亚号",
+    "nameEn": "Victoria",
+    "subtitle": "人类首艘环球帆船",
+    "era": "sail",
+    "faction": "es",
+    "rarity": 2,
+    "yearStart": 1519,
+    "yearEnd": null,
+    "radar": [
+      76,
+      74,
+      76,
+      78,
+      78,
+      82
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1519,
+        "title": "经典航海篇章",
+        "quote": "麦哲伦船队五船出征唯一生还者，以18名幸存水手实证地球为浑圆之球。"
+      }
+    ],
+    "summary": "维多利亚号（西班牙语：Victoria）是一艘西班牙的克拉克帆船，也是第一艘成功环绕世界的船。维多利亚号是由葡萄牙探险家斐迪南·麦哲伦指挥的一支西班牙探险队的一部分。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/victoria.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Nao Victoria.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Victoria_(ship)"
+      }
+    },
+    "detail": {
+      "shipType": "人类首艘环球帆船",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:carroll_a_deering",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "卡罗尔·A·迪林号",
+    "nameEn": "Carroll A. Deering",
+    "subtitle": "五桅纵帆幽灵船",
+    "era": "dreadnought",
+    "faction": "us",
+    "rarity": 1,
+    "yearStart": 1921,
+    "yearEnd": null,
+    "radar": [
+      63,
+      65,
+      75,
+      79,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1921,
+        "title": "迷雾海上传说",
+        "quote": "搁浅于“大西洋墓地”哈特拉斯角，全船人迹杳然、仅剩航海日志失窃。"
+      }
+    ],
+    "summary": "搁浅于“大西洋墓地”哈特拉斯角，全船人迹杳然、仅剩航海日志失窃。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/carroll_a_deering.webp",
+      "silhouetteId": "ship_ironclad",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Deering2.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Carroll_A._Deering"
+      }
+    },
+    "detail": {
+      "shipType": "五桅纵帆幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:hms_erebus",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "幽冥号极地探险船",
+    "nameEn": "HMS Erebus",
+    "subtitle": "南极北极双极探险旗舰",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 1,
+    "yearStart": 1845,
+    "yearEnd": null,
+    "radar": [
+      63,
+      65,
+      75,
+      79,
+      69,
+      73
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1845,
+        "title": "迷雾海上传说",
+        "quote": "以希腊冥界黑暗之神命名，先后征服罗斯冰架又陨落于北极永冻冰原。"
+      }
+    ],
+    "summary": "以希腊冥界黑暗之神命名，先后征服罗斯冰架又陨落于北极永冻冰原。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/hms_erebus.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: HMS Terror - ILN 1845 (cropped).jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/HMS_Erebus_(1826)"
+      }
+    },
+    "detail": {
+      "shipType": "南极北极双极探险旗舰",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "leg:ship:hms_resolute",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "皇家海军坚毅号",
+    "nameEn": "HMS Resolute",
+    "subtitle": "传奇幽灵船",
+    "era": "sail",
+    "faction": "intl",
+    "rarity": 1,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      63,
+      65,
+      75,
+      79,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "迷雾海上传说",
+        "quote": "HMS Resolute was a barque-rigged ship of the British Royal Navy, specially outfitted for Arctic exploration."
+      }
+    ],
+    "summary": "HMS Resolute was a barque-rigged ship of the British Royal Navy, specially outfitted for Arctic exploration.",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/hms_resolute.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: HMS Resolute cropped.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/HMS_Resolute_(1850)"
+      }
+    },
+    "detail": {
+      "shipType": "传奇幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:hms_surprise",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "惊奇号巡防舰",
+    "nameEn": "HMS Surprise",
+    "subtitle": "奥布里-马图林文学名舰",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 1,
+    "yearStart": 1805,
+    "yearEnd": null,
+    "radar": [
+      67,
+      65,
+      67,
+      69,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1805,
+        "title": "经典航海篇章",
+        "quote": "帕特里克·奥布莱恩笔下“幸运杰克”的爱舰，也是电影《怒海争锋》实拍原型舰。"
+      }
+    ],
+    "summary": "帕特里克·奥布莱恩笔下“幸运杰克”的爱舰，也是电影《怒海争锋》实拍原型舰。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/hms_surprise.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: HMS-Surprise-overall.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/HMS_Surprise_(replica_ship)"
+      }
+    },
+    "detail": {
+      "shipType": "奥布里-马图林文学名舰",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "museum"
+    }
+  },
+  {
+    "id": "leg:ship:hms_thunder_child",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "雷童号鱼雷撞角舰",
+    "nameEn": "HMS Thunder Child",
+    "subtitle": "科幻经典悲壮铁甲舰",
+    "era": "ironclad",
+    "faction": "uk",
+    "rarity": 1,
+    "yearStart": 1898,
+    "yearEnd": null,
+    "radar": [
+      67,
+      65,
+      67,
+      69,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:myth_hull"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1898,
+        "title": "经典航海篇章",
+        "quote": "威尔斯《世界大战》中孤身冲锋掩护难民撤离、以命搏杀火星三脚战机的铁血战舰。"
+      }
+    ],
+    "summary": "威尔斯《世界大战》中孤身冲锋掩护难民撤离、以命搏杀火星三脚战机的铁血战舰。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/hms_thunder_child.webp",
+      "silhouetteId": "ship_ironclad",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Correa-Martians vs. Thunder Child.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/HMS_Thunder_Child"
+      }
+    },
+    "detail": {
+      "shipType": "科幻经典悲壮铁甲舰",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "leg:ship:hringhorni",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "灵霍尼号",
+    "nameEn": "Hringhorni",
+    "subtitle": "北欧诸神巨型长船",
+    "era": "ancient",
+    "faction": "nordic",
+    "rarity": 1,
+    "yearStart": -500,
+    "yearEnd": null,
+    "radar": [
+      63,
+      73,
+      67,
+      69,
+      69,
+      73
+    ],
+    "traitIds": [
+      "leg:trait:myth_hull",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": -500,
+        "title": "神话传说纪元",
+        "quote": "光明之神巴德尔的葬礼之舟，北欧神话中最宏伟的维京长船。"
+      }
+    ],
+    "summary": "光明之神巴德尔的葬礼之舟，北欧神话中最宏伟的维京长船。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/hringhorni.webp",
+      "silhouetteId": "ship_trireme",
+      "accentColor": "#d97706",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Thor_kicks_Litr.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hringhorni"
+      }
+    },
+    "detail": {
+      "shipType": "北欧诸神巨型长船",
+      "shipClassName": "神话传说名船",
+      "mainArmament": "神话庇佑与史诗航力",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "leg:ship:kon_tiki_expedition",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "康提基号木筏",
+    "nameEn": "Kon-Tiki expedition",
+    "subtitle": "巴尔沙木远洋实验筏",
+    "era": "cold_war",
+    "faction": "nordic",
+    "rarity": 1,
+    "yearStart": 1947,
+    "yearEnd": null,
+    "radar": [
+      67,
+      65,
+      67,
+      69,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:myth_hull"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1947,
+        "title": "经典航海篇章",
+        "quote": "海尔达尔仅凭原始木筏横渡八千公里太平洋，点燃20世纪人类海洋冒险豪情。"
+      }
+    ],
+    "summary": "康蒂基号探险是1947年由挪威探险家和作家托尔·海尔达尔 (Thor Heyerdahl）率领的木筏旅程，该旅程从南美洲横渡太平洋到波利尼西亚群岛。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/kon_tiki_expedition.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Still from Kon-Tiki movie.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kon-Tiki_expedition"
+      }
+    },
+    "detail": {
+      "shipType": "巴尔沙木远洋实验筏",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "museum"
+    }
+  },
+  {
+    "id": "leg:ship:lady_lovibond",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "洛维邦德夫人号",
+    "nameEn": "Lady Lovibond",
+    "subtitle": "古德温沙洲幽灵帆船",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 1,
+    "yearStart": 1748,
+    "yearEnd": null,
+    "radar": [
+      63,
+      65,
+      75,
+      79,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1748,
+        "title": "迷雾海上传说",
+        "quote": "据传每隔五十年便在英吉利海峡古德温沙洲雾海重现的婚礼悲剧幽灵船。"
+      }
+    ],
+    "summary": "据传每隔五十年便在英吉利海峡古德温沙洲雾海重现的婚礼悲剧幽灵船。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/lady_lovibond.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Aivasovsky Ivan Constantinovich storm 1872 IBI.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lady_Lovibond"
+      }
+    },
+    "detail": {
+      "shipType": "古德温沙洲幽灵帆船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "leg:ship:mv_joyita",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "乔伊塔号",
+    "nameEn": "MV Joyita",
+    "subtitle": "南太平洋失踪商船",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 1,
+    "yearStart": 1955,
+    "yearEnd": null,
+    "radar": [
+      63,
+      65,
+      75,
+      79,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1955,
+        "title": "迷雾海上传说",
+        "quote": "被称为“南太平洋的玛丽·西莱斯特号”，25名乘员在无风浪海域离奇消失。"
+      }
+    ],
+    "summary": "被称为“南太平洋的玛丽·西莱斯特号”，25名乘员在无风浪海域离奇消失。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/mv_joyita.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: MV Joyita 1955.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/MV_Joyita"
+      }
+    },
+    "detail": {
+      "shipType": "南太平洋失踪商船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:mv_lyubov_orlova",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "柳波夫奧瑞娃號",
+    "nameEn": "MV Lyubov Orlova",
+    "subtitle": "传奇幽灵船",
+    "era": "sail",
+    "faction": "intl",
+    "rarity": 1,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      63,
+      65,
+      75,
+      79,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "迷雾海上传说",
+        "quote": "柳波夫奥瑞娃号（英语：MV Lyubov Orlova）是一艘南斯拉夫建造邮轮，具备破冰能力。柳波夫奥瑞娃号于1976年建造，船身长90米，载重量为4250吨，可搭载110名乘客。"
+      }
+    ],
+    "summary": "柳波夫奥瑞娃号（英语：MV Lyubov Orlova）是一艘南斯拉夫建造邮轮，具备破冰能力。柳波夫奥瑞娃号于1976年建造，船身长90米，载重量为4250吨，可搭载110名乘客。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/mv_lyubov_orlova.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: MV Lyubov Orlowa Petermann Island.JPG",
+        "sourceUrl": "https://en.wikipedia.org/wiki/MV_Lyubov_Orlova"
+      }
+    },
+    "detail": {
+      "shipType": "传奇幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:pequod",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "佩科德号捕鲸船",
+    "nameEn": "Pequod",
+    "subtitle": "文学传奇捕鲸帆船",
+    "era": "sail",
+    "faction": "us",
+    "rarity": 1,
+    "yearStart": 1851,
+    "yearEnd": null,
+    "radar": [
+      67,
+      65,
+      67,
+      69,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1851,
+        "title": "经典航海篇章",
+        "quote": "亚哈船长倾尽执念追猎白色巨鲸莫比·迪克，最终化作漩涡中的宿命丰碑。"
+      }
+    ],
+    "summary": "亚哈船长倾尽执念追猎白色巨鲸莫比·迪克，最终化作漩涡中的宿命丰碑。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/pequod.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Moby Dick p91 illustration.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pequod_(Moby-Dick)"
+      }
+    },
+    "detail": {
+      "shipType": "文学传奇捕鲸帆船",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "leg:ship:pirate_ship",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "海盜船遊戲",
+    "nameEn": "Pirate ship",
+    "subtitle": "文学经典名船",
+    "era": "ironclad",
+    "faction": "intl",
+    "rarity": 1,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      67,
+      65,
+      67,
+      69,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:myth_hull"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "经典航海篇章",
+        "quote": "海盗船，游乐场内常见的机动游戏设施之一，是模仿童话故事中的古代海盗船只的游戏设施。它有趟开的座舱，可以像钟摆一样前后摆动，乘客置身其中，感受不同程度的重力及向心力，以及感受到周遭景物高速往返的刺激效果。"
+      }
+    ],
+    "summary": "海盗船，游乐场内常见的机动游戏设施之一，是模仿童话故事中的古代海盗船只的游戏设施。它有趟开的座舱，可以像钟摆一样前后摆动，乘客置身其中，感受不同程度的重力及向心力，以及感受到周遭景物高速往返的刺激效果。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/pirate_ship.webp",
+      "silhouetteId": "ship_ironclad",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Hudsonbay-Walibiworld.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pirate_ship_(ride)"
+      }
+    },
+    "detail": {
+      "shipType": "文学经典名船",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:sao_gabriel",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "圣加百列号",
+    "nameEn": "São Gabriel",
+    "subtitle": "达·伽马印度航路旗舰",
+    "era": "sail",
+    "faction": "es",
+    "rarity": 1,
+    "yearStart": 1497,
+    "yearEnd": null,
+    "radar": [
+      67,
+      65,
+      67,
+      69,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1497,
+        "title": "经典航海篇章",
+        "quote": "瓦斯科·达·伽马绕过好望角、首次打通欧亚海上航线的葡萄牙传奇旗舰。"
+      }
+    ],
+    "summary": "瓦斯科·达·伽马绕过好望角、首次打通欧亚海上航线的葡萄牙传奇旗舰。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/sao_gabriel.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: São Gabriel (Carrack) (cropped).jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/S%C3%A3o_Gabriel_(ship)"
+      }
+    },
+    "detail": {
+      "shipType": "达·伽马印度航路旗舰",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:ship_of_fools",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "愚人船",
+    "nameEn": "Ship of fools",
+    "subtitle": "文艺复兴寓言之舟",
+    "era": "sail",
+    "faction": "de",
+    "rarity": 1,
+    "yearStart": 1494,
+    "yearEnd": null,
+    "radar": [
+      67,
+      65,
+      67,
+      69,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1494,
+        "title": "经典航海篇章",
+        "quote": "满载众生百态却没有舵手的讽刺寓言巨船，映照大航海前夜的人世浮沉。"
+      }
+    ],
+    "summary": "满载众生百态却没有舵手的讽刺寓言巨船，映照大航海前夜的人世浮沉。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/ship_of_fools.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Nyeschip.titel.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ship_of_fools"
+      }
+    },
+    "detail": {
+      "shipType": "文艺复兴寓言之舟",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:ss_baychimo",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "贝奇莫号幽灵轮",
+    "nameEn": "SS Baychimo",
+    "subtitle": "北极钢壳蒸汽幽灵船",
+    "era": "ww2",
+    "faction": "uk",
+    "rarity": 1,
+    "yearStart": 1931,
+    "yearEnd": null,
+    "radar": [
+      63,
+      65,
+      75,
+      79,
+      69,
+      73
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1931,
+        "title": "迷雾海上传说",
+        "quote": "弃船后仍在阿拉斯加冰海无人漂泊三十八年、屡现屡隐的近代传奇鬼船。"
+      }
+    ],
+    "summary": "贝奇莫号（英语：SS Baychimo）是一艘1914年在瑞典建造的钢壳1,322吨的货轮，由哈德逊湾公司拥有，主要用于在加拿大西北地区的维多利亚岛海岸，向因纽特人定居点供应裘皮进行贸易。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/ss_baychimo.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Baychimo.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/SS_Baychimo"
+      }
+    },
+    "detail": {
+      "shipType": "北极钢壳蒸汽幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:ss_valencia",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "瓦伦西亚号",
+    "nameEn": "SS Valencia",
+    "subtitle": "蒸汽客轮幽灵传说",
+    "era": "ironclad",
+    "faction": "us",
+    "rarity": 1,
+    "yearStart": 1906,
+    "yearEnd": null,
+    "radar": [
+      63,
+      65,
+      75,
+      79,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1906,
+        "title": "迷雾海上传说",
+        "quote": "沉没于温哥华岛“太平洋墓场”后，救生艇与雾中船影流传数十年的海难传说。"
+      }
+    ],
+    "summary": "沉没于温哥华岛“太平洋墓场”后，救生艇与雾中船影流传数十年的海难传说。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/ss_valencia.webp",
+      "silhouetteId": "ship_ironclad",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: SS Valencia Side.png",
+        "sourceUrl": "https://en.wikipedia.org/wiki/SS_Valencia"
+      }
+    },
+    "detail": {
+      "shipType": "蒸汽客轮幽灵传说",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "leg:ship:takarabune",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "七福神宝船",
+    "nameEn": "Takarabune",
+    "subtitle": "东亚民俗祈福宝船",
+    "era": "ancient",
+    "faction": "jp",
+    "rarity": 1,
+    "yearStart": 1400,
+    "yearEnd": null,
+    "radar": [
+      63,
+      73,
+      67,
+      69,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:myth_hull",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1400,
+        "title": "神话传说纪元",
+        "quote": "满载珊瑚黄金与七福神，在新年初梦中驶入人间的东瀛祥瑞宝船。"
+      }
+    ],
+    "summary": "宝船（たからぶね / ほうせん）是搭载七福神和宝物的帆船，或描绘此船的图绘。亦是表现新年的季语，且据说在正月2日将宝船图置于枕下入眠就会有吉梦。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/takarabune.webp",
+      "silhouetteId": "ship_trireme",
+      "accentColor": "#d97706",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Takarabune by Hiroshige.png",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Takarabune"
+      }
+    },
+    "detail": {
+      "shipType": "东亚民俗祈福宝船",
+      "shipClassName": "神话传说名船",
+      "mainArmament": "神话庇佑与史诗航力",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:whydah_gally",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "维达号海盗旗舰",
+    "nameEn": "Whydah Gally",
+    "subtitle": "黑山姆海盗旗舰",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 1,
+    "yearStart": 1717,
+    "yearEnd": null,
+    "radar": [
+      67,
+      65,
+      67,
+      69,
+      69,
+      72
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:compass_chart"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1717,
+        "title": "经典航海篇章",
+        "quote": "“海盗王子”黑山姆·贝拉米的黄金战舰，迄今唯一经考古实证沉船的海盗旗舰。"
+      }
+    ],
+    "summary": "维达号（Whydah Gally，也有Whidah或Whidaw等拼法）是18世纪初的一艘大型贩奴船，后来被大西洋上的海盗头目黑山姆夺为旗舰，不久便于1717年4月26日在鳕角近海遭遇暴风雨触礁沉没，仅两人生还，船上估计载有4.5公吨的金银珠宝。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/whydah_gally.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Whydah-model.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Whydah_Gally"
+      }
+    },
+    "detail": {
+      "shipType": "黑山姆海盗旗舰",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "leg:ship:arctic_metagaz",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "北极幽灵运输轮",
+    "nameEn": "Arctic Metagaz",
+    "subtitle": "传奇幽灵船",
+    "era": "sail",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      54,
+      56,
+      66,
+      70,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "迷雾海上传说",
+        "quote": "MV Arctic Metagaz is a Russian-flagged LNG carrier that became notable as a ghost ship in early 2026."
+      }
+    ],
+    "summary": "MV Arctic Metagaz is a Russian-flagged LNG carrier that became notable as a ghost ship in early 2026.",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/arctic_metagaz.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Ship in Norway.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Arctic_Metagaz"
+      }
+    },
+    "detail": {
+      "shipType": "传奇幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:ghost_ship_of_new_haven",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "纽黑文幽灵船",
+    "nameEn": "Ghost ship of New Haven",
+    "subtitle": "传奇幽灵船",
+    "era": "sail",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      54,
+      56,
+      66,
+      70,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "迷雾海上传说",
+        "quote": "The Ghost Ship of New Haven is an oral legend, based on a historical event, in which the settlers of the New Haven Colony saw a vi…"
+      }
+    ],
+    "summary": "The Ghost Ship of New Haven is an oral legend, based on a historical event, in which the settlers of the New Haven Colony saw a vi…",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/ghost_ship_of_new_haven.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Vision_Of_The_Phantom_Ship,_1647,_Jesse_Talbot,_New_Haven_Colony,_lost_ship_of_Capt._Nathaniel_Turner,_Gov._Theophilus_Eaton_was_a_shareholder.png",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ghost_ship_of_New_Haven"
+      }
+    },
+    "detail": {
+      "shipType": "传奇幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:la_barca_de_aqueronte",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "阿刻戎冥河渡舟",
+    "nameEn": "La barca de Aqueronte",
+    "subtitle": "神话传说之舟",
+    "era": "ancient",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": -800,
+    "yearEnd": null,
+    "radar": [
+      54,
+      64,
+      58,
+      60,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:myth_hull",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": -800,
+        "title": "神话传说纪元",
+        "quote": "La barca de Aqueronte, translated in English as The Boat of Charon or Charon's Boat, is an 1887 oil-on-canvas and allegorical pain…"
+      }
+    ],
+    "summary": "La barca de Aqueronte, translated in English as The Boat of Charon or Charon's Boat, is an 1887 oil-on-canvas and allegorical pain…",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/la_barca_de_aqueronte.webp",
+      "silhouetteId": "ship_trireme",
+      "accentColor": "#d97706",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: La Barca de Aqueronte by Felix Resurreccion Hidalgo 1887.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/La_barca_de_Aqueronte"
+      }
+    },
+    "detail": {
+      "shipType": "神话传说之舟",
+      "shipClassName": "神话传说名船",
+      "mainArmament": "神话庇佑与史诗航力",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:marlborough",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "马尔伯勒号幽灵帆船",
+    "nameEn": "Marlborough",
+    "subtitle": "传奇幽灵船",
+    "era": "sail",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      54,
+      56,
+      66,
+      70,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "迷雾海上传说",
+        "quote": "Marlborough was an iron-built two-decked merchant sailing ship which disappeared in 1890."
+      }
+    ],
+    "summary": "Marlborough was an iron-built two-decked merchant sailing ship which disappeared in 1890.",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/marlborough.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Marlborough (ship, 1876) - SLV H99.220-322.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Marlborough_(1876_ship)"
+      }
+    },
+    "detail": {
+      "shipType": "传奇幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:mendam_berahi",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "满剌加王室宝船",
+    "nameEn": "Mendam Berahi",
+    "subtitle": "神话传说之舟",
+    "era": "ancient",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": -800,
+    "yearEnd": null,
+    "radar": [
+      54,
+      64,
+      58,
+      60,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:myth_hull",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": -800,
+        "title": "神话传说纪元",
+        "quote": "Mendam Berahi was a legendary royal galley said to have been used by the Malacca Sultanate in the early 16th century."
+      }
+    ],
+    "summary": "Mendam Berahi was a legendary royal galley said to have been used by the Malacca Sultanate in the early 16th century.",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/mendam_berahi.webp",
+      "silhouetteId": "ship_trireme",
+      "accentColor": "#d97706",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: A_Malay_galley_from_the_15th_to_16th_centuries.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mendam_Berahi"
+      }
+    },
+    "detail": {
+      "shipType": "神话传说之舟",
+      "shipClassName": "神话传说名船",
+      "mainArmament": "神话庇佑与史诗航力",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:mv_alta",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "阿尔塔号幽灵货轮",
+    "nameEn": "MV Alta",
+    "subtitle": "传奇幽灵船",
+    "era": "sail",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      54,
+      56,
+      66,
+      70,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "迷雾海上传说",
+        "quote": "MV Alta is an abandoned merchant vessel currently located in Ireland. Constructed in 1976 with the name Tananger, Alta was abandon…"
+      }
+    ],
+    "summary": "MV Alta is an abandoned merchant vessel currently located in Ireland. Constructed in 1976 with the name Tananger, Alta was abandon…",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/mv_alta.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Alta Coast Guard airdrop 1.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/MV_Alta"
+      }
+    },
+    "detail": {
+      "shipType": "传奇幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:resolven",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "雷索尔文号幽灵船",
+    "nameEn": "Resolven",
+    "subtitle": "传奇幽灵船",
+    "era": "sail",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      54,
+      56,
+      66,
+      70,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "迷雾海上传说",
+        "quote": "The SV Resolven was a merchant brig which was found abandoned on 29 August 1884, with her lifeboat missing, between Baccalieu Isla…"
+      }
+    ],
+    "summary": "The SV Resolven was a merchant brig which was found abandoned on 29 August 1884, with her lifeboat missing, between Baccalieu Isla…",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/resolven.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Brig Niagara full sail.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Resolven_(ship)"
+      }
+    },
+    "detail": {
+      "shipType": "传奇幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:ryou_un_maru",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "渔运丸幽灵渔船",
+    "nameEn": "Ryou-Un Maru",
+    "subtitle": "传奇幽灵船",
+    "era": "sail",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      54,
+      56,
+      66,
+      70,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "迷雾海上传说",
+        "quote": "Ryou-Un Maru (漁運丸; Fishing Luck) (also Ryō Un Maru) was a Japanese fishing boat that was washed away from its mooring in Aomori Pr…"
+      }
+    ],
+    "summary": "Ryou-Un Maru (漁運丸; Fishing Luck) (also Ryō Un Maru) was a Japanese fishing boat that was washed away from its mooring in Aomori Pr…",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/ryou_un_maru.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: 120404-G-IA651-038-FFV Ryou-un Maru.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ryou-Un_Maru"
+      }
+    },
+    "detail": {
+      "shipType": "传奇幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:shahrat",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "沙赫拉特神舟",
+    "nameEn": "Shahrat",
+    "subtitle": "神话传说之舟",
+    "era": "ancient",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": -800,
+    "yearEnd": null,
+    "radar": [
+      54,
+      64,
+      58,
+      60,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:myth_hull",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": -800,
+        "title": "神话传说纪元",
+        "quote": "Shahrat — legendary sea vessel."
+      }
+    ],
+    "summary": "Shahrat — legendary sea vessel.",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/shahrat.webp",
+      "silhouetteId": "ship_trireme",
+      "accentColor": "#d97706",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: MS DC 8 - Shahrat.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shahrat"
+      }
+    },
+    "detail": {
+      "shipType": "神话传说之舟",
+      "shipClassName": "神话传说名船",
+      "mainArmament": "神话庇佑与史诗航力",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:sm_ub_65",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "UB-65号潜艇",
+    "nameEn": "SM UB-65",
+    "subtitle": "传奇幽灵船",
+    "era": "sail",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      54,
+      56,
+      66,
+      70,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "迷雾海上传说",
+        "quote": "陛下之UB-65号艇（德语：SM UB 65）是德意志帝国海军于第一次世界大战期间建造的其中一艘UB-III型近岸潜艇或称U型潜艇。它由汉堡的伏尔铿船厂承建，于1917年6月26日新船下水，至同年8月18日交付使用。"
+      }
+    ],
+    "summary": "陛下之UB-65号艇（德语：SM UB 65）是德意志帝国海军于第一次世界大战期间建造的其中一艘UB-III型近岸潜艇或称U型潜艇。它由汉堡的伏尔铿船厂承建，于1917年6月26日新船下水，至同年8月18日交付使用。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/sm_ub_65.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: UB 148 at sea 2.jpeg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/SM_UB-65"
+      }
+    },
+    "detail": {
+      "shipType": "传奇幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:ss_alkimos",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "阿尔基莫斯号幽灵船",
+    "nameEn": "SS Alkimos",
+    "subtitle": "传奇幽灵船",
+    "era": "sail",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      54,
+      56,
+      66,
+      70,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "迷雾海上传说",
+        "quote": "Alkimos was a Greek-owned merchant ship which was wrecked on the coast north of Perth, Western Australia in 1963."
+      }
+    ],
+    "summary": "Alkimos was a Greek-owned merchant ship which was wrecked on the coast north of Perth, Western Australia in 1963.",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/ss_alkimos.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: Alkimos Wreck (Love Perth).jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/SS_Alkimos"
+      }
+    },
+    "detail": {
+      "shipType": "传奇幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:teignmouth_electron",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "廷茅斯电子号",
+    "nameEn": "Teignmouth Electron",
+    "subtitle": "传奇幽灵船",
+    "era": "sail",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      54,
+      56,
+      66,
+      70,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "迷雾海上传说",
+        "quote": "Teignmouth Electron was a 41-foot trimaran sailing vessel designed explicitly for Donald Crowhurst’s ill-fated attempt to sail aro…"
+      }
+    ],
+    "summary": "Teignmouth Electron was a 41-foot trimaran sailing vessel designed explicitly for Donald Crowhurst’s ill-fated attempt to sail aro…",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/teignmouth_electron.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: TeignmouthElectronWreck.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Teignmouth_Electron"
+      }
+    },
+    "detail": {
+      "shipType": "传奇幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:vital_spark",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "生命火花号蒸汽船",
+    "nameEn": "Vital Spark",
+    "subtitle": "文学经典名船",
+    "era": "ironclad",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      58,
+      56,
+      58,
+      60,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:literary_icon",
+      "leg:trait:myth_hull"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "经典航海篇章",
+        "quote": "The Vital Spark is the best known name associated with Clyde puffer boats, having been used in the fictional works created by Scot…"
+      }
+    ],
+    "summary": "The Vital Spark is the best known name associated with Clyde puffer boats, having been used in the fictional works created by Scot…",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/vital_spark.webp",
+      "silhouetteId": "ship_ironclad",
+      "accentColor": "#0ea5e9",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wikipedia / Copyright Holders (Non-commercial fan archive)",
+        "sourceTitle": "Wikipedia (en): In_the_Wake_of_the-Vital_Spark.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Vital_Spark"
+      }
+    },
+    "detail": {
+      "shipType": "文学经典名船",
+      "shipClassName": "文学与航海传奇",
+      "mainArmament": "传奇火炮 / 远洋风帆",
+      "fate": "lost"
+    }
+  },
+  {
+    "id": "leg:ship:yong_yu_sing_no_18",
+    "moduleId": "legend-voyage",
+    "category": "ship",
+    "name": "永裕興18號",
+    "nameEn": "Yong Yu Sing No. 18",
+    "subtitle": "传奇幽灵船",
+    "era": "sail",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1850,
+    "yearEnd": null,
+    "radar": [
+      54,
+      56,
+      66,
+      70,
+      60,
+      64
+    ],
+    "traitIds": [
+      "leg:trait:ghost_mist",
+      "leg:trait:literary_icon"
+    ],
+    "synergyTags": [
+      "mod:legend-voyage",
+      "leg:myth_ship",
+      "leg:ghost_ship"
+    ],
+    "snapshots": [
+      {
+        "year": 1850,
+        "title": "迷雾海上传说",
+        "quote": "永裕兴18号是一艘台湾渔船，在2020年与岸上失去联系后，船只在2021年初于中途岛附近被发现漂流且无人驻守。经调查后被推断船员可能因天气事件而失踪。"
+      }
+    ],
+    "summary": "永裕兴18号是一艘台湾渔船，在2020年与岸上失去联系后，船只在2021年初于中途岛附近被发现漂流且无人驻守。经调查后被推断船员可能因天气事件而失踪。",
+    "media": {
+      "origin": "historical_art",
+      "imagePath": "assets/cards/legend/ship/yong_yu_sing_no_18.webp",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#7c3aed",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Wikimedia Commons Contributors",
+        "sourceTitle": "Wikimedia Commons: 永裕興18號.jpg",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Yong_Yu_Sing_No._18"
+      }
+    },
+    "detail": {
+      "shipType": "传奇幽灵船",
+      "shipClassName": "幽灵船 / 海洋谜案",
+      "mainArmament": "迷雾幻影与诅咒之风",
+      "fate": "lost"
+    }
+  }
+]

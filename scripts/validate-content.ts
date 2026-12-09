@@ -1,9 +1,23 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
-import { ERAS, FACTIONS, SILHOUETTE_MAP } from '../src/data/constants.ts';
+import {
+  ERAS,
+  FACTIONS,
+  SILHOUETTE_MAP,
+  inflateCompactCard,
+  isExternalAssetPath,
+  resolveAssetUrl,
+} from '../src/data/index.ts';
 import { filterPackCards } from '../src/engine/probability.ts';
-import type { NavalCard, PackDefinition, SynergyDefinition, TraitDefinition } from '../src/data/types.ts';
+import type {
+  CatalogShardFile,
+  CatalogShardManifest,
+  NavalCard,
+  PackDefinition,
+  SynergyDefinition,
+  TraitDefinition,
+} from '../src/data/index.ts';
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -60,14 +74,29 @@ async function loadModuleContent(moduleDir: string) {
 }
 
 async function main(): Promise<void> {
+  const allowInflightExt = process.argv.includes('--allow-inflight-ext');
   const errors: string[] = [];
   const history = await loadModuleContent(path.join(ROOT, 'content', 'history-core'));
-  const wows = await loadModuleContent(path.join(ROOT, 'content', 'game-wows'));
 
-  const allCards = [...history.cards, ...wows.cards];
-  const allTraits = [...history.traits, ...wows.traits];
-  const allSynergies = [...history.synergies, ...wows.synergies];
-  const allPacks = [...history.packs, ...wows.packs];
+  // Dynamically discover & validate all extension modules under content/ (excluding history-core)
+  const contentEntries = await fs.readdir(path.join(ROOT, 'content'), { withFileTypes: true });
+  const extModDirs: string[] = [];
+  for (const e of contentEntries) {
+    if (!e.isDirectory() || e.name === 'history-core') continue;
+    if (await fileExists(path.join(ROOT, 'content', e.name, 'manifest.json'))) {
+      extModDirs.push(e.name);
+    }
+  }
+  extModDirs.sort();
+  const gameModules: Array<{ id: string; data: Awaited<ReturnType<typeof loadModuleContent>> }> = [];
+  for (const modId of extModDirs) {
+    gameModules.push({ id: modId, data: await loadModuleContent(path.join(ROOT, 'content', modId)) });
+  }
+
+  const allCards = [...history.cards, ...gameModules.flatMap((m) => m.data.cards)];
+  const allTraits = [...history.traits, ...gameModules.flatMap((m) => m.data.traits)];
+  const allSynergies = [...history.synergies, ...gameModules.flatMap((m) => m.data.synergies)];
+  const allPacks = [...history.packs, ...gameModules.flatMap((m) => m.data.packs)];
 
   const cardIds = new Set<string>();
   const traitIds = new Set(allTraits.map((t) => t.id));
@@ -114,56 +143,129 @@ async function main(): Promise<void> {
     if (card.media.imagePath) {
       referencedWebps.add(card.media.imagePath);
       imageCheckQueue.push(card);
-      if (card.moduleId === 'history-core') {
+      if (card.moduleId === 'history-core' || card.moduleId === 'legend-voyage') {
         if (!card.media.credit || !card.media.credit.license || !card.media.credit.author || !card.media.credit.sourceUrl) {
-          errors.push(`${card.id}: historical imagePath requires complete credit metadata (license, author, sourceUrl)`);
+          errors.push(`${card.id}: ${card.moduleId} imagePath requires complete credit metadata (license, author, sourceUrl)`);
         } else {
           creditCount++;
         }
-      } else if (card.moduleId === 'game-wows') {
+      } else if (card.moduleId.startsWith('game-') || card.moduleId === 'media-cinema') {
         if (card.media.credit?.license !== 'GAME_FAN_NONCOMMERCIAL') {
-          errors.push(`${card.id}: game-wows imagePath requires GAME_FAN_NONCOMMERCIAL credit`);
+          errors.push(`${card.id}: ${card.moduleId} imagePath requires GAME_FAN_NONCOMMERCIAL credit`);
+        }
+      }
+    }
+  }
+
+  let externalShardCount = 0;
+  let externalCardCount = 0;
+  let externalLocalWebpCount = 0;
+  let externalRemoteCdnCount = 0;
+  let externalBudgetMB = 600;
+  const shardLocalCheckQueue: Array<{ id: string; imagePath: string }> = [];
+
+  const manifestPath = path.join(PUBLIC_DIR, 'catalog', 'manifest.json');
+  if (await fileExists(manifestPath)) {
+    const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf-8')) as CatalogShardManifest;
+    externalBudgetMB = manifest.localWebpBudgetMB || 600;
+    if (manifest.schemaVersion !== 1 || !Array.isArray(manifest.shards)) {
+      errors.push('public/catalog/manifest.json: invalid schemaVersion or shards array');
+    } else {
+      externalShardCount = manifest.shards.length;
+      for (const meta of manifest.shards) {
+        const shardPath = path.join(PUBLIC_DIR, meta.file);
+        if (!(await fileExists(shardPath))) {
+          errors.push(`Missing catalog shard file: ${meta.file}`);
+          continue;
+        }
+        const shard = JSON.parse(await fs.readFile(shardPath, 'utf-8')) as CatalogShardFile;
+        if (!Array.isArray(shard.cards)) {
+          errors.push(`Shard ${meta.file}: cards must be an array`);
+          continue;
+        }
+        if (shard.cards.length !== meta.count) {
+          errors.push(`Shard ${meta.file}: manifest count (${meta.count}) != actual (${shard.cards.length})`);
+        }
+        for (const tuple of shard.cards) {
+          const card = inflateCompactCard(tuple, shard.moduleId || 'history-core');
+          externalCardCount += 1;
+          if (cardIds.has(card.id)) {
+            errors.push(`Shard ${meta.file}: duplicate card id ${card.id}`);
+          }
+          cardIds.add(card.id);
+          if (!(card.era in ERAS)) errors.push(`${card.id}: unknown era ${card.era}`);
+          if (!(card.faction in FACTIONS)) errors.push(`${card.id}: unknown faction ${card.faction}`);
+          if (![0, 1, 2, 3, 4].includes(card.rarity)) errors.push(`${card.id}: invalid rarity ${card.rarity}`);
+          if (card.media.imagePath) {
+            if (isExternalAssetPath(card.media.imagePath)) {
+              const resolved = resolveAssetUrl(card.media.imagePath);
+              if (!resolved.startsWith('https://') && !resolved.startsWith('http://')) {
+                errors.push(`${card.id}: unresolvable external imagePath ${card.media.imagePath}`);
+              } else {
+                externalRemoteCdnCount += 1;
+              }
+            } else {
+              referencedWebps.add(card.media.imagePath);
+              shardLocalCheckQueue.push({ id: card.id, imagePath: card.media.imagePath });
+              externalLocalWebpCount += 1;
+            }
+          }
         }
       }
     }
   }
 
   let cursor = 0;
+  const combinedImgQueue: Array<{ id: string; imagePath: string }> = [
+    ...imageCheckQueue.map((c) => ({ id: c.id, imagePath: c.media.imagePath! })),
+    ...shardLocalCheckQueue,
+  ];
   async function imgWorker() {
-    while (cursor < imageCheckQueue.length) {
-      const card = imageCheckQueue[cursor++];
-      const diskPath = path.join(PUBLIC_DIR, card.media.imagePath!);
+    while (cursor < combinedImgQueue.length) {
+      const item = combinedImgQueue[cursor++];
+      const diskPath = path.join(PUBLIC_DIR, item.imagePath);
       if (!(await fileExists(diskPath))) {
-        errors.push(`${card.id}: missing imagePath file ${card.media.imagePath}`);
+        errors.push(`${item.id}: missing imagePath file ${item.imagePath}`);
         continue;
       }
       webpCount++;
       const st = await fs.stat(diskPath);
       totalWebpBytes += st.size;
       if (st.size < MIN_WEBP_BYTES || st.size > MAX_WEBP_BYTES) {
-        errors.push(`${card.id}: image size ${(st.size / 1024).toFixed(1)} KB outside standard [2..55 KB] (${card.media.imagePath})`);
+        errors.push(`${item.id}: image size ${(st.size / 1024).toFixed(1)} KB outside standard [2..55 KB] (${item.imagePath})`);
       }
       try {
         const meta = await sharp(diskPath).metadata();
         if (meta.format !== 'webp') {
-          errors.push(`${card.id}: image format must be webp, got ${meta.format}`);
+          errors.push(`${item.id}: image format must be webp, got ${meta.format}`);
         }
         if (meta.width !== STANDARD_W || meta.height !== STANDARD_H) {
-          errors.push(`${card.id}: image dimensions must be ${STANDARD_W}x${STANDARD_H}, got ${meta.width}x${meta.height}`);
+          errors.push(`${item.id}: image dimensions must be ${STANDARD_W}x${STANDARD_H}, got ${meta.width}x${meta.height}`);
         }
       } catch (err) {
-        errors.push(`${card.id}: unreadable image ${card.media.imagePath} (${(err as Error).message})`);
+        errors.push(`${item.id}: unreadable image ${item.imagePath} (${(err as Error).message})`);
       }
     }
   }
   await Promise.all(Array.from({ length: CONCURRENCY }, () => imgWorker()));
 
+  if (totalWebpBytes > (externalBudgetMB + 5) * 1024 * 1024) {
+    errors.push(
+      `Total local WebP size ${(totalWebpBytes / (1024 * 1024)).toFixed(2)} MB exceeds configured budget ${externalBudgetMB} MB`,
+    );
+  }
+
   const diskWebps = (await listByExt(path.join(PUBLIC_DIR, 'assets', 'cards'), '.webp')).map((p) =>
     path.relative(PUBLIC_DIR, p).replace(/\\/g, '/'),
   );
+  let inflightExtCount = 0;
   for (const rel of diskWebps) {
     if (!referencedWebps.has(rel)) {
-      errors.push(`Orphan unreferenced WebP asset: ${rel}`);
+      if (allowInflightExt && rel.startsWith('assets/cards/ext/')) {
+        inflightExtCount += 1;
+      } else {
+        errors.push(`Orphan unreferenced WebP asset: ${rel}`);
+      }
     }
   }
 
@@ -196,14 +298,17 @@ async function main(): Promise<void> {
   }
 
   console.log('Validation PASSED:');
-  console.log(`  history-core cards : ${history.cards.length}`);
-  console.log(`  game-wows cards    : ${wows.cards.length}`);
-  console.log(`  total cards        : ${allCards.length}`);
+  console.log(`  core history cards : ${history.cards.length}`);
+  for (const gm of gameModules) {
+    console.log(`  ${gm.id.padEnd(18)} : ${gm.data.cards.length} cards, ${gm.data.packs.length} packs`);
+  }
+  console.log(`  external shards    : ${externalShardCount} shards (${externalCardCount} cards: ${externalLocalWebpCount} local WebP + ${externalRemoteCdnCount} remote CDN)`);
+  console.log(`  GRAND TOTAL cards  : ${allCards.length + externalCardCount}`);
   console.log(`  packs              : ${allPacks.length}`);
   console.log(`  traits             : ${allTraits.length}`);
   console.log(`  synergies          : ${allSynergies.length}`);
   console.log(
-    `  verified WebP imgs : ${webpCount} / ${allCards.length} (credited PD/CC: ${creditCount}, total ${(totalWebpBytes / (1024 * 1024)).toFixed(2)} MB, avg ${(totalWebpBytes / 1024 / Math.max(1, webpCount)).toFixed(1)} KB)`,
+    `  verified local WebP: ${webpCount} files (${(totalWebpBytes / (1024 * 1024)).toFixed(2)} / ${externalBudgetMB} MB budget, avg ${(totalWebpBytes / 1024 / Math.max(1, webpCount)).toFixed(1)} KB; core PD/CC credits: ${creditCount})${inflightExtCount > 0 ? ` [+${inflightExtCount} inflight ext WebPs]` : ''}`,
   );
 }
 

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "leg:pack:all",
+    "moduleId": "legend-voyage",
+    "name": "传奇航海综合包",
+    "subtitle": "Myths, Pirates & Explorers · 5张",
+    "shelf": "legend",
+    "cardsPerPack": 5,
+    "foilStyle": "gold",
+    "emblemId": "sail",
+    "categoryRatio": { "ship": 0.4, "figure": 0.6 },
+    "filter": { "moduleIds": ["legend-voyage"] }
+  },
+  {
+    "id": "leg:pack:myth_ships",
+    "moduleId": "legend-voyage",
+    "name": "神话传说与文学名船包",
+    "subtitle": "Mythic, Literary & Ghost Ships · 3张",
+    "shelf": "legend",
+    "cardsPerPack": 3,
+    "foilStyle": "amethyst",
+    "emblemId": "sail",
+    "filter": { "moduleIds": ["legend-voyage"], "categories": ["ship"] }
+  },
+  {
+    "id": "leg:pack:pirates_explorers",
+    "moduleId": "legend-voyage",
+    "name": "传奇海盗与大航海家包",
+    "subtitle": "Pirates & Great Explorers · 3张",
+    "shelf": "legend",
+    "cardsPerPack": 3,
+    "foilStyle": "paper",
+    "emblemId": "swords",
+    "filter": { "moduleIds": ["legend-voyage"], "categories": ["figure"] }
+  }
+]

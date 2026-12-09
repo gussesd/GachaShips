@@ -12,7 +12,50 @@ function readBaseUrl(): string {
   return '/';
 }
 
+export function isExternalAssetPath(pathOrUrl: string): boolean {
+  return (
+    pathOrUrl.startsWith('https://') ||
+    pathOrUrl.startsWith('http://') ||
+    pathOrUrl.startsWith('wm:') ||
+    pathOrUrl.startsWith('wmo:')
+  );
+}
+
+/**
+ * Resolve either:
+ * - Local relative path (`assets/cards/...`) against Vite BASE_URL
+ * - Direct Wikimedia Commons 500px CDN shorthand (`wm:<h0>/<h01>/<File_Name.jpg>`)
+ * - Direct Wikimedia Commons original file shorthand (`wmo:<h0>/<h01>/<File_Name.jpg>`)
+ * - Full external HTTPS image URL from any wiki / CDN (`https://...`)
+ */
 export function resolveAssetUrl(relativePath: string): string {
+  if (!relativePath) return '';
+  if (relativePath.startsWith('https://') || relativePath.startsWith('http://')) {
+    return relativePath;
+  }
+  if (relativePath.startsWith('wm:')) {
+    const rest = relativePath.slice(3);
+    const parts = rest.split('/');
+    if (parts.length >= 3) {
+      const h0 = parts[0];
+      const h01 = parts[1];
+      const rawFile = parts.slice(2).join('/');
+      const enc = encodeURIComponent(rawFile).replace(/%2F/g, '/');
+      const isWebp = /\.webp$/i.test(rawFile);
+      const thumbFile = isWebp ? `500px-${enc}.png` : `500px-${enc}`;
+      return `https://upload.wikimedia.org/wikipedia/commons/thumb/${h0}/${h01}/${enc}/${thumbFile}`;
+    }
+  }
+  if (relativePath.startsWith('wmo:')) {
+    const rest = relativePath.slice(4);
+    const parts = rest.split('/');
+    if (parts.length >= 3) {
+      const h0 = parts[0];
+      const h01 = parts[1];
+      const enc = encodeURIComponent(parts.slice(2).join('/')).replace(/%2F/g, '/');
+      return `https://upload.wikimedia.org/wikipedia/commons/${h0}/${h01}/${enc}`;
+    }
+  }
   const cleanPath = relativePath.replace(/^\/+/, '');
   const base = readBaseUrl();
   if (!base || base === './') {

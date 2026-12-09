@@ -1,0 +1,58 @@
+[
+  {
+    "id": "wsg:trait:flagship_glory",
+    "name": "皇家海军的荣耀",
+    "tier": 4,
+    "description": "旗舰光环大幅提升全队航速与暴击率，率领舰队抢占 T 优阵位",
+    "scoreBonus": 7
+  },
+  {
+    "id": "wsg:trait:air_supremacy",
+    "name": "航空制空开幕",
+    "tier": 3,
+    "description": "航母编队夺取制空权并在开幕阶段实施毁灭性航空轰炸",
+    "scoreBonus": 5
+  },
+  {
+    "id": "wsg:trait:big_seven",
+    "name": "Big Seven · 齐射",
+    "tier": 4,
+    "description": "炮击战触发多目标重炮齐射，穿透敌方主力舰装甲",
+    "scoreBonus": 8
+  },
+  {
+    "id": "wsg:trait:missile_salvo",
+    "name": "开幕导弹齐射",
+    "tier": 4,
+    "description": "导弹驱逐/导弹巡洋舰在开幕阶段发射反舰导弹精确打击",
+    "scoreBonus": 8
+  },
+  {
+    "id": "wsg:trait:night_torp",
+    "name": "夜战闭幕雷击",
+    "tier": 2,
+    "description": "驱逐与轻巡凭借高雷装在夜战阶段实现以小博大",
+    "scoreBonus": 4
+  },
+  {
+    "id": "wsg:trait:sub_ambush",
+    "name": "先制水下伏击",
+    "tier": 2,
+    "description": "潜艇编队发动先制鱼雷突袭，规避常规水面炮火",
+    "scoreBonus": 4
+  },
+  {
+    "id": "wsg:trait:armor_guard",
+    "name": "重装铁壁护航",
+    "tier": 2,
+    "description": "以厚重装甲为相邻友舰分担炮击伤害",
+    "scoreBonus": 4
+  },
+  {
+    "id": "wsg:trait:retrofit_mod",
+    "name": "港区改造跃升",
+    "tier": 3,
+    "description": "完成改造觉醒专属技能与更高星级实力",
+    "scoreBonus": 5
+  }
+]

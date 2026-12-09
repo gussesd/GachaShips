@@ -88,7 +88,12 @@ function resolveFoilTone(pack: PackDefinition): FoilTone | null {
   if (pack.foilStyle === 'gold') return 'gold';
   if (pack.foilStyle === 'prismatic') return 'prismatic';
   if (pack.foilStyle === 'amethyst') return 'purple';
-  if (pack.foilStyle === 'cobalt' && (pack.shelf === 'rare' || pack.shelf === 'game')) return 'blue';
+  if (
+    pack.foilStyle === 'cobalt' &&
+    (pack.shelf === 'rare' || pack.shelf === 'game' || pack.shelf === 'legend' || pack.shelf === 'cinema')
+  ) {
+    return 'blue';
+  }
   return null;
 }
 
@@ -331,6 +336,14 @@ function resolveNonFoilBackground(ctx: CanvasRenderingContext2D, pack: PackDefin
   if (id === 'wows:pack:harbor_standard') {
     paintSpaceBg(ctx, 104, 150, seed, 'ocean');
     return { medallionDark: '#0d2240', rim: '#9bd8ff', emblemMain: '#eaf6ff', emblemAccent: '#38bdf8' };
+  }
+  if (id === 'leg:pack:pirates_explorers') {
+    paintGroundBg(ctx, 104, 150, '#78461c', '#2c1709');
+    return { medallionDark: '#3d200b', rim: '#f7db9e', emblemMain: '#fff2cc', emblemAccent: '#f59e0b' };
+  }
+  if (id === 'cin:pack:naval_war') {
+    paintSeigaihaBg(ctx, 104, 150, '#1e324a', '#132236', '#09111f');
+    return { medallionDark: '#0e1a2b', rim: '#dbeafe', emblemMain: '#eff6ff', emblemAccent: '#ef4444' };
   }
   if (id === 'hist:pack:equipment') {
     paintSpaceBg(ctx, 104, 150, seed, 'steel');
@@ -854,7 +867,21 @@ function paintPackLabel(
     ctx.fillText(pack.name, 52, 74, 82);
     ctx.font = '600 4.6px system-ui, sans-serif';
     ctx.globalAlpha = 0.72;
-    ctx.fillText(pack.moduleId === 'game-wows' ? 'WORLD OF WARSHIPS' : 'OPENCARD ARCHIVE', 52, 86, 82);
+    const backBrand =
+      pack.moduleId === 'game-wows'
+        ? 'WORLD OF WARSHIPS'
+        : pack.moduleId === 'game-azurlane'
+          ? 'AZUR LANE'
+          : pack.moduleId === 'game-kancolle'
+            ? 'KANTAI COLLECTION'
+            : pack.moduleId === 'game-wsg'
+              ? 'WARSHIP GIRLS R'
+              : pack.moduleId === 'legend-voyage'
+                ? 'LEGEND & VOYAGE'
+                : pack.moduleId === 'media-cinema'
+                  ? 'MARITIME CINEMA'
+                  : 'OPENCARD ARCHIVE';
+    ctx.fillText(backBrand, 52, 86, 82);
     ctx.globalAlpha = 1;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';

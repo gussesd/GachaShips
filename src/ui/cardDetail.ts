@@ -115,6 +115,13 @@ function getLifeFacts(card: NavalCard): [string, string][] {
     ];
   }
   const d = card.detail;
+  if (card.moduleId === 'media-cinema') {
+    return [
+      ['题材', d.theater],
+      ['公映', d.dateText],
+      ['主创', d.keyParticipants[0] ?? d.outcome],
+    ];
+  }
   return [
     ['战区', d.theater],
     ['日期', d.dateText],

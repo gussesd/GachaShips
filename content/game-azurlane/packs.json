@@ -1,0 +1,112 @@
+[
+  {
+    "id": "al:pack:all",
+    "moduleId": "game-azurlane",
+    "name": "碧蓝航线·综合建造池",
+    "subtitle": "Azur Lane All · 5张",
+    "shelf": "game",
+    "cardsPerPack": 5,
+    "foilStyle": "cobalt",
+    "emblemId": "star",
+    "filter": { "moduleIds": ["game-azurlane"] }
+  },
+  {
+    "id": "al:pack:us",
+    "moduleId": "game-azurlane",
+    "name": "碧蓝·白鹰建造包",
+    "subtitle": "Eagle Union · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "cobalt",
+    "emblemId": "star",
+    "filter": { "moduleIds": ["game-azurlane"], "factions": ["us"] }
+  },
+  {
+    "id": "al:pack:uk",
+    "moduleId": "game-azurlane",
+    "name": "碧蓝·皇家建造包",
+    "subtitle": "Royal Navy · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "cobalt",
+    "emblemId": "crown",
+    "filter": { "moduleIds": ["game-azurlane"], "factions": ["uk"] }
+  },
+  {
+    "id": "al:pack:jp",
+    "moduleId": "game-azurlane",
+    "name": "碧蓝·重樱建造包",
+    "subtitle": "Sakura Empire · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "sun",
+    "filter": { "moduleIds": ["game-azurlane"], "factions": ["jp"] }
+  },
+  {
+    "id": "al:pack:de",
+    "moduleId": "game-azurlane",
+    "name": "碧蓝·铁血建造包",
+    "subtitle": "Iron Blood · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "cross",
+    "filter": { "moduleIds": ["game-azurlane"], "factions": ["de"] }
+  },
+  {
+    "id": "al:pack:cn",
+    "moduleId": "game-azurlane",
+    "name": "碧蓝·东煌建造包",
+    "subtitle": "Dragon Empery · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "gold",
+    "emblemId": "dragon",
+    "filter": { "moduleIds": ["game-azurlane"], "factions": ["cn"] }
+  },
+  {
+    "id": "al:pack:ru",
+    "moduleId": "game-azurlane",
+    "name": "碧蓝·北方联合包",
+    "subtitle": "Northern Parliament · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "anchor",
+    "filter": { "moduleIds": ["game-azurlane"], "factions": ["ru"] }
+  },
+  {
+    "id": "al:pack:fr",
+    "moduleId": "game-azurlane",
+    "name": "碧蓝·鸢尾教国包",
+    "subtitle": "Iris & Vichya · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "cobalt",
+    "emblemId": "compass",
+    "filter": { "moduleIds": ["game-azurlane"], "factions": ["fr"] }
+  },
+  {
+    "id": "al:pack:it",
+    "moduleId": "game-azurlane",
+    "name": "碧蓝·撒丁帝国包",
+    "subtitle": "Sardegna Empire · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "paper",
+    "emblemId": "sail",
+    "filter": { "moduleIds": ["game-azurlane"], "factions": ["it"] }
+  },
+  {
+    "id": "al:pack:special",
+    "moduleId": "game-azurlane",
+    "name": "碧蓝·META与特型包",
+    "subtitle": "META & Collab · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "amethyst",
+    "emblemId": "blueprint",
+    "filter": { "moduleIds": ["game-azurlane"], "tagsAny": ["al:special"] }
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "wsg:syn:cn_fleet",
+    "name": "舰R · 东海龙旗",
+    "description": "收录 3 名战舰少女R 中国海军舰娘",
+    "requirement": { "type": "tag_count", "tag": "wsg:faction:cn", "count": 3 },
+    "rewardExp": 3
+  },
+  {
+    "id": "wsg:syn:us_fleet",
+    "name": "舰R · 太平洋特混编队",
+    "description": "收录 6 名战舰少女R 美国海军舰娘",
+    "requirement": { "type": "tag_count", "tag": "wsg:faction:us", "count": 6 },
+    "rewardExp": 3
+  },
+  {
+    "id": "wsg:syn:uk_fleet",
+    "name": "舰R · 日不落皇家舰队",
+    "description": "收录 6 名战舰少女R 英国海军舰娘",
+    "requirement": { "type": "tag_count", "tag": "wsg:faction:uk", "count": 6 },
+    "rewardExp": 3
+  },
+  {
+    "id": "wsg:syn:de_fleet",
+    "name": "舰R · 铁血北海舰队",
+    "description": "收录 5 名战舰少女R 德国海军舰娘",
+    "requirement": { "type": "tag_count", "tag": "wsg:faction:de", "count": 5 },
+    "rewardExp": 3
+  },
+  {
+    "id": "wsg:syn:jp_fleet",
+    "name": "舰R · 联合舰队主力",
+    "description": "收录 6 名战舰少女R 日本海军舰娘",
+    "requirement": { "type": "tag_count", "tag": "wsg:faction:jp", "count": 6 },
+    "rewardExp": 3
+  },
+  {
+    "id": "wsg:syn:euro_alliance",
+    "name": "舰R · 欧陆诸国舰队",
+    "description": "收录 5 名战舰少女R 苏/法/意/欧舰娘",
+    "requirement": { "type": "tag_count", "tag": "wsg:euro", "count": 5 },
+    "rewardExp": 4
+  }
+]

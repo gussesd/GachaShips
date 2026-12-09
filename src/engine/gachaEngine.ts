@@ -18,6 +18,7 @@ import type {
 import type { ModuleRegistry } from '../modules/index.ts';
 import {
   applySoftPityWeights,
+  buildRarityBuckets,
   computeLevelWeights,
   filterPackCards,
   pickCardInPack,
@@ -35,6 +36,8 @@ import {
   createInitialSave,
   decodeShareCard,
   encodeShareCard,
+  getStorageBackendName,
+  loadSaveFromIndexedDB,
   loadSaveFromLocalStorage,
   parseSaveJson,
   persistSaveToLocalStorage,
@@ -51,6 +54,22 @@ export class GachaEngine {
   private save: SaveDataV1;
   private rng: () => number;
 
+  // Version-keyed O(1) caches for 10k–1M+ scale
+  private cacheRegistryVersion = -1;
+  private availablePacksCache: PackDefinition[] = [];
+  private packByIdCache = new Map<string, PackDefinition>();
+  private packPoolCache = new Map<string, NavalCard[]>();
+  private packBucketsCache = new Map<string, NavalCard[][]>();
+  private baseStatsCache: {
+    totalCards: number;
+    byCategory: Record<CardCategory, number>;
+    byRarity: Record<RarityTier, number>;
+    byModule: Record<string, { name: string; total: number }>;
+  } | null = null;
+  private saveMutationVersion = 0;
+  private lastFilterCacheKey = '';
+  private lastFilterResult: NavalCard[] = [];
+
   constructor(registry: ModuleRegistry, initialSave?: SaveDataV1, rng: () => number = Math.random) {
     this.registry = registry;
     this.rng = rng;
@@ -58,6 +77,83 @@ export class GachaEngine {
     this.save = initialSave ? structuredClone(initialSave) : loadSaveFromLocalStorage(defaultIds);
     this.registry.setEnabledModules(this.save.settings.enabledModules);
     this.save.settings.enabledModules = this.registry.getEnabledModuleIds();
+  }
+
+  private ensureRegistryIndexes(): void {
+    const ver = this.registry.getVersion();
+    if (this.cacheRegistryVersion === ver) return;
+    this.cacheRegistryVersion = ver;
+    this.packPoolCache.clear();
+    this.packBucketsCache.clear();
+    this.packByIdCache.clear();
+    this.lastFilterCacheKey = '';
+    this.lastFilterResult = [];
+
+    const activeCards = this.registry.getCards(false);
+    const enabledPacks = this.registry.getPacks(false);
+    const available: PackDefinition[] = [];
+    for (const pack of enabledPacks) {
+      const pool = filterPackCards(pack, activeCards);
+      if (pool.length > 0) {
+        available.push(pack);
+        this.packByIdCache.set(pack.id, pack);
+        this.packPoolCache.set(pack.id, pool);
+        this.packBucketsCache.set(pack.id, buildRarityBuckets(pool));
+      }
+    }
+    this.availablePacksCache = available;
+
+    const byCategory: Record<CardCategory, number> = {
+      ship: 0,
+      equipment: 0,
+      figure: 0,
+      battle: 0,
+    };
+    const byRarity: Record<RarityTier, number> = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0 };
+    const byModule: Record<string, { name: string; total: number }> = {};
+    for (const m of this.registry.getEnabledModules()) {
+      byModule[m.manifest.id] = { name: m.manifest.name, total: 0 };
+    }
+    for (let i = 0; i < activeCards.length; i++) {
+      const c = activeCards[i];
+      byCategory[c.category] += 1;
+      byRarity[c.rarity] += 1;
+      if (byModule[c.moduleId]) byModule[c.moduleId].total += 1;
+    }
+    this.baseStatsCache = {
+      totalCards: activeCards.length,
+      byCategory,
+      byRarity,
+      byModule,
+    };
+  }
+
+  async hydrateSaveFromIndexedDB(): Promise<boolean> {
+    const idbSave = await loadSaveFromIndexedDB(this.registry.getEnabledModuleIds());
+    if (!idbSave) return false;
+    const idbOwned = Object.keys(idbSave.collection).length;
+    const curOwned = Object.keys(this.save.collection).length;
+    if (
+      idbSave.updatedAt > this.save.updatedAt ||
+      (this.save.updatedAt === 0 && idbOwned > 0) ||
+      idbOwned > curOwned
+    ) {
+      this.save = idbSave;
+      this.registry.setEnabledModules(this.save.settings.enabledModules);
+      this.save.settings.enabledModules = this.registry.getEnabledModuleIds();
+      this.saveMutationVersion += 1;
+      this.lastFilterCacheKey = '';
+      return true;
+    }
+    return false;
+  }
+
+  getStorageBackendName(): 'indexeddb+local' | 'indexeddb' | 'local' {
+    return getStorageBackendName();
+  }
+
+  getTotalCatalogCount(): number {
+    return this.registry.getTotalCardCount(false);
   }
 
   getSave(): SaveDataV1 {
@@ -97,6 +193,7 @@ export class GachaEngine {
     else current.delete(moduleId);
     this.registry.setEnabledModules(Array.from(current));
     this.save.settings.enabledModules = this.registry.getEnabledModuleIds();
+    this.save.settings.knownModules = this.registry.getAllManifests().map((m) => m.id);
     this.touchAndPersist();
   }
 
@@ -113,18 +210,18 @@ export class GachaEngine {
   }
 
   getAvailablePacks(): PackDefinition[] {
-    const activeCards = this.getAllActiveCards();
-    return this.registry.getPacks(false).filter((p) => filterPackCards(p, activeCards).length > 0);
+    this.ensureRegistryIndexes();
+    return this.availablePacksCache;
   }
 
   getPackById(packId: string): PackDefinition | undefined {
-    return this.getAvailablePacks().find((p) => p.id === packId);
+    this.ensureRegistryIndexes();
+    return this.packByIdCache.get(packId);
   }
 
   getPackCardCount(packId: string): number {
-    const pack = this.getPackById(packId);
-    if (!pack) return 0;
-    return filterPackCards(pack, this.getAllActiveCards()).length;
+    this.ensureRegistryIndexes();
+    return this.packPoolCache.get(packId)?.length ?? 0;
   }
 
   getMatchedPacksForCard(card: NavalCard): PackDefinition[] {
@@ -134,9 +231,10 @@ export class GachaEngine {
   }
 
   getPackOddsPreview(packId: string): PackOddsPreview | null {
-    const pack = this.getPackById(packId);
+    this.ensureRegistryIndexes();
+    const pack = this.packByIdCache.get(packId);
     if (!pack) return null;
-    const pool = filterPackCards(pack, this.getAllActiveCards());
+    const pool = this.packPoolCache.get(packId) ?? [];
     const base = pack.weightsOverride ?? computeLevelWeights(this.save.player.level);
     const probs = applySoftPityWeights(base, this.save.pity);
     return {
@@ -175,8 +273,9 @@ export class GachaEngine {
       throw new Error(`Not enough packs for ${packId}: have ${ownedPacks}, need ${countToOpen}`);
     }
 
-    const activeCards = this.getAllActiveCards();
-    const packPool = filterPackCards(pack, activeCards);
+    this.ensureRegistryIndexes();
+    const packPool = this.packPoolCache.get(packId) ?? [];
+    const packBuckets = this.packBucketsCache.get(packId);
     if (packPool.length === 0) {
       throw new Error(`Pack ${packId} has empty card pool`);
     }
@@ -199,6 +298,7 @@ export class GachaEngine {
         packPool,
         this.save.collection,
         this.rng,
+        packBuckets,
       );
       const score = computeCardScore(card, traitMap, snapshotIndex);
       const existing = this.save.collection[card.id];
@@ -295,75 +395,71 @@ export class GachaEngine {
   }
 
   getFilteredCards(filter: CollectionFilter = {}): NavalCard[] {
-    const cards = this.registry.getCards(true).filter((c) => {
-      if (!this.registry.isModuleEnabled(c.moduleId) && !this.save.collection[c.id]) {
-        return false;
-      }
-      if (filter.moduleId && filter.moduleId !== 'all' && c.moduleId !== filter.moduleId) {
-        return false;
-      }
-      if (filter.category && filter.category !== 'all' && c.category !== filter.category) {
-        return false;
-      }
-      if (filter.era && filter.era !== 'all' && c.era !== filter.era) {
-        return false;
-      }
-      if (filter.faction && filter.faction !== 'all' && c.faction !== filter.faction) {
-        return false;
-      }
-      if (filter.rarity !== undefined && filter.rarity !== 'all' && c.rarity !== filter.rarity) {
-        return false;
-      }
+    const cacheKey = `${this.registry.getVersion()}|${this.saveMutationVersion}|${filter.moduleId ?? ''}|${filter.category ?? ''}|${filter.era ?? ''}|${filter.faction ?? ''}|${filter.rarity ?? ''}|${filter.ownedOnly ? 1 : 0}|${filter.favoriteOnly ? 1 : 0}|${(filter.search ?? '').trim().toLowerCase()}`;
+    if (cacheKey === this.lastFilterCacheKey) {
+      return this.lastFilterResult;
+    }
+
+    const q = (filter.search ?? '').trim().toLowerCase();
+    const allCards = this.registry.getCards(true);
+    const out: NavalCard[] = [];
+
+    for (let i = 0; i < allCards.length; i++) {
+      const c = allCards[i];
       const entry = this.save.collection[c.id];
-      if (filter.ownedOnly && !entry) return false;
-      if (filter.favoriteOnly && !entry?.favorite) return false;
-      if (filter.search && filter.search.trim().length > 0) {
-        const q = filter.search.trim().toLowerCase();
-        const hay = `${c.name} ${c.nameEn} ${c.subtitle ?? ''} ${c.summary}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-    return cards.sort((a, b) => b.rarity - a.rarity || a.yearStart - b.yearStart);
+      if (!this.registry.isModuleEnabled(c.moduleId) && !entry) continue;
+      if (filter.moduleId && filter.moduleId !== 'all' && c.moduleId !== filter.moduleId) continue;
+      if (filter.category && filter.category !== 'all' && c.category !== filter.category) continue;
+      if (filter.era && filter.era !== 'all' && c.era !== filter.era) continue;
+      if (filter.faction && filter.faction !== 'all' && c.faction !== filter.faction) continue;
+      if (filter.rarity !== undefined && filter.rarity !== 'all' && c.rarity !== filter.rarity) continue;
+      if (filter.ownedOnly && !entry) continue;
+      if (filter.favoriteOnly && !entry?.favorite) continue;
+      if (q.length > 0 && !this.registry.getSearchKey(c).includes(q)) continue;
+      out.push(c);
+    }
+
+    out.sort((a, b) => b.rarity - a.rarity || a.yearStart - b.yearStart);
+    this.lastFilterCacheKey = cacheKey;
+    this.lastFilterResult = out;
+    return out;
   }
 
   getCollectionStats(): CollectionStats {
-    const cards = this.getAllActiveCards();
+    this.ensureRegistryIndexes();
+    const base = this.baseStatsCache!;
+
     const byCategory: Record<CardCategory, { total: number; owned: number }> = {
-      ship: { total: 0, owned: 0 },
-      equipment: { total: 0, owned: 0 },
-      figure: { total: 0, owned: 0 },
-      battle: { total: 0, owned: 0 },
+      ship: { total: base.byCategory.ship, owned: 0 },
+      equipment: { total: base.byCategory.equipment, owned: 0 },
+      figure: { total: base.byCategory.figure, owned: 0 },
+      battle: { total: base.byCategory.battle, owned: 0 },
     };
     const byRarity: Record<RarityTier, { total: number; owned: number }> = {
-      0: { total: 0, owned: 0 },
-      1: { total: 0, owned: 0 },
-      2: { total: 0, owned: 0 },
-      3: { total: 0, owned: 0 },
-      4: { total: 0, owned: 0 },
+      0: { total: base.byRarity[0], owned: 0 },
+      1: { total: base.byRarity[1], owned: 0 },
+      2: { total: base.byRarity[2], owned: 0 },
+      3: { total: base.byRarity[3], owned: 0 },
+      4: { total: base.byRarity[4], owned: 0 },
     };
     const byModule: Record<string, { name: string; total: number; owned: number }> = {};
-
-    for (const m of this.registry.getEnabledModules()) {
-      byModule[m.manifest.id] = { name: m.manifest.name, total: 0, owned: 0 };
+    for (const [id, m] of Object.entries(base.byModule)) {
+      byModule[id] = { name: m.name, total: m.total, owned: 0 };
     }
 
+    // O(owned) scan instead of O(totalCatalog)
     let ownedCards = 0;
-    for (const c of cards) {
-      const owned = Boolean(this.save.collection[c.id]);
-      if (owned) ownedCards++;
-      byCategory[c.category].total += 1;
-      if (owned) byCategory[c.category].owned += 1;
-      byRarity[c.rarity].total += 1;
-      if (owned) byRarity[c.rarity].owned += 1;
-      if (byModule[c.moduleId]) {
-        byModule[c.moduleId].total += 1;
-        if (owned) byModule[c.moduleId].owned += 1;
-      }
+    for (const cardId of Object.keys(this.save.collection)) {
+      const c = this.registry.findCardById(cardId);
+      if (!c || !this.registry.isModuleEnabled(c.moduleId)) continue;
+      ownedCards += 1;
+      byCategory[c.category].owned += 1;
+      byRarity[c.rarity].owned += 1;
+      if (byModule[c.moduleId]) byModule[c.moduleId].owned += 1;
     }
 
     return {
-      totalCards: cards.length,
+      totalCards: base.totalCards,
       ownedCards,
       byCategory,
       byRarity,
@@ -376,11 +472,17 @@ export class GachaEngine {
       this.registry.getSynergies(false),
       this.save.collection,
       this.registry.getCards(true),
+      (id) => this.registry.findCardById(id),
     );
   }
 
   getTrophyStates(): TrophyState[] {
-    return computeTrophyStates(this.save, this.registry.getCards(true));
+    const ownedCards: NavalCard[] = [];
+    for (const cardId of Object.keys(this.save.collection)) {
+      const c = this.registry.findCardById(cardId);
+      if (c) ownedCards.push(c);
+    }
+    return computeTrophyStates(this.save, ownedCards);
   }
 
   exportSaveJson(): string {
@@ -440,6 +542,7 @@ export class GachaEngine {
 
   private touchAndPersist(): void {
     this.save.updatedAt = Date.now();
+    this.saveMutationVersion += 1;
     persistSaveToLocalStorage(this.save);
   }
 }

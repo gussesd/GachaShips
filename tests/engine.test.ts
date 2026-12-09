@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { RARITIES } from '../src/data/index.ts';
+import {
+  RARITIES,
+  inflateCompactCard,
+  isExternalAssetPath,
+  resolveAssetUrl,
+} from '../src/data/index.ts';
+import type { CompactCardTuple } from '../src/data/index.ts';
 import { createDefaultRegistry } from '../src/modules/index.ts';
 import {
   computeCardScore,
@@ -73,6 +79,14 @@ describe('OpenCard Naval Gacha Engine', () => {
     engine.setModuleEnabled('game-wows', true);
     expect(engine.getAvailablePacks().some((p) => p.moduleId === 'game-wows')).toBe(true);
     expect(engine.getAllActiveCards().some((c) => c.moduleId === 'game-wows')).toBe(true);
+
+    // Verify new extension modules (ship-girl games, legend-voyage & media-cinema) isolate & toggle cleanly
+    for (const modId of ['game-azurlane', 'game-kancolle', 'game-wsg', 'legend-voyage', 'media-cinema']) {
+      expect(engine.getAllActiveCards().some((c) => c.moduleId === modId)).toBe(false);
+      engine.setModuleEnabled(modId, true);
+      expect(engine.getAvailablePacks().some((p) => p.moduleId === modId)).toBe(true);
+      expect(engine.getAllActiveCards().some((c) => c.moduleId === modId)).toBe(true);
+    }
   });
 
   it('encodes and decodes share card codes and rejects tampered codes', () => {
@@ -106,5 +120,62 @@ describe('OpenCard Naval Gacha Engine', () => {
     for (const pack of registry.getPacks(true)) {
       expect(filterPackCards(pack, allCards).length).toBeGreaterThan(0);
     }
+  });
+
+  it('resolves hybrid local WebP, direct Wikimedia CDN shorthand, and external wiki URLs', () => {
+    expect(isExternalAssetPath('assets/cards/history/ship/yamato.webp')).toBe(false);
+    expect(isExternalAssetPath('wm:d/df/Greek_Galleys.jpg')).toBe(true);
+    expect(isExternalAssetPath('https://upload.wikimedia.org/wikipedia/en/thumb/a/ab/Ship.jpg/500px-Ship.jpg')).toBe(true);
+
+    expect(resolveAssetUrl('wm:d/df/Greek_Galleys.jpg')).toBe(
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Greek_Galleys.jpg/500px-Greek_Galleys.jpg',
+    );
+    expect(resolveAssetUrl('wm:a/ab/Photo.webp')).toBe(
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Photo.webp/500px-Photo.webp.png',
+    );
+    expect(resolveAssetUrl('https://example.org/ship.png')).toBe('https://example.org/ship.png');
+  });
+
+  it('inflates compact shard tuples and scales smoothly to 50,000+ cards', () => {
+    const registry = createDefaultRegistry();
+    const synthetic: ReturnType<typeof inflateCompactCard>[] = [];
+    for (let i = 0; i < 50000; i++) {
+      const tuple: CompactCardTuple = [
+        `scale_ship_${i}`,
+        0,
+        `测试远洋舰 ${i}`,
+        `Test Vessel ${i}`,
+        (i % 7),
+        (i % 15),
+        ((i % 5) as 0 | 1 | 2 | 3 | 4),
+        1900 + (i % 120),
+        null,
+        [60, 58, 66, 54, 62, 70],
+        '驱逐舰',
+        'wm:d/df/Greek_Galleys.jpg',
+        5,
+        'Scale benchmark vessel',
+      ];
+      synthetic.push(inflateCompactCard(tuple, 'history-core'));
+    }
+
+    const added = registry.appendModuleCards('history-core', synthetic);
+    expect(added).toBe(50000);
+    expect(registry.findCardById('hist:ship:scale_ship_49999')?.name).toBe('测试远洋舰 49999');
+
+    const save = createInitialSave();
+    save.packs['hist:pack:all_eras'] = 10;
+    const engine = createGachaEngine(registry, save);
+
+    const t0 = performance.now();
+    const out = engine.openPack('hist:pack:all_eras', 10);
+    const stats = engine.getCollectionStats();
+    const searchRes = engine.getFilteredCards({ search: 'scale_ship' });
+    const elapsedMs = performance.now() - t0;
+
+    expect(out.items.length).toBe(50);
+    expect(stats.totalCards).toBeGreaterThan(52000);
+    expect(Array.isArray(searchRes)).toBe(true);
+    expect(elapsedMs).toBeLessThan(1500);
   });
 });

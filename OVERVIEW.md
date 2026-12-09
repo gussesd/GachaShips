@@ -5,7 +5,7 @@
 
 ## 1. 当前项目状态
 
-- **当前版本**：`v0.3.0`（1:1 复刻 `100bcards` 暖白纸桌与实体印刷卡 UI + `ani.linxy.dev` SR/SSR/UR 分级开包演出 + 双模块 **2,049 卡** [史实 1,240 + WoWS 全量 809] + **2,048** 张同域名 WebP 原图 + 28 个 SVG 海军剪影 + 30 卡包 / 26 羁绊 / 150 对跨模块联动 + 本地 `/editor.html` 可视化配卡预览器）
+- **当前版本**：`v0.4.0`（百万级分片底座 + `IndexedDB` 大容量存档 + `O(1)` 索引与抽卡 + **37,800 卡**七模块全图鉴 [核心史实 1,240 + 14 分片 33,756 + 神话名船与大航海传奇 214 + 银幕航海影史 180 + WoWS 809 + 碧蓝航线 613 + 舰C 330 + 战舰少女R 658] + 63 卡包 / 82 词条 / 52 羁绊 + 600 MB 稀有度优先本地 WebP 预算 + 自定义域名 `ship.maashiro.cloud` 部署）
 - **开发模式**：完整模式（多职责域分层架构，支持 GitHub Pages 公开部署）
 - **技术栈**：Vite + TypeScript + WebGL + Canvas 2D + Web Audio（零后端纯静态）
 
@@ -14,7 +14,7 @@
 | 职责域 | 总接口 | 外部是否可直连内部文件 | 对外能力 | 备注 |
 | --- | --- | --- | --- | --- |
 | `data` | `src/data/index.ts` | 否 | 领域类型定义、时代/阵营/品类常量、剪影清单、`resolveAssetUrl` | 纯只读契约层，无业务逻辑 |
-| `modules` | `src/modules/index.ts` | 否 | `ModuleRegistry`、按配置与构建开关聚合 `history-core` 与 `game-wows` | 隔离史实库与游戏模块 |
+| `modules` | `src/modules/index.ts` | 否 | `ModuleRegistry`、按配置与构建开关聚合 `history-core`、`legend-voyage`、`media-cinema` 与四大游戏模块 | 隔离史实、传奇、影史与游戏模块 |
 | `engine` | `src/engine/index.ts` | 否 | `GachaEngine`、抽卡概率与三层保底、评分、羁绊/奖杯、存档读写与分享码 | 核心状态唯一来源，严禁依赖 DOM |
 | `render` | `src/render/index.ts` | 否 | `PackStageRenderer` (WebGL 3D 撕包)、`getPackThumbDataUrl`、双模卡面、`renderRadarSvg`、`FxOverlay`、`FX_PALETTES`、`SoundEngine`、`renderShareCardCanvas` | 纯表现层，禁止篡改业务状态 |
 | `ui` | `src/ui/index.ts` | 否 | `mountAppUI`、`renderFullCardHtml`、`bindCardTilt`（开包台/市场/图鉴/奖杯/弹窗） | 仅读取 `engine` 状态并派发意图 |

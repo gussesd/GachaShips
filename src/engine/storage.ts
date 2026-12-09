@@ -1,14 +1,36 @@
 import type { NavalCard, SaveDataV1 } from '../data/index.ts';
+import {
+  isIndexedDBSupported,
+  readSaveFromIndexedDB,
+  writeSaveToIndexedDB,
+} from './idbStorage.ts';
 
 export const SAVE_STORAGE_KEY = 'opencard-naval-v1';
+const LOCAL_STORAGE_MAX_BYTES = 3_500_000; // Leave headroom under 5MB browser quota; IndexedDB stores 100k–1M+ cards
+let lastStorageBackend: 'indexeddb+local' | 'indexeddb' | 'local' = 'local';
 
-export function createInitialSave(enabledModules: string[] = ['history-core', 'game-wows']): SaveDataV1 {
+export function getStorageBackendName(): 'indexeddb+local' | 'indexeddb' | 'local' {
+  return lastStorageBackend;
+}
+
+const DEFAULT_BUILTIN_MODULES = [
+  'history-core',
+  'legend-voyage',
+  'media-cinema',
+  'game-wows',
+  'game-azurlane',
+  'game-kancolle',
+  'game-wsg',
+];
+
+export function createInitialSave(enabledModules: string[] = DEFAULT_BUILTIN_MODULES): SaveDataV1 {
   return {
     schemaVersion: 1,
     updatedAt: Date.now(),
     settings: {
       visualMode: 'auto',
-      enabledModules,
+      enabledModules: [...enabledModules],
+      knownModules: [...enabledModules],
       soundEnabled: true,
       reducedMotion: false,
     },
@@ -31,6 +53,11 @@ export function createInitialSave(enabledModules: string[] = ['history-core', 'g
       'hist:pack:ww2': 2,
       'hist:pack:ancient_sail': 2,
       'wows:pack:harbor_standard': 2,
+      'al:pack:all': 2,
+      'kc:pack:all': 2,
+      'wsg:pack:all': 2,
+      'leg:pack:all': 2,
+      'cin:pack:all': 2,
     },
     collection: {},
     unlockedSynergies: [],
@@ -43,6 +70,13 @@ export function loadSaveFromLocalStorage(defaultModules: string[]): SaveDataV1 {
     if (typeof localStorage === 'undefined') return createInitialSave(defaultModules);
     const raw = localStorage.getItem(SAVE_STORAGE_KEY);
     if (!raw) return createInitialSave(defaultModules);
+    const probe = JSON.parse(raw) as { __idbOnly?: boolean };
+    if (probe && probe.__idbOnly) {
+      const placeholder = createInitialSave(defaultModules);
+      placeholder.updatedAt = 0; // IndexedDB hydration will immediately overwrite
+      lastStorageBackend = 'indexeddb';
+      return placeholder;
+    }
     const parsed = parseSaveJson(raw, defaultModules);
     return parsed.ok ? parsed.data : createInitialSave(defaultModules);
   } catch {
@@ -51,12 +85,42 @@ export function loadSaveFromLocalStorage(defaultModules: string[]): SaveDataV1 {
 }
 
 export function persistSaveToLocalStorage(save: SaveDataV1): void {
-  try {
-    if (typeof localStorage === 'undefined') return;
-    localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(save));
-  } catch {
-    // Ignore storage quota errors in restricted private browsing
+  const serialized = JSON.stringify(save);
+  const hasIdb = isIndexedDBSupported();
+
+  // Always mirror into IndexedDB for 100k–1M+ collection durability
+  if (hasIdb) {
+    void writeSaveToIndexedDB(serialized);
   }
+
+  try {
+    if (typeof localStorage === 'undefined') {
+      lastStorageBackend = hasIdb ? 'indexeddb' : 'local';
+      return;
+    }
+    if (serialized.length <= LOCAL_STORAGE_MAX_BYTES) {
+      localStorage.setItem(SAVE_STORAGE_KEY, serialized);
+      lastStorageBackend = hasIdb ? 'indexeddb+local' : 'local';
+    } else {
+      // Save exceeded 3.5MB: keep a lightweight sentinel in localStorage and persist full state in IndexedDB
+      localStorage.setItem(
+        SAVE_STORAGE_KEY,
+        JSON.stringify({ schemaVersion: 1, __idbOnly: true, updatedAt: save.updatedAt }),
+      );
+      lastStorageBackend = 'indexeddb';
+    }
+  } catch {
+    lastStorageBackend = hasIdb ? 'indexeddb' : 'local';
+  }
+}
+
+export async function loadSaveFromIndexedDB(defaultModules: string[]): Promise<SaveDataV1 | null> {
+  const raw = await readSaveFromIndexedDB();
+  if (!raw) return null;
+  const parsed = parseSaveJson(raw, defaultModules);
+  if (!parsed.ok) return null;
+  lastStorageBackend = 'indexeddb+local';
+  return parsed.data;
 }
 
 const LEGACY_PACK_MIGRATION: Record<string, string> = {
@@ -81,7 +145,7 @@ function migrateLegacyPacks(rawPacks: Record<string, unknown>): Record<string, n
 
 export function parseSaveJson(
   raw: string,
-  fallbackModules: string[] = ['history-core', 'game-wows'],
+  fallbackModules: string[] = DEFAULT_BUILTIN_MODULES,
 ): { ok: true; data: SaveDataV1 } | { ok: false; error: string } {
   try {
     const obj = JSON.parse(raw) as Partial<SaveDataV1>;
@@ -89,14 +153,27 @@ export function parseSaveJson(
       return { ok: false, error: '无效存档版本（需要 schemaVersion: 1）' };
     }
     const base = createInitialSave(fallbackModules);
+    const savedEnabled = Array.isArray(obj.settings?.enabledModules)
+      ? obj.settings.enabledModules.filter((s): s is string => typeof s === 'string')
+      : base.settings.enabledModules;
+    // Auto-enable newly shipped extension modules for older saves that hadn't seen them yet
+    const prevKnown = Array.isArray(obj.settings?.knownModules)
+      ? new Set(obj.settings.knownModules.filter((s): s is string => typeof s === 'string'))
+      : new Set(['history-core', 'game-wows']);
+    const mergedEnabled = [...savedEnabled];
+    for (const modId of fallbackModules) {
+      if (!prevKnown.has(modId) && !mergedEnabled.includes(modId)) {
+        mergedEnabled.push(modId);
+      }
+    }
+    const nextKnown = Array.from(new Set([...prevKnown, ...fallbackModules, ...mergedEnabled]));
     const merged: SaveDataV1 = {
       schemaVersion: 1,
       updatedAt: typeof obj.updatedAt === 'number' ? obj.updatedAt : Date.now(),
       settings: {
         visualMode: obj.settings?.visualMode === 'silhouette' ? 'silhouette' : 'auto',
-        enabledModules: Array.isArray(obj.settings?.enabledModules)
-          ? obj.settings.enabledModules.filter((s): s is string => typeof s === 'string')
-          : base.settings.enabledModules,
+        enabledModules: mergedEnabled,
+        knownModules: nextKnown,
         soundEnabled: obj.settings?.soundEnabled ?? true,
         reducedMotion: obj.settings?.reducedMotion ?? false,
       },

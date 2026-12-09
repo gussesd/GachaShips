@@ -1,0 +1,101 @@
+[
+  {
+    "id": "wsg:pack:all",
+    "moduleId": "game-wsg",
+    "name": "舰R·港区综合建造池",
+    "subtitle": "Warship Girls R All · 5张",
+    "shelf": "game",
+    "cardsPerPack": 5,
+    "foilStyle": "amethyst",
+    "emblemId": "anchor",
+    "filter": { "moduleIds": ["game-wsg"] }
+  },
+  {
+    "id": "wsg:pack:cn",
+    "moduleId": "game-wsg",
+    "name": "舰R·中国海军舰娘包",
+    "subtitle": "WSG China · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "gold",
+    "emblemId": "dragon",
+    "filter": { "moduleIds": ["game-wsg"], "factions": ["cn"] }
+  },
+  {
+    "id": "wsg:pack:us",
+    "moduleId": "game-wsg",
+    "name": "舰R·美国海军舰娘包",
+    "subtitle": "WSG USN · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "cobalt",
+    "emblemId": "star",
+    "filter": { "moduleIds": ["game-wsg"], "factions": ["us"] }
+  },
+  {
+    "id": "wsg:pack:uk",
+    "moduleId": "game-wsg",
+    "name": "舰R·英国皇家舰娘包",
+    "subtitle": "WSG Royal Navy · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "cobalt",
+    "emblemId": "crown",
+    "filter": { "moduleIds": ["game-wsg"], "factions": ["uk"] }
+  },
+  {
+    "id": "wsg:pack:jp",
+    "moduleId": "game-wsg",
+    "name": "舰R·日本海军舰娘包",
+    "subtitle": "WSG IJN · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "sun",
+    "filter": { "moduleIds": ["game-wsg"], "factions": ["jp"] }
+  },
+  {
+    "id": "wsg:pack:de",
+    "moduleId": "game-wsg",
+    "name": "舰R·德国海军舰娘包",
+    "subtitle": "WSG Germany · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "cross",
+    "filter": { "moduleIds": ["game-wsg"], "factions": ["de"] }
+  },
+  {
+    "id": "wsg:pack:ru",
+    "moduleId": "game-wsg",
+    "name": "舰R·苏俄海军舰娘包",
+    "subtitle": "WSG USSR/Russia · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "anchor",
+    "filter": { "moduleIds": ["game-wsg"], "factions": ["ru"] }
+  },
+  {
+    "id": "wsg:pack:fr",
+    "moduleId": "game-wsg",
+    "name": "舰R·法国海军舰娘包",
+    "subtitle": "WSG France · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "cobalt",
+    "emblemId": "compass",
+    "filter": { "moduleIds": ["game-wsg"], "factions": ["fr"] }
+  },
+  {
+    "id": "wsg:pack:it_eu",
+    "moduleId": "game-wsg",
+    "name": "舰R·意欧与诸国舰娘包",
+    "subtitle": "Italy / Europe / World · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "paper",
+    "emblemId": "sail",
+    "filter": { "moduleIds": ["game-wsg"], "factions": ["it", "nl", "es", "nordic", "pan_america", "pan_asia", "intl"] }
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": "game-azurlane",
+  "name": "碧蓝航线专题 (Azur Lane)",
+  "version": "0.4.0",
+  "kind": "game_extension",
+  "description": "《碧蓝航线》全阵营舰娘收藏模块：涵盖白鹰、皇家、重樱、铁血、东煌、北方联合、自由鸢尾/维希教廷、撒丁帝国与 META/联动角色，支持与史实原型战舰跨模块对照。",
+  "defaultEnabled": true,
+  "badge": {
+    "label": "碧蓝",
+    "color": "#0ea5e9"
+  },
+  "licenseNotice": "本模块为非商业粉丝向收藏展示。《碧蓝航线 (Azur Lane)》及其角色立绘、名称与设定版权均归蛮啾网络 (Manjuu)、勇仕网络 (Yongshi) 及哔哩哔哩/Yostar 等各自权利人所有。数据与立绘整理自公开社区 AzurAPI / Wiki，可在「关于与模块」中随时一键停用。"
+}
