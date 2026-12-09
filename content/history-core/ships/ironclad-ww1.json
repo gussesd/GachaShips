@@ -1,0 +1,565 @@
+[
+  {
+    "id": "hist:ship:warrior",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "勇士号",
+    "nameEn": "HMS Warrior (1860)",
+    "subtitle": "世界第一艘全铁壳蒸汽战列舰",
+    "era": "ironclad",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1860,
+    "yearEnd": 1883,
+    "radar": [
+      74,
+      80,
+      74,
+      34,
+      70,
+      88
+    ],
+    "traitIds": [
+      "trait:first_ironclad",
+      "trait:iron_belt"
+    ],
+    "synergyTags": [
+      "era:ironclad",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1861,
+        "month": 8,
+        "title": "泰晤士船厂首次全速试航",
+        "quote": "任何木壳军舰只需遇到她，就会像玻璃瓶撞上铁锤一样碎裂。",
+        "weight": 1
+      }
+    ],
+    "summary": "英国皇家海军为回应法国光荣号而建造的世界首艘全铁壳远洋铁甲护卫舰，集风帆、蒸汽机与4.5英寸熟铁装甲于一身。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_ironclad",
+      "accentColor": "#3b82f6",
+      "imagePath": "assets/cards/history/ship/warrior.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "geni",
+        "sourceTitle": "HMS warriorjune20092",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HMS_warriorjune20092.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "全铁壳铁甲护卫舰",
+      "shipClassName": "勇士级铁甲舰",
+      "displacementTons": 9137,
+      "speedKnots": 14.3,
+      "mainArmament": "110磅后膛线膛炮 + 68磅滑膛炮共40门",
+      "fate": "museum"
+    }
+  },
+  {
+    "id": "hist:ship:monitor",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "莫尼特号",
+    "nameEn": "USS Monitor",
+    "subtitle": "旋转炮塔的现代战舰鼻祖",
+    "era": "ironclad",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1862,
+    "yearEnd": 1862,
+    "radar": [
+      66,
+      84,
+      48,
+      72,
+      24,
+      90
+    ],
+    "traitIds": [
+      "trait:first_ironclad",
+      "trait:iron_belt"
+    ],
+    "synergyTags": [
+      "era:ironclad",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1862,
+        "month": 3,
+        "title": "汉普顿锚地“铁甲初战”",
+        "quote": "圆桶般的双联装蒸汽旋转炮塔缓缓转过半圈，近距离的铅弹只在装甲上留下浅坑。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "美国南北战争期间联邦海军建造的低干舷铁甲浅水重炮舰，首创全装甲蒸汽旋转炮塔，彻底淘汰了固定舷炮布局。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_ironclad",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/ship/monitor.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Public Archive Contributor",
+        "sourceTitle": "USS Monitor at sea",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Monitor_at_sea.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "旋转炮塔浅水铁甲舰",
+      "shipClassName": "莫尼特型",
+      "displacementTons": 987,
+      "speedKnots": 8,
+      "mainArmament": "11英寸达尔格伦滑膛炮 × 2（双联装旋转炮塔）",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "hist:ship:dingyuan",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "定远号",
+    "nameEn": "Dingyuan",
+    "subtitle": "亚洲第一巨舰·北洋旗舰",
+    "era": "ironclad",
+    "faction": "cn",
+    "rarity": 3,
+    "yearStart": 1881,
+    "yearEnd": 1895,
+    "radar": [
+      84,
+      88,
+      52,
+      30,
+      56,
+      94
+    ],
+    "traitIds": [
+      "trait:iron_belt",
+      "trait:unsung_sacrifice"
+    ],
+    "synergyTags": [
+      "battle:yellow_sea",
+      "faction:cn"
+    ],
+    "snapshots": [
+      {
+        "year": 1894,
+        "month": 9,
+        "title": "大东沟海战信号旗杆折断",
+        "quote": "主炮首轮齐射震塌飞桥，然而305毫米主炮与14英寸复合装甲仍在烈火中死守阵线。",
+        "rarityShift": 1,
+        "weight": 1
+      },
+      {
+        "year": 1885,
+        "month": 10,
+        "title": "抵华入列成军",
+        "quote": "德国伏尔铿船厂打造的七千吨铁甲堡垒驶入旅顺口，一时震动东亚海疆。",
+        "weight": 1
+      }
+    ],
+    "summary": "清末北洋水师7,335吨级铁甲主力旗舰，装备四门305毫米克虏伯主炮，在黄海海战独抗联合舰队主力且舰身中弹百余发而不沉。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_ironclad",
+      "accentColor": "#e11d48",
+      "imagePath": "assets/cards/history/ship/dingyuan.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "TING-YUEN, 1882-95",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dingyuan_(ship,_1884)_-_NH_1926_-_cropped.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "一等铁甲炮塔舰",
+      "shipClassName": "定远级铁甲舰",
+      "displacementTons": 7335,
+      "speedKnots": 14.5,
+      "mainArmament": "305mm 克虏伯后膛炮 × 4",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "hist:ship:zhiyuan",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "致远号",
+    "nameEn": "Zhiyuan",
+    "subtitle": "冲锋陷阵的穹甲快船",
+    "era": "ironclad",
+    "faction": "cn",
+    "rarity": 2,
+    "yearStart": 1886,
+    "yearEnd": 1894,
+    "radar": [
+      68,
+      54,
+      78,
+      54,
+      52,
+      92
+    ],
+    "traitIds": [
+      "trait:unsung_sacrifice",
+      "trait:ramming_prow"
+    ],
+    "synergyTags": [
+      "battle:yellow_sea",
+      "faction:cn"
+    ],
+    "snapshots": [
+      {
+        "year": 1894,
+        "month": 9,
+        "title": "黄海海战全速撞向吉野",
+        "quote": "“吾辈从军卫国，早置生死于度外！”弹药将尽的致远号鼓足蒸汽，直冲敌舰旗舰。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "英国阿姆斯特朗船厂建造的北洋水师穹甲防护巡洋舰，1894年黄海海战中在管带邓世昌率领下负伤冲撞吉野号，壮烈殉国。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_ironclad",
+      "accentColor": "#e11d48",
+      "imagePath": "assets/cards/history/ship/zhiyuan.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Chihyuan1",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chihyuan1.JPG"
+      }
+    },
+    "detail": {
+      "shipType": "穹甲防护巡洋舰",
+      "shipClassName": "致远级巡洋舰",
+      "displacementTons": 2300,
+      "speedKnots": 18,
+      "mainArmament": "210mm 主炮 × 3 + 152mm 副炮 × 2",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "hist:ship:mikasa",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "三笠号",
+    "nameEn": "Mikasa",
+    "subtitle": "前无畏时代的Z字旗旗舰",
+    "era": "ironclad",
+    "faction": "jp",
+    "rarity": 3,
+    "yearStart": 1900,
+    "yearEnd": null,
+    "radar": [
+      80,
+      82,
+      62,
+      34,
+      62,
+      94
+    ],
+    "traitIds": [
+      "trait:crossing_the_t",
+      "trait:iron_belt"
+    ],
+    "synergyTags": [
+      "battle:tsushima",
+      "faction:jp"
+    ],
+    "snapshots": [
+      {
+        "year": 1905,
+        "month": 5,
+        "title": "对马海峡升起Z字信号旗",
+        "quote": "“皇国兴废，在此一战！”全舰队冒险实施敌前大回转，稳稳抢占了T字有利位置。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "英国维克斯船厂建造的日本联合舰队敷岛级前无畏战列舰，1905年作为东乡平八郎旗舰赢得对马海战胜利，现永久保存于横须贺。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_dreadnought",
+      "accentColor": "#ef4444",
+      "imagePath": "assets/cards/history/ship/mikasa.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Japanese battleship Mikasa",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Japanese_battleship_Mikasa.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "前无畏战列舰",
+      "shipClassName": "敷岛级战列舰",
+      "displacementTons": 15140,
+      "speedKnots": 18,
+      "mainArmament": "305mm 双联装主炮 × 2 + 152mm 副炮 × 14",
+      "fate": "museum"
+    },
+    "linkedCardId": "wows:ship:mikasa"
+  },
+  {
+    "id": "hist:ship:dreadnought",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "无畏号",
+    "nameEn": "HMS Dreadnought (1906)",
+    "subtitle": "以一舰之力定义整个时代",
+    "era": "dreadnought",
+    "faction": "uk",
+    "rarity": 4,
+    "yearStart": 1906,
+    "yearEnd": 1923,
+    "radar": [
+      90,
+      86,
+      72,
+      36,
+      70,
+      100
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "era:dreadnought",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1906,
+        "month": 12,
+        "title": "一年零一天建成入役",
+        "quote": "十门统一口径12英寸主炮与帕森斯蒸汽轮机合体，世上所有前无畏战列舰在今天同时过时。",
+        "rarityShift": 1,
+        "weight": 1
+      },
+      {
+        "year": 1915,
+        "month": 3,
+        "title": "撞沉德国U-29号潜艇",
+        "quote": "她是历史上唯一一艘亲手撞沉过敌方潜艇的战列舰。",
+        "weight": 1
+      }
+    ],
+    "summary": "1906年英国建成的划时代战列舰，首创“全重炮统一口径”+“蒸汽轮机高速推进”，引发全球海军无畏舰竞赛并命名了一个时代。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_dreadnought",
+      "accentColor": "#3b82f6",
+      "imagePath": "assets/cards/history/ship/dreadnought.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Adam Cuerden",
+        "sourceTitle": "HMS Dreadnought 1906 H61017",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HMS_Dreadnought_1906_H61017.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "无畏型战列舰",
+      "shipClassName": "无畏级首舰",
+      "displacementTons": 18110,
+      "speedKnots": 21,
+      "mainArmament": "305mm 双联装主炮 × 5",
+      "fate": "scrapped"
+    },
+    "linkedCardId": "wows:ship:dreadnought"
+  },
+  {
+    "id": "hist:ship:seydlitz",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "塞德利茨号",
+    "nameEn": "SMS Seydlitz",
+    "subtitle": "日德兰的不沉铁血战巡",
+    "era": "dreadnought",
+    "faction": "de",
+    "rarity": 2,
+    "yearStart": 1912,
+    "yearEnd": 1919,
+    "radar": [
+      78,
+      86,
+      82,
+      40,
+      62,
+      86
+    ],
+    "traitIds": [
+      "trait:fast_capital",
+      "trait:iron_belt"
+    ],
+    "synergyTags": [
+      "battle:jutland",
+      "faction:de"
+    ],
+    "snapshots": [
+      {
+        "year": 1916,
+        "month": 6,
+        "title": "日德兰满身弹孔返航",
+        "quote": "承受21枚大口径重炮与1枚鱼雷命中、进水5300吨、舰艏几乎没入海面，依然顽强爬回威廉港。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "德意志帝国公海舰队战列巡洋舰，因精密的水密隔舱和损管设计而在日德兰海战承受毁灭性炮火后依然生还，最后自沉于斯卡帕湾。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_dreadnought",
+      "accentColor": "#64748b",
+      "imagePath": "assets/cards/history/ship/seydlitz.webp",
+      "credit": {
+        "license": "PD",
+        "author": "M.L. Carstens, Hamburg, Germany (this print was received from the U.S. Office of Naval Intelligence in 1935)",
+        "sourceTitle": "German battlecruiser SMS Seydlitz in port c1913",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:German_battlecruiser_SMS_Seydlitz_in_port_c1913.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "战列巡洋舰",
+      "shipClassName": "德意志战巡独立级",
+      "displacementTons": 24988,
+      "speedKnots": 26.5,
+      "mainArmament": "280mm 双联装主炮 × 5",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "hist:ship:queen_elizabeth",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "伊丽莎白女王级战列舰",
+    "nameEn": "HMS Queen Elizabeth (1913)",
+    "subtitle": "首批超无畏高速战列舰",
+    "era": "dreadnought",
+    "faction": "uk",
+    "rarity": 1,
+    "yearStart": 1913,
+    "yearEnd": 1948,
+    "radar": [
+      84,
+      82,
+      74,
+      34,
+      72,
+      82
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:fast_capital"
+    ],
+    "synergyTags": [
+      "battle:jutland",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1915,
+        "month": 2,
+        "title": "全燃油锅炉与15英寸主炮",
+        "quote": "25节航速与8门15英寸重炮的组合，使“伊丽莎白女王级”一直战斗到第二次世界大战。",
+        "weight": 1
+      }
+    ],
+    "summary": "世界首批全燃油锅炉推进、搭载15英寸(381mm)主炮的超无畏高速战列舰，兼具火力、装甲与高速，服役跨越两次世界大战。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_dreadnought",
+      "accentColor": "#3b82f6",
+      "imagePath": "assets/cards/history/ship/queen_elizabeth.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Royal Navy official photographer, Beadell, S J (Lt)",
+        "sourceTitle": "British Warships of the Second World War A9256",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:British_Warships_of_the_Second_World_War_A9256.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "超无畏战列舰",
+      "shipClassName": "伊丽莎白女王级",
+      "displacementTons": 32590,
+      "speedKnots": 24,
+      "mainArmament": "381mm 双联装主炮 × 4",
+      "fate": "scrapped"
+    },
+    "linkedCardId": "wows:ship:queen_elizabeth"
+  },
+  {
+    "id": "hist:ship:hood",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "胡德号",
+    "nameEn": "HMS Hood (51)",
+    "subtitle": "大英帝国的海上骄傲",
+    "era": "dreadnought",
+    "faction": "uk",
+    "rarity": 3,
+    "yearStart": 1918,
+    "yearEnd": 1941,
+    "radar": [
+      86,
+      68,
+      86,
+      32,
+      78,
+      95
+    ],
+    "traitIds": [
+      "trait:fast_capital",
+      "trait:all_big_gun"
+    ],
+    "synergyTags": [
+      "battle:denmark_strait",
+      "faction:uk"
+    ],
+    "linkedCardId": "wows:ship:hood",
+    "snapshots": [
+      {
+        "year": 1941,
+        "month": 5,
+        "title": "丹麦海峡最后的齐射",
+        "quote": "在主炮第5轮齐射刚刚发出后，380毫米穿甲弹贯穿甲板引爆了后部弹药库，三分钟内沉入冰冷大海。",
+        "rarityShift": 1,
+        "weight": 1
+      },
+      {
+        "year": 1924,
+        "month": 4,
+        "title": "帝国环球巡游",
+        "quote": "修长优美的四万五千吨船影停泊在世界各地港口，她是两战之间皇家海军的象征。",
+        "weight": 1
+      }
+    ],
+    "summary": "英国皇家海军建造的最后一艘也是历史上吨位最大的战列巡洋舰，二十余年间象征海权巅峰，1941年在丹麦海峡被俾斯麦号击沉。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_bb_ww2",
+      "accentColor": "#3b82f6",
+      "imagePath": "assets/cards/history/ship/hood.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown photographer (Wright &amp; Logan)",
+        "sourceTitle": "HMS Hood (British Battlecruiser, 1920-1941) label QS:Len,\"HMS Hood (British Battlecruiser, 1920-1941)\"",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:British_Battlecruiser_HMS_Hood_circa_1932.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "战列巡洋舰",
+      "shipClassName": "海军上将级首舰",
+      "displacementTons": 46680,
+      "speedKnots": 31,
+      "mainArmament": "381mm 双联装主炮 × 4",
+      "fate": "sunk"
+    }
+  }
+]

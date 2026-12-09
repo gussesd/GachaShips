@@ -1,0 +1,1243 @@
+[
+  {
+    "id": "wows:ship:yamato",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "大和 (WoWS · X)",
+    "nameEn": "Yamato (WoWS Tier X)",
+    "subtitle": "游戏港口 · 460mm 32mm碾压机",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 3,
+    "yearStart": 2015,
+    "yearEnd": null,
+    "radar": [
+      96,
+      88,
+      56,
+      36,
+      48,
+      98
+    ],
+    "traitIds": [
+      "wows:trait:overmatch_ap",
+      "wows:trait:repair_party"
+    ],
+    "synergyTags": [
+      "wows:tier10",
+      "wows:bb"
+    ],
+    "linkedCardId": "hist:ship:yamato",
+    "snapshots": [
+      {
+        "year": 2015,
+        "month": 9,
+        "title": "公测首艘X级战列舰登场",
+        "quote": "9门460mm主炮可强制碾压32mm船壳，“任何角度都无法卖头硬抗”的代名词。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》X级日本银币线顶点战列舰，拥有标志性460mm高穿深主炮与57mm厚甲板，传奇插进一步强化散布精度。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_bb_yamato",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/yamato.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Yamato (WoWS Tier X))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Yamato"
+      }
+    },
+    "detail": {
+      "shipType": "战列舰 (BB)",
+      "shipClassName": "大和级 · X级银币线",
+      "displacementTons": 72809,
+      "speedKnots": 27,
+      "mainArmament": "460mm/45 三联装 × 3",
+      "fate": "active",
+      "gameMeta": {
+        "tier": 10,
+        "acquisition": "tech",
+        "consumables": [
+          "伤害控制小组",
+          "维修小组",
+          "侦察机/战斗机"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:bismarck",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "俾斯麦 (WoWS · VIII)",
+    "nameEn": "Bismarck (WoWS Tier VIII)",
+    "subtitle": "游戏港口 · 副炮流与水听冲锋",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 2,
+    "yearStart": 2016,
+    "yearEnd": null,
+    "radar": [
+      78,
+      86,
+      76,
+      42,
+      60,
+      92
+    ],
+    "traitIds": [
+      "wows:trait:hydro",
+      "wows:trait:repair_party"
+    ],
+    "synergyTags": [
+      "wows:tier8",
+      "wows:bb"
+    ],
+    "linkedCardId": "hist:ship:bismarck",
+    "snapshots": [
+      {
+        "year": 2016,
+        "month": 8,
+        "title": "德战线降临掀起副炮狂潮",
+        "quote": "长达11.5公里的副炮弹雨配合5公里水底搜索，让近战肉搏成为俾斯麦的港湾签名。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》VIII级德国战列舰，拥有穹甲抗核心区特性、超远射程副炮群与罕见的战列舰水底搜索消耗品。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_bb_ww2",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/bismarck.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Bismarck (WoWS Tier VIII))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Bismarck"
+      }
+    },
+    "detail": {
+      "shipType": "战列舰 (BB)",
+      "shipClassName": "俾斯麦级 · VIII级银币线",
+      "displacementTons": 50300,
+      "speedKnots": 30,
+      "mainArmament": "380mm SK C/34 双联装 × 4",
+      "fate": "active",
+      "gameMeta": {
+        "tier": 8,
+        "acquisition": "tech",
+        "consumables": [
+          "伤害控制小组",
+          "维修小组",
+          "水底搜索",
+          "侦察机"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:tirpitz",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "提尔皮茨 (WoWS · VIII)",
+    "nameEn": "Tirpitz (WoWS Tier VIII)",
+    "subtitle": "游戏港口 · 经典带鱼雷金币战列",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 2,
+    "yearStart": 2015,
+    "yearEnd": null,
+    "radar": [
+      80,
+      86,
+      76,
+      42,
+      58,
+      90
+    ],
+    "traitIds": [
+      "wows:trait:repair_party",
+      "wows:trait:torp_wall"
+    ],
+    "synergyTags": [
+      "wows:tier8",
+      "wows:bb"
+    ],
+    "linkedCardId": "hist:ship:tirpitz",
+    "snapshots": [
+      {
+        "year": 2015,
+        "month": 9,
+        "title": "首个搭载鱼雷的金币战列舰",
+        "quote": "“提子贴脸雷！”——在近战破局时左右四联装鱼雷管的威慑力至今令人难忘。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》极具人气的VIII级德国金币战列舰，以双侧四联装6km鱼雷、穹甲防护与高速副炮著称。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_bb_ww2",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/tirpitz.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Tirpitz (WoWS Tier VIII))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Tirpitz"
+      }
+    },
+    "detail": {
+      "shipType": "战列舰 (BB)",
+      "shipClassName": "俾斯麦级 · VIII级金币船",
+      "displacementTons": 52600,
+      "speedKnots": 30.8,
+      "mainArmament": "380mm × 8 + 533mm 四联装鱼雷 × 2",
+      "fate": "active",
+      "gameMeta": {
+        "tier": 8,
+        "acquisition": "premium",
+        "consumables": [
+          "伤害控制小组",
+          "维修小组",
+          "战斗机/侦察机"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:iowa",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "衣阿华 (WoWS · IX)",
+    "nameEn": "Iowa (WoWS Tier IX)",
+    "subtitle": "游戏港口 · 33节拉侧重弹穿甲",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 2015,
+    "yearEnd": null,
+    "radar": [
+      86,
+      76,
+      86,
+      48,
+      86,
+      88
+    ],
+    "traitIds": [
+      "wows:trait:repair_party"
+    ],
+    "synergyTags": [
+      "wows:tier9",
+      "wows:bb"
+    ],
+    "linkedCardId": "hist:ship:iowa",
+    "snapshots": [
+      {
+        "year": 2016,
+        "month": 4,
+        "title": "美战高抛超重穿甲弹齐射",
+        "quote": "利用33节高速抢占侧翼走廊，精准精度插的406mm MK7主炮专治大意露腰的目标。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》IX级美国战列舰，拥有极佳的转场航速、强悍的防空圈以及美系高精度406mm重弹主炮。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_bb_ww2",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/iowa.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Iowa (WoWS Tier IX))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Iowa"
+      }
+    },
+    "detail": {
+      "shipType": "战列舰 (BB)",
+      "shipClassName": "衣阿华级 · IX级银币线",
+      "displacementTons": 57540,
+      "speedKnots": 33,
+      "mainArmament": "406mm Mk7 三联装 × 3",
+      "fate": "active",
+      "gameMeta": {
+        "tier": 9,
+        "acquisition": "tech",
+        "consumables": [
+          "伤害控制小组",
+          "维修小组",
+          "侦察机/战斗机"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:enterprise",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "企业 (WoWS · VIII)",
+    "nameEn": "Enterprise (WoWS Tier VIII)",
+    "subtitle": "游戏港口 · 绝版AP航弹暴击之王",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 2017,
+    "yearEnd": null,
+    "radar": [
+      90,
+      66,
+      84,
+      54,
+      96,
+      98
+    ],
+    "traitIds": [
+      "wows:trait:overmatch_ap"
+    ],
+    "synergyTags": [
+      "wows:tier8",
+      "wows:cv"
+    ],
+    "linkedCardId": "hist:ship:enterprise_cv6",
+    "snapshots": [
+      {
+        "year": 2019,
+        "month": 6,
+        "title": "海空改版后荣登VIII级绝版之巅",
+        "quote": "一次俯冲投下六枚高穿深AP航空炸弹，足以一轮蒸发德战大半血条。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》VIII级传奇绝版金币航母，集高整备速度、宽广火箭弹弹幕与恐怖AP俯冲轰炸机于一身。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_cv_ww2",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/enterprise.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Enterprise (WoWS Tier VIII))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Enterprise"
+      }
+    },
+    "detail": {
+      "shipType": "航空母舰 (CV)",
+      "shipClassName": "约克城级 · VIII级绝版金币船",
+      "displacementTons": 25500,
+      "speedKnots": 32.5,
+      "mainArmament": "火箭机 / 鱼雷机 / AP俯冲轰炸机",
+      "fate": "active",
+      "gameMeta": {
+        "tier": 8,
+        "acquisition": "premium",
+        "consumables": [
+          "伤害控制小组",
+          "巡逻战斗机"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:hood",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "胡德 (WoWS · VII)",
+    "nameEn": "Hood (WoWS Tier VII)",
+    "subtitle": "游戏港口 · 跳弹角优化的高速战巡",
+    "era": "dreadnought",
+    "faction": "uk",
+    "rarity": 1,
+    "yearStart": 2017,
+    "yearEnd": null,
+    "radar": [
+      74,
+      78,
+      86,
+      40,
+      66,
+      86
+    ],
+    "traitIds": [
+      "wows:trait:dfaa",
+      "wows:trait:repair_party"
+    ],
+    "synergyTags": [
+      "wows:tier7",
+      "wows:bb"
+    ],
+    "linkedCardId": "hist:ship:hood",
+    "snapshots": [
+      {
+        "year": 2017,
+        "month": 5,
+        "title": "七级房最厚实的血池之一",
+        "quote": "32节航速搭配优异的AP跳弹角与67,700基础血量，让她在七级房极具游走压迫力。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》VII级英国金币战列舰，拥有独特防空火箭发射器技能与优化的381mm穿甲弹跳弹角。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_bb_ww2",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/hood.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Hood (WoWS Tier VII))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Hood"
+      }
+    },
+    "detail": {
+      "shipType": "战列舰 (BB)",
+      "shipClassName": "海军上将级 · VII级金币船",
+      "displacementTons": 46680,
+      "speedKnots": 32,
+      "mainArmament": "381mm 双联装 × 4",
+      "fate": "active",
+      "gameMeta": {
+        "tier": 7,
+        "acquisition": "premium",
+        "consumables": [
+          "伤害控制小组",
+          "维修小组",
+          "防御型对空火力"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:warspite",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "厌战 (WoWS · VI)",
+    "nameEn": "Warspite (WoWS Tier VI)",
+    "subtitle": "游戏港口 · 指哪打哪的六级精度标杆",
+    "era": "ww2",
+    "faction": "uk",
+    "rarity": 1,
+    "yearStart": 2015,
+    "yearEnd": null,
+    "radar": [
+      80,
+      74,
+      68,
+      46,
+      62,
+      88
+    ],
+    "traitIds": [
+      "wows:trait:repair_party",
+      "wows:trait:overmatch_ap"
+    ],
+    "synergyTags": [
+      "wows:tier6",
+      "wows:bb"
+    ],
+    "linkedCardId": "hist:ship:warspite",
+    "snapshots": [
+      {
+        "year": 2015,
+        "month": 6,
+        "title": "首批金币战舰的常青树",
+        "quote": "2.0 Sigma 超高散布精度与小转弯半径，让她在VI级房轻松教训一切轻敌的巡洋舰。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》VI级英国经典金币战列舰，拥有2.0极佳炮弹散布、快速回血大宝剑与灵活舵效。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_bb_ww2",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/warspite.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Warspite (WoWS Tier VI))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Warspite"
+      }
+    },
+    "detail": {
+      "shipType": "战列舰 (BB)",
+      "shipClassName": "伊丽莎白女王级 · VI级金币船",
+      "displacementTons": 36450,
+      "speedKnots": 23.5,
+      "mainArmament": "381mm 双联装 × 4",
+      "fate": "active",
+      "gameMeta": {
+        "tier": 6,
+        "acquisition": "premium",
+        "consumables": [
+          "伤害控制小组",
+          "维修小组",
+          "侦察机"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:prinz_eugen",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "欧根亲王 (WoWS · VIII)",
+    "nameEn": "Prinz Eugen (WoWS Tier VIII)",
+    "subtitle": "游戏港口 · 自带大宝剑的德系硬派重巡",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 1,
+    "yearStart": 2016,
+    "yearEnd": null,
+    "radar": [
+      72,
+      78,
+      78,
+      54,
+      62,
+      82
+    ],
+    "traitIds": [
+      "wows:trait:repair_party",
+      "wows:trait:hydro"
+    ],
+    "synergyTags": [
+      "wows:tier8",
+      "wows:ca"
+    ],
+    "linkedCardId": "hist:ship:prinz_eugen",
+    "snapshots": [
+      {
+        "year": 2018,
+        "month": 4,
+        "title": "获得维修小组后的绝地翻身",
+        "quote": "加上维修小组后配合50mm高穿HE与德系6公里水听，成了VIII级最耐打的重巡之一。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》VIII级德国金币重巡洋舰，拥有27mm舰艏装甲、6km德系水听与宝贵的VIII级巡洋大宝剑。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_ca_ww2",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/prinz_eugen.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Prinz Eugen (WoWS Tier VIII))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Prinz_Eugen"
+      }
+    },
+    "detail": {
+      "shipType": "重巡洋舰 (CA)",
+      "shipClassName": "希佩尔级 · VIII级金币船",
+      "displacementTons": 18700,
+      "speedKnots": 32,
+      "mainArmament": "203mm 双联装 × 4 + 533mm 鱼雷",
+      "fate": "active",
+      "gameMeta": {
+        "tier": 8,
+        "acquisition": "premium",
+        "consumables": [
+          "伤害控制小组",
+          "维修小组",
+          "水底搜索",
+          "战斗机"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:montana",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "蒙大拿 (WoWS · X)",
+    "nameEn": "Montana (WoWS Tier X)",
+    "subtitle": "游戏港口 · 十二管重弹老牌美战",
+    "era": "blueprint",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 2015,
+    "yearEnd": null,
+    "radar": [
+      92,
+      84,
+      72,
+      42,
+      84,
+      90
+    ],
+    "traitIds": [
+      "wows:trait:repair_party"
+    ],
+    "synergyTags": [
+      "wows:tier10",
+      "wows:bb"
+    ],
+    "linkedCardId": "hist:ship:montana_bb67",
+    "snapshots": [
+      {
+        "year": 2017,
+        "month": 9,
+        "title": "装甲带核心区下沉大加强",
+        "quote": "十二门精准406mm齐射专治巡洋舰露腰，“大拿虽老，仍能一轮秒人”。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》X级美国战列舰，虽然没有碾压32mm的能力，但凭借12门高投射量重弹与扎实防空防雷稳居经典行列。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_blueprint",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/montana.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Montana (WoWS Tier X))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Montana"
+      }
+    },
+    "detail": {
+      "shipType": "战列舰 (BB)",
+      "shipClassName": "蒙大拿级 · X级银币线",
+      "displacementTons": 70500,
+      "speedKnots": 30,
+      "mainArmament": "406mm Mk7 三联装 × 4",
+      "fate": "blueprint",
+      "gameMeta": {
+        "tier": 10,
+        "acquisition": "tech",
+        "consumables": [
+          "伤害控制小组",
+          "维修小组",
+          "侦察机/战斗机"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:kremlin",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "克里姆林 (WoWS · X)",
+    "nameEn": "Kremlin (WoWS Tier X)",
+    "subtitle": "游戏港口 · 24号工程铁王八",
+    "era": "blueprint",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 2019,
+    "yearEnd": null,
+    "radar": [
+      94,
+      96,
+      74,
+      34,
+      62,
+      86
+    ],
+    "traitIds": [
+      "wows:trait:overmatch_ap",
+      "wows:trait:repair_party"
+    ],
+    "synergyTags": [
+      "wows:tier10",
+      "wows:bb"
+    ],
+    "snapshots": [
+      {
+        "year": 2019,
+        "month": 5,
+        "title": "苏战线24号工程正式实装",
+        "quote": "60毫米全身铁甲板与457mm高初速主炮，使她在中近距离推进中堪称移动堡垒。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》基于苏联24号工程战列舰方案打造的X级顶点战舰，拥有厚重60mm甲板、快速损管与457mm炮塔快速旋转。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_blueprint",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/kremlin.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Kremlin (WoWS Tier X))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Kremlin"
+      }
+    },
+    "detail": {
+      "shipType": "战列舰 (BB)",
+      "shipClassName": "24号工程 · X级银币线",
+      "displacementTons": 75000,
+      "speedKnots": 29.5,
+      "mainArmament": "457mm 三联装 × 3",
+      "fate": "blueprint",
+      "gameMeta": {
+        "tier": 10,
+        "acquisition": "tech",
+        "consumables": [
+          "快速伤害控制小组",
+          "维修小组"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:hannover",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "汉诺威 (WoWS · ★)",
+    "nameEn": "Hannover (WoWS Supership)",
+    "subtitle": "游戏港口 · 483mm 超战副炮巨兽",
+    "era": "blueprint",
+    "faction": "de",
+    "rarity": 4,
+    "yearStart": 2022,
+    "yearEnd": null,
+    "radar": [
+      98,
+      96,
+      66,
+      16,
+      62,
+      92
+    ],
+    "traitIds": [
+      "wows:trait:combat_instructions",
+      "wows:trait:overmatch_ap",
+      "wows:trait:hydro"
+    ],
+    "synergyTags": [
+      "wows:supership",
+      "wows:bb"
+    ],
+    "snapshots": [
+      {
+        "year": 2022,
+        "month": 2,
+        "title": "德国H-42超战实装港口",
+        "quote": "8门483mm巨炮配合14公里副炮战斗指令，激活F键瞬间整个公海都在燃烧。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》★级（XI级）德国超级战列舰，拥有全游戏最高级别血池、483mm穿甲弹与强化副炮射程射速的战斗指令。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_blueprint",
+      "accentColor": "#f43f5e",
+      "imagePath": "assets/cards/wows/ship/hannover.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Hannover (WoWS Supership))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Hannover"
+      }
+    },
+    "detail": {
+      "shipType": "超级战列舰 (BB★)",
+      "shipClassName": "H-42 延伸方案 · 超战",
+      "displacementTons": 120000,
+      "speedKnots": 31,
+      "mainArmament": "483mm 双联装 × 4 + 128mm/150mm副炮阵",
+      "fate": "blueprint",
+      "gameMeta": {
+        "tier": 11,
+        "acquisition": "supership",
+        "consumables": [
+          "伤害控制小组",
+          "维修小组",
+          "水底搜索",
+          "战斗指令"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:satsuma",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "萨摩 (WoWS · ★)",
+    "nameEn": "Satsuma (WoWS Supership)",
+    "subtitle": "游戏港口 · 510mm 超大和极境火力",
+    "era": "blueprint",
+    "faction": "jp",
+    "rarity": 4,
+    "yearStart": 2022,
+    "yearEnd": null,
+    "radar": [
+      100,
+      90,
+      56,
+      20,
+      58,
+      94
+    ],
+    "traitIds": [
+      "wows:trait:combat_instructions",
+      "wows:trait:overmatch_ap",
+      "wows:trait:repair_party"
+    ],
+    "synergyTags": [
+      "wows:supership",
+      "wows:bb"
+    ],
+    "snapshots": [
+      {
+        "year": 2022,
+        "month": 2,
+        "title": "A-150 510毫米巨炮现世",
+        "quote": "集满战斗指令后主炮散布瞬间收缩如狙击枪，510毫米穿甲弹可直接碾压35毫米装甲。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》★级日本超级战列舰（基于A-150超大和蓝图），配备4座双联装510mm主炮与极致主炮精度F键指令。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_blueprint",
+      "accentColor": "#f43f5e",
+      "imagePath": "assets/cards/wows/ship/satsuma.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Satsuma (WoWS Supership))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Satsuma"
+      }
+    },
+    "detail": {
+      "shipType": "超级战列舰 (BB★)",
+      "shipClassName": "A-150 超大和方案 · 超战",
+      "displacementTons": 95000,
+      "speedKnots": 27.5,
+      "mainArmament": "510mm 双联装 × 4",
+      "fate": "blueprint",
+      "gameMeta": {
+        "tier": 11,
+        "acquisition": "supership",
+        "consumables": [
+          "伤害控制小组",
+          "维修小组",
+          "侦察机",
+          "战斗指令"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:smolensk",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "斯摩棱斯克 (WoWS · X)",
+    "nameEn": "Smolensk (WoWS Tier X)",
+    "subtitle": "游戏港口 · 拉烟十六管喷火魔鬼",
+    "era": "blueprint",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 2019,
+    "yearEnd": null,
+    "radar": [
+      92,
+      34,
+      86,
+      78,
+      42,
+      92
+    ],
+    "traitIds": [
+      "wows:trait:smoke",
+      "wows:trait:hydro"
+    ],
+    "synergyTags": [
+      "wows:tier10",
+      "wows:cl"
+    ],
+    "snapshots": [
+      {
+        "year": 2019,
+        "month": 8,
+        "title": "煤炭下架前的喷火时代",
+        "quote": "十六门130mm高平两用炮每4秒吐出一片火海，任何冒进的战列舰都会在两分钟内燃尽。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》最著名的绝版煤炭X级超轻型巡洋舰（MLK 16×130方案），以高投射烟幕洗甲板能力统治排位与随机战。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_ca_ww2",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/smolensk.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Smolensk (WoWS Tier X))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Smolensk"
+      }
+    },
+    "detail": {
+      "shipType": "轻巡洋舰 (CL)",
+      "shipClassName": "MLK 16×130 方案 · X级绝版煤炭船",
+      "displacementTons": 8500,
+      "speedKnots": 35,
+      "mainArmament": "130mm 四联装 × 4",
+      "fate": "blueprint",
+      "gameMeta": {
+        "tier": 10,
+        "acquisition": "coal",
+        "consumables": [
+          "伤害控制小组",
+          "维修小组",
+          "发烟器",
+          "水底搜索"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:colbert",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "科尔贝尔 (WoWS · X)",
+    "nameEn": "Colbert (WoWS Tier X)",
+    "subtitle": "游戏港口 · 研发局高爆弹幕交响曲",
+    "era": "cold_war",
+    "faction": "fr",
+    "rarity": 2,
+    "yearStart": 2019,
+    "yearEnd": null,
+    "radar": [
+      88,
+      36,
+      92,
+      72,
+      68,
+      84
+    ],
+    "traitIds": [
+      "wows:trait:engine_boost",
+      "wows:trait:repair_party"
+    ],
+    "synergyTags": [
+      "wows:tier10",
+      "wows:cl"
+    ],
+    "snapshots": [
+      {
+        "year": 2019,
+        "month": 9,
+        "title": "首批研发局兑换船上线",
+        "quote": "十六门127mm全自动高平炮全速抛射如天女散花，极限操舵在40节弹雨边缘跳舞。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》X级法国研发局防空巡洋舰，无烟雾保护但拥有极致DPM输出与法系高速引擎增压。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_ca_ww2",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/colbert.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Colbert (WoWS Tier X))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Colbert"
+      }
+    },
+    "detail": {
+      "shipType": "轻巡洋舰 (CL)",
+      "shipClassName": "C53 防空巡洋舰 · X级研发局",
+      "displacementTons": 11100,
+      "speedKnots": 33,
+      "mainArmament": "127mm/54 双联装 × 8",
+      "fate": "scrapped",
+      "gameMeta": {
+        "tier": 10,
+        "acquisition": "research",
+        "consumables": [
+          "伤害控制小组",
+          "特化维修小组",
+          "引擎增压",
+          "水底搜索"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:shimakaze",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "岛风 (WoWS · X)",
+    "nameEn": "Shimakaze (WoWS Tier X)",
+    "subtitle": "游戏港口 · 十五雷海封锁传奇",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 1,
+    "yearStart": 2015,
+    "yearEnd": null,
+    "radar": [
+      84,
+      32,
+      96,
+      96,
+      30,
+      92
+    ],
+    "traitIds": [
+      "wows:trait:torp_wall",
+      "wows:trait:smoke"
+    ],
+    "synergyTags": [
+      "wows:tier10",
+      "wows:dd"
+    ],
+    "snapshots": [
+      {
+        "year": 2015,
+        "month": 9,
+        "title": "三座五联装610mm鱼雷管齐发",
+        "quote": "5.6公里极限水面隐蔽加上15颗高伤鱼雷扇面，至今仍是让战列舰玩家神经紧绷的阴影。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》X级日本鱼雷驱逐舰标杆，拥有全游戏最恐怖的15管单轮鱼雷投射量与极佳隐蔽。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_dd_ww2",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/shimakaze.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Shimakaze (WoWS Tier X))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Shimakaze"
+      }
+    },
+    "detail": {
+      "shipType": "驱逐舰 (DD)",
+      "shipClassName": "丙型驱逐舰 · X级银币线",
+      "displacementTons": 3048,
+      "speedKnots": 39,
+      "mainArmament": "610mm 五联装鱼雷 × 3 + 127mm × 6",
+      "fate": "sunk",
+      "gameMeta": {
+        "tier": 10,
+        "acquisition": "tech",
+        "consumables": [
+          "伤害控制小组",
+          "发烟器",
+          "引擎增压"
+        ]
+      }
+    },
+    "linkedCardId": "hist:ship:shimakaze"
+  },
+  {
+    "id": "wows:ship:des_moines",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "得梅因 (WoWS · X)",
+    "nameEn": "Des Moines (WoWS Tier X)",
+    "subtitle": "游戏港口 · 卡山雷达与5.5秒自动装填",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 2015,
+    "yearEnd": null,
+    "radar": [
+      86,
+      62,
+      74,
+      68,
+      76,
+      90
+    ],
+    "traitIds": [
+      "wows:trait:radar",
+      "wows:trait:repair_party"
+    ],
+    "synergyTags": [
+      "wows:tier10",
+      "wows:ca"
+    ],
+    "snapshots": [
+      {
+        "year": 2015,
+        "month": 9,
+        "title": "10公里雷达锁点统治级存在",
+        "quote": "占点圈边的山体后面总是停着一艘得梅因，每5.5秒倾泻九发特跳AP教做人。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》X级美国重巡洋舰，搭载自动装填203mm主炮（带特殊AP跳弹角）与长达40秒的10公里警戒雷达。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_ca_ww2",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/des_moines.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Des Moines (WoWS Tier X))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Des_Moines"
+      }
+    },
+    "detail": {
+      "shipType": "重巡洋舰 (CA)",
+      "shipClassName": "得梅因级 · X级银币线",
+      "displacementTons": 20950,
+      "speedKnots": 33,
+      "mainArmament": "203mm Mk16 三联装 × 3（自动装填）",
+      "fate": "scrapped",
+      "gameMeta": {
+        "tier": 10,
+        "acquisition": "tech",
+        "consumables": [
+          "伤害控制小组",
+          "维修小组",
+          "警戒雷达",
+          "水底搜索"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:kongo",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "金刚 (WoWS · V)",
+    "nameEn": "Kongo (WoWS Tier V)",
+    "subtitle": "游戏港口 · 新手启蒙30节高速战巡",
+    "era": "dreadnought",
+    "faction": "jp",
+    "rarity": 0,
+    "yearStart": 2015,
+    "yearEnd": null,
+    "radar": [
+      66,
+      56,
+      84,
+      34,
+      48,
+      80
+    ],
+    "traitIds": [
+      "wows:trait:repair_party"
+    ],
+    "synergyTags": [
+      "wows:tier5",
+      "wows:bb"
+    ],
+    "snapshots": [
+      {
+        "year": 2015,
+        "month": 9,
+        "title": "摆脱铁乌龟航速的第一艘日战",
+        "quote": "打完缓慢的妙义之后终于迎来30节飞驰的金刚，“Burning Love!”是无数舰长的V级白月光。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》V级日本经典战列巡洋舰，兼具30节高航速与8门356mm远射程主炮，是新手踏入战列线的重要里程碑。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_dreadnought",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/kongo.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Kongo (WoWS Tier V))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Kongo"
+      }
+    },
+    "detail": {
+      "shipType": "战列舰 (BB)",
+      "shipClassName": "金刚级 · V级银币线",
+      "displacementTons": 36600,
+      "speedKnots": 30,
+      "mainArmament": "356mm 双联装 × 4",
+      "fate": "sunk",
+      "gameMeta": {
+        "tier": 5,
+        "acquisition": "tech",
+        "consumables": [
+          "伤害控制小组",
+          "维修小组",
+          "侦察机"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wows:ship:omaha",
+    "moduleId": "game-wows",
+    "category": "ship",
+    "name": "奥马哈 (WoWS · V)",
+    "nameEn": "Omaha (WoWS Tier V)",
+    "subtitle": "游戏港口 · 五级房著名的移动核心区",
+    "era": "dreadnought",
+    "faction": "us",
+    "rarity": 0,
+    "yearStart": 2015,
+    "yearEnd": null,
+    "radar": [
+      56,
+      28,
+      86,
+      62,
+      44,
+      74
+    ],
+    "traitIds": [
+      "wows:trait:hydro",
+      "wows:trait:dfaa"
+    ],
+    "synergyTags": [
+      "wows:tier5",
+      "wows:cl"
+    ],
+    "snapshots": [
+      {
+        "year": 2015,
+        "month": 9,
+        "title": "全方位炮郭的快乐与惊险",
+        "quote": "任何角度都能开火洗火，代价是全船上下写满了战列舰最爱的核心区。",
+        "weight": 1
+      }
+    ],
+    "summary": "《战舰世界》V级美国经典轻巡洋舰，以360度密布的炮郭主炮与脆弱装甲闻名，成为早期海战教学里的经典一课。",
+    "media": {
+      "origin": "game_render",
+      "silhouetteId": "ship_ca_ww2",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/wows/ship/omaha.webp",
+      "credit": {
+        "license": "GAME_FAN_NONCOMMERCIAL",
+        "author": "Wargaming.net",
+        "sourceTitle": "World of Warships Wiki (Omaha (WoWS Tier V))",
+        "sourceUrl": "https://wiki.wargaming.net/en/Ship:Omaha"
+      }
+    },
+    "detail": {
+      "shipType": "轻巡洋舰 (CL)",
+      "shipClassName": "奥马哈级 · V级银币线",
+      "displacementTons": 9500,
+      "speedKnots": 34,
+      "mainArmament": "152mm × 12 + 533mm 鱼雷",
+      "fate": "scrapped",
+      "gameMeta": {
+        "tier": 5,
+        "acquisition": "tech",
+        "consumables": [
+          "伤害控制小组",
+          "水底搜索/防御防空",
+          "侦察机"
+        ]
+      }
+    }
+  }
+]

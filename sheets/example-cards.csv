@@ -1,0 +1,2 @@
+id,moduleId,category,name,nameEn,subtitle,era,faction,rarity,yearStart,yearEnd,radar,traitIds,synergyTags,silhouetteId,snapshotYear,snapshotTitle,snapshotQuote,summary,subType,classOrSpec,armament
+hist:ship:illustrious,history-core,ship,光辉号航空母舰,HMS Illustrious (87),装甲飞行甲板的塔兰托主角,ww2,uk,2,1939,1956,74|84|78|42|88|90,trait:armored_deck|trait:carrier_strike,era:ww2|faction:uk,ship_cv_ww2,1940,夜袭塔兰托港,舰载剑鱼鱼雷机在月夜贴海飞过防雷网，重创地中海敌方战列舰群。,英国光辉级装甲航母首舰，拥有抗俯冲轰炸的76mm装甲飞行甲板，开创航空母舰夜袭停泊舰队先河。,装甲航空母舰,光辉级首舰,45架舰载机 + 114mm高平炮

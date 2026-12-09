@@ -1,0 +1,617 @@
+[
+  {
+    "id": "hist:ship:trireme",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "雅典三列桨战船",
+    "nameEn": "Athenian Trireme",
+    "subtitle": "地中海的青铜木墙",
+    "era": "ancient",
+    "faction": "med_ancient",
+    "rarity": 2,
+    "yearStart": -500,
+    "yearEnd": -300,
+    "radar": [
+      52,
+      34,
+      88,
+      72,
+      22,
+      92
+    ],
+    "traitIds": [
+      "trait:ramming_prow",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "battle:salamis",
+      "era:ancient"
+    ],
+    "snapshots": [
+      {
+        "year": -480,
+        "month": 9,
+        "title": "萨拉米斯海峡晨雾",
+        "quote": "一百七十名划手听令同步落桨，青铜撞角已对准波斯巨舰的侧舷。",
+        "rarityShift": 1,
+        "weight": 1
+      },
+      {
+        "year": -431,
+        "month": 6,
+        "title": "比雷埃夫斯船坞巡航",
+        "quote": "只要修好船壳、抹净船底，三列桨依然是爱琴海最锋利的匕首。",
+        "weight": 1
+      }
+    ],
+    "summary": "古典希腊城邦的主力战舰，依靠三层百余名划手爆发出近10节的冲刺航速，以舰艏青铜撞角直接刺穿敌船吃水线。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "ship_trireme",
+      "accentColor": "#d4a853",
+      "imagePath": "assets/cards/history/ship/trireme.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Tungsten",
+        "sourceTitle": "Greek Galleys",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greek_Galleys.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "三列桨战船",
+      "shipClassName": "古典希腊三列桨型",
+      "displacementTons": 50,
+      "speedKnots": 9.5,
+      "mainArmament": "包铜水下撞角 + 弓弩手",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "hist:ship:quinquereme",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "罗马五列桨战船",
+    "nameEn": "Roman Quinquereme",
+    "subtitle": "乌鸦吊桥上的海上步兵",
+    "era": "ancient",
+    "faction": "med_ancient",
+    "rarity": 1,
+    "yearStart": -260,
+    "yearEnd": -31,
+    "radar": [
+      60,
+      56,
+      70,
+      50,
+      28,
+      82
+    ],
+    "traitIds": [
+      "trait:ramming_prow",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ancient",
+      "faction:rome"
+    ],
+    "snapshots": [
+      {
+        "year": -260,
+        "month": 4,
+        "title": "迈利海战放下乌鸦吊桥",
+        "quote": "既然还不懂航海绕阵，那就把海战变成罗马军团最擅长的肉搏战！",
+        "weight": 1
+      }
+    ],
+    "summary": "布匿战争时期罗马仿制迦太基战船打造的改良主力，装有带铁刺的“乌鸦”接舷吊桥，将海战转化为重步兵接舷战。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "ship_trireme",
+      "accentColor": "#b45309",
+      "imagePath": "assets/cards/history/ship/quinquereme.webp",
+      "credit": {
+        "license": "CC-BY",
+        "author": "Lutatius",
+        "sourceTitle": "Quinquereme-and-corvus",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quinquereme-and-corvus.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "五列桨战船",
+      "shipClassName": "布匿战争改良型",
+      "displacementTons": 120,
+      "speedKnots": 8,
+      "mainArmament": "青铜撞角 / 乌鸦接舷桥 / 弩炮",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "hist:ship:zhenghe_treasure",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "郑和宝船",
+    "nameEn": "Zheng He Treasure Ship",
+    "subtitle": "下西洋的庞大木帆旗舰",
+    "era": "ancient",
+    "faction": "cn",
+    "rarity": 4,
+    "yearStart": 1405,
+    "yearEnd": 1433,
+    "radar": [
+      54,
+      72,
+      48,
+      28,
+      96,
+      98
+    ],
+    "traitIds": [
+      "trait:treasure_fleet",
+      "trait:sea_navigation"
+    ],
+    "synergyTags": [
+      "era:ancient",
+      "faction:cn",
+      "expedition:treasure"
+    ],
+    "snapshots": [
+      {
+        "year": 1405,
+        "month": 7,
+        "title": "刘家港解缆启航",
+        "quote": "九桅十二帆齐张，二百余艘随行船只正驶向未知的西洋尽头。",
+        "rarityShift": 1,
+        "weight": 1
+      },
+      {
+        "year": 1431,
+        "month": 12,
+        "title": "第七次下西洋过星洲",
+        "quote": "水罗盘、过洋牵星板与海图仍在手里，船队又一次跨过印度洋季风。",
+        "weight": 1
+      }
+    ],
+    "summary": "明代永乐至宣德年间用于七下西洋的大型多桅沙船/福船旗舰，采用水密隔舱与硬帆索具，代表中世纪东方远洋造船高峰。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "ship_junk",
+      "accentColor": "#e11d48",
+      "imagePath": "assets/cards/history/ship/zhenghe_treasure.webp",
+      "credit": {
+        "license": "CC0",
+        "author": "Gary Todd from Xinzheng, China",
+        "sourceTitle": "Zheng He Treasure Ship Model (15829289311)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zheng_He_Treasure_Ship_Model_(15829289311).jpg"
+      }
+    },
+    "detail": {
+      "shipType": "大型多桅宝船",
+      "shipClassName": "明代龙江船厂制式",
+      "displacementTons": 2500,
+      "speedKnots": 7.5,
+      "mainArmament": "碗口铳 / 火龙出水 / 弩箭",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "hist:ship:turtle_ship",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "龟船",
+    "nameEn": "Geobukseon (Turtle Ship)",
+    "subtitle": "铁钉龟背的近海重锤",
+    "era": "sail",
+    "faction": "kr",
+    "rarity": 3,
+    "yearStart": 1592,
+    "yearEnd": 1795,
+    "radar": [
+      76,
+      86,
+      62,
+      68,
+      30,
+      94
+    ],
+    "traitIds": [
+      "trait:iron_belt",
+      "trait:ramming_prow"
+    ],
+    "synergyTags": [
+      "battle:noryang",
+      "faction:kr"
+    ],
+    "snapshots": [
+      {
+        "year": 1592,
+        "month": 6,
+        "title": "闲山岛海战突入敌阵",
+        "quote": "龙头喷出硝烟遮蔽视线，船背铁刺令任何敢于接舷的敌兵无从落脚。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "壬辰倭乱期间由李舜臣改进的全封闭甲板突击战船，上覆防接舷铁刺背板并环布火炮炮眼，专克日式接舷战法。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_turtle",
+      "accentColor": "#06b6d4",
+      "imagePath": "assets/cards/history/ship/turtle_ship.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "by Junho Jung at Flickr from South Korea",
+        "sourceTitle": "Korea-Tongyeong Port-Turtle ship replica-03",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korea-Tongyeong_Port-Turtle_ship_replica-03.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "装甲龟背突击船",
+      "shipClassName": "朝鲜水师板屋船改型",
+      "displacementTons": 180,
+      "speedKnots": 6.5,
+      "mainArmament": "天地玄黄字火炮 × 26",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "hist:ship:victory",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "胜利号",
+    "nameEn": "HMS Victory",
+    "subtitle": "纳尔逊的百年木质战列舰",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 4,
+    "yearStart": 1765,
+    "yearEnd": null,
+    "radar": [
+      90,
+      82,
+      56,
+      38,
+      86,
+      100
+    ],
+    "traitIds": [
+      "trait:broadside_volley",
+      "trait:nelson_touch"
+    ],
+    "synergyTags": [
+      "battle:trafalgar",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1805,
+        "month": 10,
+        "title": "特拉法尔加升起信号旗",
+        "quote": "英格兰期盼每人恪尽职守——随后百余门舷炮几乎同时轰碎了布桑图尔号舰艉。",
+        "rarityShift": 1,
+        "weight": 1
+      },
+      {
+        "year": 1765,
+        "month": 5,
+        "title": "查塔姆船厂下水",
+        "quote": "六千棵百年橡树铸就的三层炮甲板，即将在接下来的两个多世纪依然立于朴茨茅斯。",
+        "weight": 1
+      }
+    ],
+    "summary": "皇家海军104门火炮一级风帆战列舰，在1805年特拉法尔加海战担任纳尔逊旗舰并大破法西联合舰队，至今仍保有现役名义。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#3b82f6",
+      "imagePath": "assets/cards/history/ship/victory.webp",
+      "credit": {
+        "license": "CC0",
+        "author": "User:Cimosteve (modified by MARC912374 )",
+        "sourceTitle": "HMSVictoryPortsmouthEngland (version 2)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HMSVictoryPortsmouthEngland_(version_2).jpg"
+      }
+    },
+    "detail": {
+      "shipType": "一级风帆战列舰",
+      "shipClassName": "104门炮级风帆战列舰",
+      "displacementTons": 3556,
+      "speedKnots": 11,
+      "mainArmament": "32/24/12磅火炮共104门 + 68磅卡隆炮",
+      "fate": "museum"
+    }
+  },
+  {
+    "id": "hist:ship:santisima_trinidad",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "圣三一号",
+    "nameEn": "Nuestra Señora de la Santísima Trinidad",
+    "subtitle": "大航海时代唯一四层甲板巨舰",
+    "era": "sail",
+    "faction": "es",
+    "rarity": 3,
+    "yearStart": 1769,
+    "yearEnd": 1805,
+    "radar": [
+      94,
+      84,
+      40,
+      26,
+      76,
+      88
+    ],
+    "traitIds": [
+      "trait:broadside_volley",
+      "trait:giant_cannon_peak"
+    ],
+    "synergyTags": [
+      "battle:trafalgar",
+      "faction:es"
+    ],
+    "snapshots": [
+      {
+        "year": 1805,
+        "month": 10,
+        "title": "特拉法尔加陷入重围",
+        "quote": "一百三十余门火炮仍在咆哮，但四层高大船体也成了风暴与英舰围攻最显眼的靶标。",
+        "weight": 1
+      }
+    ],
+    "summary": "西班牙在哈瓦那建造的超级风帆战列舰，经加装第四层火炮甲板后搭载多达130–140门火炮，是风帆时代排水量最大的战舰。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#f59e0b",
+      "imagePath": "assets/cards/history/ship/santisima_trinidad.webp",
+      "credit": {
+        "license": "PD",
+        "author": "John Christian Schetky",
+        "sourceTitle": "The English Frigate Terpsichore Attacking The Santissima Trinidad After The Battle Of St Vincent",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Christian_Schetky_-_The_English_Frigate_Terpsichore_Attacking_The_Santissima_Trinidad_After_The_Battle_Of_St_Vincent.jpeg"
+      }
+    },
+    "detail": {
+      "shipType": "四层甲板一级战列舰",
+      "shipClassName": "独舰定制级",
+      "displacementTons": 4950,
+      "speedKnots": 8.5,
+      "mainArmament": "36/24/12/8磅火炮共136门",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "hist:ship:constitution",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "宪法号",
+    "nameEn": "USS Constitution",
+    "subtitle": "弹飞炮弹的老铁壳",
+    "era": "sail",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1797,
+    "yearEnd": null,
+    "radar": [
+      72,
+      78,
+      76,
+      52,
+      82,
+      92
+    ],
+    "traitIds": [
+      "trait:broadside_volley",
+      "trait:lucky_ship"
+    ],
+    "synergyTags": [
+      "faction:us",
+      "era:sail"
+    ],
+    "snapshots": [
+      {
+        "year": 1812,
+        "month": 8,
+        "title": "激战格雷利埃号",
+        "quote": "英舰炮弹撞在维吉尼亚活栎木船壳上被弹开，水兵高呼：“她的船肋是铁打的！”",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "美国海军首批六艘重型护卫舰之一，以极厚实的活栎木船体在1812年战争中多次击沉皇家海军护卫舰，获称“老铁壳”。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/ship/constitution.webp",
+      "credit": {
+        "license": "PD",
+        "author": "(U.S. Navy photo by Seaman Matthew R. Fairchild/Released) 140704-N-OG138-866",
+        "sourceTitle": "USS Constitution fires a 17-gun salute",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Constitution_fires_a_17-gun_salute.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "重型风帆护卫舰",
+      "shipClassName": "合众国级护卫舰",
+      "displacementTons": 2200,
+      "speedKnots": 13,
+      "mainArmament": "24磅长管炮 × 30 + 32磅卡隆炮 × 22",
+      "fate": "museum"
+    }
+  },
+  {
+    "id": "hist:ship:vasa",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "瓦萨号",
+    "nameEn": "Vasa",
+    "subtitle": "首航十三百米的沉没名舰",
+    "era": "sail",
+    "faction": "nordic",
+    "rarity": 1,
+    "yearStart": 1627,
+    "yearEnd": 1628,
+    "radar": [
+      74,
+      42,
+      32,
+      30,
+      35,
+      84
+    ],
+    "traitIds": [
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:sail",
+      "faction:nordic"
+    ],
+    "snapshots": [
+      {
+        "year": 1628,
+        "month": 8,
+        "title": "斯德哥尔摩港外阵风袭来",
+        "quote": "第二阵侧风吹进帆面，重心过高的双层炮甲板倾斜进水，她在欢呼声中缓缓没入海底。",
+        "weight": 1
+      }
+    ],
+    "summary": "瑞典王室建造的华丽双层炮舰，因盲目追求火炮数量导致重心严重失稳，1628年首航仅1300米即侧翻沉没，三百年后完整打捞出水。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#14b8a6",
+      "imagePath": "assets/cards/history/ship/vasa.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "JavierKohen",
+        "sourceTitle": "The Vasa from the Bow",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Vasa_from_the_Bow.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "双层炮甲板风帆战舰",
+      "shipClassName": "瑞典皇家定制型",
+      "displacementTons": 1210,
+      "speedKnots": 9,
+      "mainArmament": "24磅铜炮 × 48 等共64门",
+      "fate": "museum"
+    }
+  },
+  {
+    "id": "hist:ship:golden_hind",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "金鹿号",
+    "nameEn": "Golden Hind",
+    "subtitle": "环球航行与私掠传奇",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1577,
+    "yearEnd": 1580,
+    "radar": [
+      44,
+      46,
+      78,
+      66,
+      92,
+      88
+    ],
+    "traitIds": [
+      "trait:sea_navigation"
+    ],
+    "synergyTags": [
+      "era:sail",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1580,
+        "month": 9,
+        "title": "满载白银返抵普利茅斯",
+        "quote": "历经三年环球风暴与西班牙战船追截，这艘百吨小帆船带回了比国库还厚的财富。",
+        "weight": 1
+      }
+    ],
+    "summary": "弗朗西斯·德雷克爵士于1577至1580年率领完成人类第二次环球航行（且船长全程生还）的英国盖伦快帆船。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#eab308",
+      "imagePath": "assets/cards/history/ship/golden_hind.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Kolforn ( Kolforn ) I'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wikimedia project sco",
+        "sourceTitle": "-2019-04-25 Golden Hind Museum Ship, Brixham Harbour (1)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:-2019-04-25_Golden_Hind_Museum_Ship,_Brixham_Harbour_(1).JPG"
+      }
+    },
+    "detail": {
+      "shipType": "盖伦帆船",
+      "shipClassName": "伊丽莎白时代快帆",
+      "displacementTons": 150,
+      "speedKnots": 9,
+      "mainArmament": "18门轻重火炮",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "hist:ship:french_74",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "74炮级风帆战列舰",
+    "nameEn": "74-gun Ship of the Line",
+    "subtitle": "风帆海战的黄金标准",
+    "era": "sail",
+    "faction": "fr",
+    "rarity": 0,
+    "yearStart": 1740,
+    "yearEnd": 1840,
+    "radar": [
+      68,
+      66,
+      62,
+      42,
+      74,
+      70
+    ],
+    "traitIds": [
+      "trait:mass_production",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:sail",
+      "faction:fr"
+    ],
+    "snapshots": [
+      {
+        "year": 1781,
+        "month": 9,
+        "title": "切萨皮克湾列阵迎风",
+        "quote": "不像一级舰那样笨重，也不像护卫舰那样单薄——七十四门炮正是大海战的平衡点。",
+        "weight": 1
+      }
+    ],
+    "summary": "18世纪中叶由法国工程师率先定型的双层甲板74门炮战列舰，兼具火力、抗沉与适航性，迅速成为欧洲各大海军的主力标准。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "ship_galleon",
+      "accentColor": "#6366f1",
+      "imagePath": "assets/cards/history/ship/french_74.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Thomas Luny",
+        "sourceTitle": "H.M.S. Caledonia, 120-guns, bearing Vice-Admiral Sir Edward Pellew's flag and the Boyne, 98-guns, Captain Burlton, engaging the French '74' ",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:H.M.S._Caledonia,_120-guns,_bearing_Vice-Admiral_Sir_Edward_Pellew%27s_flag_and_the_Boyne,_98-guns,_Captain_Burlton,_engaging_the_French_%2774%27_Romulus_at_the_rear_of_the_enemy%27s_squadron_off_Toulon,_13th_February_1814_CSK_2010.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "三级风帆战列舰",
+      "shipClassName": "法式74炮标准型",
+      "displacementTons": 2900,
+      "speedKnots": 11,
+      "mainArmament": "36磅与18磅加农炮共74门",
+      "fate": "scrapped"
+    }
+  }
+]

@@ -1,0 +1,542 @@
+[
+  {
+    "id": "hist:ship:nautilus_ssn571",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "鹦鹉螺号 (SSN-571)",
+    "nameEn": "USS Nautilus (SSN-571)",
+    "subtitle": "人类首艘核动力潜艇",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1954,
+    "yearEnd": 1980,
+    "radar": [
+      72,
+      68,
+      84,
+      92,
+      98,
+      96
+    ],
+    "traitIds": [
+      "trait:nuclear_endurance",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us",
+      "tech:nuclear"
+    ],
+    "snapshots": [
+      {
+        "year": 1955,
+        "month": 1,
+        "title": "发出人类首份核航电报",
+        "quote": "“Underway on nuclear power.”——海底从此拥有了真正无需浮上换气的幽灵。",
+        "rarityShift": 1,
+        "weight": 1
+      },
+      {
+        "year": 1958,
+        "month": 8,
+        "title": "冰层下穿越北极点",
+        "quote": "在北极冰盖之下水下潜航千余海里，抵达北纬90度地理极点。",
+        "weight": 1
+      }
+    ],
+    "summary": "世界第一艘核动力潜艇，1955年启航并在1958年完成人类首次水下穿越北极点壮举，开启深海战略潜艇时代。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_sub_nuclear",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/ship/nautilus_ssn571.webp",
+      "credit": {
+        "license": "PD",
+        "author": "USN official photo # 199068",
+        "sourceTitle": "USS Nautilus SSN-571 -underway",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Nautilus_SSN-571_-underway.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "核动力攻击潜艇",
+      "shipClassName": "鹦鹉螺级独舰",
+      "displacementTons": 4092,
+      "speedKnots": 23,
+      "mainArmament": "533mm 鱼雷发射管 × 6",
+      "fate": "museum"
+    }
+  },
+  {
+    "id": "hist:ship:kirov",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "基洛夫号",
+    "nameEn": "Soviet Battlecruiser Kirov",
+    "subtitle": "红色海军的核动力导弹武库",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 1977,
+    "yearEnd": 2004,
+    "radar": [
+      96,
+      80,
+      82,
+      34,
+      94,
+      90
+    ],
+    "traitIds": [
+      "trait:nuclear_endurance",
+      "trait:missile_era"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1980,
+        "month": 12,
+        "title": "甲板下隐藏数百发垂发导弹",
+        "quote": "两万八千吨的修长舰体让北约在二战后第一次重新启用“战列巡洋舰”称呼。",
+        "weight": 1
+      }
+    ],
+    "summary": "苏联1144型核动力重型导弹巡洋舰首舰，装备花岗岩超音速反舰导弹与S-300F防空导弹，重现巨舰压迫感。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_ddg_modern",
+      "accentColor": "#dc2626",
+      "imagePath": "assets/cards/history/ship/kirov.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Public Archive Contributor",
+        "sourceTitle": "Kirov class cruiser",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kirov_class_cruiser.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "核动力导弹巡洋舰",
+      "shipClassName": "1144型（基洛夫级）",
+      "displacementTons": 28000,
+      "speedKnots": 32,
+      "mainArmament": "P-700 花岗岩反舰导弹 × 20 + S-300F 垂发 × 96",
+      "fate": "scrapped"
+    },
+    "linkedCardId": "wows:ship:kirov"
+  },
+  {
+    "id": "hist:ship:enterprise_cvn65",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "企业号 (CVN-65)",
+    "nameEn": "USS Enterprise (CVN-65)",
+    "subtitle": "八座核反应堆驱动的海上城市",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1960,
+    "yearEnd": 2017,
+    "radar": [
+      90,
+      78,
+      86,
+      30,
+      100,
+      94
+    ],
+    "traitIds": [
+      "trait:nuclear_endurance",
+      "trait:carrier_strike"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us",
+      "tech:nuclear"
+    ],
+    "snapshots": [
+      {
+        "year": 1964,
+        "month": 7,
+        "title": "海轨行动零补给环球航行",
+        "quote": "不加一滴燃油绕行地球30,565海里，这是海战史上首次全核动力编队环球巡航。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "人类历史上首艘核动力航空母舰，配备独特的方柱形相控阵舰岛与8座压水堆，持续服役长达半个多世纪。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_cv_modern",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/ship/enterprise_cvn65.webp",
+      "credit": {
+        "license": "PD",
+        "author": "U.S. Navy photo by Photographer's Mate Airman Rob Gaston",
+        "sourceTitle": "USS Enterprise (CVN-65) underway in the Atlantic Ocean on 14 June 2004 (040614-N-0119G-020)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Enterprise_(CVN-65)_underway_in_the_Atlantic_Ocean_on_14_June_2004_(040614-N-0119G-020).jpg"
+      }
+    },
+    "detail": {
+      "shipType": "核动力航空母舰",
+      "shipClassName": "企业级独舰",
+      "displacementTons": 93284,
+      "speedKnots": 33.6,
+      "mainArmament": "85–90架喷气式舰载机联队",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "hist:ship:sheffield_d80",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "谢菲尔德号 (D80)",
+    "nameEn": "HMS Sheffield (D80)",
+    "subtitle": "导弹时代的血色警钟",
+    "era": "cold_war",
+    "faction": "uk",
+    "rarity": 1,
+    "yearStart": 1971,
+    "yearEnd": 1982,
+    "radar": [
+      68,
+      44,
+      78,
+      56,
+      72,
+      82
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:escort_shield"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:uk",
+      "tech:missile"
+    ],
+    "snapshots": [
+      {
+        "year": 1982,
+        "month": 5,
+        "title": "马岛南大西洋的飞鱼突袭",
+        "quote": "超低空掠海的飞鱼导弹未引爆战斗部却点燃了燃料舱与铝质上层建筑，彻底改写现代护卫舰防火设计。",
+        "weight": 1
+      }
+    ],
+    "summary": "英国42型防空驱逐舰首舰，1982年马岛战争中遭一枚法制飞鱼空射导弹击伤引发大火后沉没，成为现代海战标志性一幕。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_ddg_modern",
+      "accentColor": "#3b82f6",
+      "imagePath": "assets/cards/history/ship/sheffield_d80.webp",
+      "credit": {
+        "license": "CC-BY",
+        "author": "Nathalmad",
+        "sourceTitle": "HMS Sheffield (D80)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HMS_Sheffield_(D80).jpg"
+      }
+    },
+    "detail": {
+      "shipType": "防空导弹驱逐舰",
+      "shipClassName": "42型（谢菲尔德级）",
+      "displacementTons": 4820,
+      "speedKnots": 30,
+      "mainArmament": "海标枪防空导弹 + 114mm Mk8 舰炮",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "hist:ship:type055_nanchang",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "055型驱逐舰·南昌舰",
+    "nameEn": "Type 055 Destroyer Nanchang (101)",
+    "subtitle": "万吨双波段隐身大驱",
+    "era": "modern",
+    "faction": "cn",
+    "rarity": 3,
+    "yearStart": 2017,
+    "yearEnd": null,
+    "radar": [
+      94,
+      76,
+      86,
+      84,
+      94,
+      90
+    ],
+    "traitIds": [
+      "trait:aegis_dome",
+      "trait:stealth_hull"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:cn"
+    ],
+    "snapshots": [
+      {
+        "year": 2020,
+        "month": 1,
+        "title": "101 舷号正式入列",
+        "quote": "一体化隐身射频桅杆与112单元通用大口径垂发，标志着人民海军步入远海蓝水驱逐舰新时代。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "中国海军055型万吨级导弹驱逐舰首舰（舷号101），集成双波段相控阵雷达与112单元通用垂直发射系统。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_ddg_modern",
+      "accentColor": "#e11d48",
+      "imagePath": "assets/cards/history/ship/type055_nanchang.webp",
+      "credit": {
+        "license": "CC-BY",
+        "author": "日本防衛省・統合幕僚監部",
+        "sourceTitle": "PLANS Nanchang (DDG-101) 20210825",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PLANS_Nanchang_(DDG-101)_20210825.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "大型防空导弹驱逐舰",
+      "shipClassName": "055型首舰",
+      "displacementTons": 12500,
+      "speedKnots": 30,
+      "mainArmament": "112单元通用垂发 + 130mm 舰炮",
+      "fate": "active"
+    }
+  },
+  {
+    "id": "hist:ship:arleigh_burke",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "阿利·伯克级驱逐舰",
+    "nameEn": "USS Arleigh Burke (DDG-51)",
+    "subtitle": "跨世纪宙斯盾中坚",
+    "era": "modern",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1989,
+    "yearEnd": null,
+    "radar": [
+      86,
+      72,
+      86,
+      70,
+      88,
+      88
+    ],
+    "traitIds": [
+      "trait:aegis_dome",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:us",
+      "tech:aegis"
+    ],
+    "snapshots": [
+      {
+        "year": 1991,
+        "month": 7,
+        "title": "SPY-1D 四面相控阵上舰",
+        "quote": "全钢上层建筑与宙斯盾系统组合，使该型成为冷战后建造数量最多的大型水面战舰。",
+        "weight": 1
+      }
+    ],
+    "summary": "美国海军主力宙斯盾导弹驱逐舰，装备SPY-1/SPY-6相控阵雷达与Mk41垂发系统，持续迭代建造逾七十余艘。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_ddg_modern",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/ship/arleigh_burke.webp",
+      "credit": {
+        "license": "PD",
+        "author": "U.S. Navy photo by Journalist 2nd Class Patrick Reilly",
+        "sourceTitle": "USS Arleigh Burke (DDG 51) steams through the Mediterranean Sea",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Arleigh_Burke_(DDG_51)_steams_through_the_Mediterranean_Sea.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "宙斯盾导弹驱逐舰",
+      "shipClassName": "阿利·伯克级",
+      "displacementTons": 9500,
+      "speedKnots": 31,
+      "mainArmament": "90–96单元 Mk41 垂发 + 127mm 舰炮",
+      "fate": "active"
+    }
+  },
+  {
+    "id": "hist:ship:ford_cvn78",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "杰拉尔德·R·福特号",
+    "nameEn": "USS Gerald R. Ford (CVN-78)",
+    "subtitle": "电磁弹射的十万吨超级航母",
+    "era": "modern",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 2013,
+    "yearEnd": null,
+    "radar": [
+      92,
+      80,
+      84,
+      38,
+      100,
+      86
+    ],
+    "traitIds": [
+      "trait:nuclear_endurance",
+      "trait:carrier_strike"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 2017,
+        "month": 7,
+        "title": "电磁弹射与双波段雷达入役",
+        "quote": "告别百年蒸汽弹射器，以强电磁脉冲将舰载机推向大洋天际线。",
+        "weight": 1
+      }
+    ],
+    "summary": "21世纪新一代十万吨级核动力航空母舰首舰，采用电磁弹射器（EMALS）、先进拦阻装置与大幅提升的电力输出能力。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_cv_modern",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/ship/ford_cvn78.webp",
+      "credit": {
+        "license": "PD",
+        "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Jackson Adkins",
+        "sourceTitle": "USS Gerald R. Ford (CVN-78) underway in the Atlantic Ocean on 9 October 2022 (221009-N-TL968-1248)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Gerald_R._Ford_(CVN-78)_underway_in_the_Atlantic_Ocean_on_9_October_2022_(221009-N-TL968-1248).JPG"
+      }
+    },
+    "detail": {
+      "shipType": "超级核动力航空母舰",
+      "shipClassName": "福特级首舰",
+      "displacementTons": 100000,
+      "speedKnots": 30,
+      "mainArmament": "75+架隐身与固定翼舰载机",
+      "fate": "active"
+    }
+  },
+  {
+    "id": "hist:ship:montana_bb67",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "蒙大拿级战列舰方案 (BB-67)",
+    "nameEn": "Montana-class Battleship Design (BB-67)",
+    "subtitle": "美国未能诞生的十二炮巨舰",
+    "era": "blueprint",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1940,
+    "yearEnd": 1943,
+    "radar": [
+      96,
+      94,
+      72,
+      24,
+      80,
+      82
+    ],
+    "traitIds": [
+      "trait:paper_titan",
+      "trait:giant_cannon_peak"
+    ],
+    "synergyTags": [
+      "era:blueprint",
+      "faction:us"
+    ],
+    "linkedCardId": "wows:ship:montana",
+    "snapshots": [
+      {
+        "year": 1943,
+        "month": 7,
+        "title": "为埃塞克斯航母让路而取消",
+        "quote": "四座三联装406mm主炮已设计完成，但中途岛证明天空的翅膀比厚甲板更能赢下太平洋。",
+        "weight": 1
+      }
+    ],
+    "summary": "美国海军拟议取代衣阿华级的七万吨级战列舰方案，放弃通过巴拿马运河限制以换取12门406mm主炮与重装甲，1943年全数取消。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "ship_blueprint",
+      "accentColor": "#a855f7",
+      "imagePath": "assets/cards/history/ship/montana_bb67.webp",
+      "credit": {
+        "license": "PD",
+        "author": "U.S. Navy",
+        "sourceTitle": "USS Montana bb67",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Montana_bb67.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "图纸方案战列舰",
+      "shipClassName": "蒙大拿级（BB-67~71）",
+      "displacementTons": 70500,
+      "speedKnots": 28,
+      "mainArmament": "406mm L/50 三联装主炮 × 4",
+      "fate": "cancelled"
+    }
+  },
+  {
+    "id": "hist:ship:h44_blueprint",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "H-44 超级战列舰方案",
+    "nameEn": "H-44 Battleship Proposal",
+    "subtitle": "十三万吨与508毫米的狂想蓝图",
+    "era": "blueprint",
+    "faction": "de",
+    "rarity": 3,
+    "yearStart": 1944,
+    "yearEnd": 1944,
+    "radar": [
+      100,
+      98,
+      60,
+      12,
+      58,
+      78
+    ],
+    "traitIds": [
+      "trait:paper_titan",
+      "trait:giant_cannon_peak"
+    ],
+    "synergyTags": [
+      "era:blueprint",
+      "faction:de"
+    ],
+    "snapshots": [
+      {
+        "year": 1944,
+        "month": 3,
+        "title": "德意志海军部桌面图纸研究",
+        "quote": "全长345米、排水量逾十三万吨——全欧洲几乎没有港口船坞能装得下这头纸面巨鲸。",
+        "weight": 1
+      }
+    ],
+    "summary": "二战末期德国H级战列舰系列研究的终极纸面构想，设计搭载8门508毫米巨炮，仅作为抗沉性与结构演进理论论证存在。",
+    "media": {
+      "origin": "silhouette_only",
+      "silhouetteId": "ship_blueprint",
+      "accentColor": "#a855f7"
+    },
+    "detail": {
+      "shipType": "图纸方案超级战列舰",
+      "shipClassName": "H-44 方案研究",
+      "displacementTons": 131000,
+      "speedKnots": 30,
+      "mainArmament": "508mm 双联装主炮 × 4",
+      "fate": "blueprint"
+    }
+  }
+]

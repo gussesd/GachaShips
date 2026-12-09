@@ -1,0 +1,725 @@
+[
+  {
+    "id": "hist:battle:salamis",
+    "moduleId": "history-core",
+    "category": "battle",
+    "name": "萨拉米斯海战",
+    "nameEn": "Battle of Salamis",
+    "subtitle": "古典西方文明存亡的木墙一战",
+    "era": "ancient",
+    "faction": "med_ancient",
+    "rarity": 3,
+    "yearStart": -480,
+    "yearEnd": -480,
+    "radar": [
+      86,
+      88,
+      94,
+      96,
+      60,
+      96
+    ],
+    "traitIds": [
+      "trait:ramming_prow",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "battle:salamis",
+      "era:ancient"
+    ],
+    "snapshots": [
+      {
+        "year": -480,
+        "month": 9,
+        "title": "波斯王座俯瞰下的混乱海峡",
+        "quote": "狭窄水道吞噬了波斯庞大的数量优势，三百余艘希腊战船以灵活撞角撕碎帝国海军。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "公元前480年希腊城邦联军在萨拉米斯海峡以三百余艘三列桨战船大破波斯帝国海军的决定性海战。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "battle_sail_clash",
+      "accentColor": "#eab308",
+      "imagePath": "assets/cards/history/battle/salamis.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Wilhelm von Kaulbach",
+        "sourceTitle": "Battle of Salamis",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaulbach,_Wilhelm_von_-_Die_Seeschlacht_bei_Salamis_-_1868.JPG"
+      }
+    },
+    "detail": {
+      "theater": "爱琴海 · 萨拉米斯海峡",
+      "dateText": "公元前480年9月",
+      "belligerents": [
+        "希腊城邦同盟",
+        "阿契美尼德波斯帝国"
+      ],
+      "outcome": "希腊联军决定性胜利",
+      "keyParticipants": [
+        "提米斯托克利",
+        "雅典三列桨战船"
+      ]
+    }
+  },
+  {
+    "id": "hist:battle:lepanto",
+    "moduleId": "history-core",
+    "category": "battle",
+    "name": "勒班陀海战",
+    "nameEn": "Battle of Lepanto",
+    "subtitle": "桨帆战船时代的最后绝唱",
+    "era": "sail",
+    "faction": "med_ancient",
+    "rarity": 2,
+    "yearStart": 1571,
+    "yearEnd": 1571,
+    "radar": [
+      94,
+      92,
+      82,
+      84,
+      72,
+      88
+    ],
+    "traitIds": [
+      "trait:broadside_volley",
+      "trait:ramming_prow"
+    ],
+    "synergyTags": [
+      "era:sail"
+    ],
+    "snapshots": [
+      {
+        "year": 1571,
+        "month": 10,
+        "title": "帕特雷湾五百艘桨帆混战",
+        "quote": "威尼斯重装加莱赛战船的火炮压垮了奥斯曼弓箭齐射，塞万提斯也在这场血战中失去了左手。",
+        "weight": 1
+      }
+    ],
+    "summary": "1571年天主教神圣同盟舰队在科林斯湾外击败奥斯曼帝国舰队的大海战，是人类历史上最后一次大规模划桨战舰决战。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "battle_sail_clash",
+      "accentColor": "#f59e0b",
+      "imagePath": "assets/cards/history/battle/lepanto.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Laureys a Castro",
+        "sourceTitle": "The Battle of Lepanto",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laureys_a_Castro_-_The_Battle_of_Lepanto.jpeg"
+      }
+    },
+    "detail": {
+      "theater": "爱奥尼亚海 · 勒班陀湾",
+      "dateText": "1571年10月7日",
+      "belligerents": [
+        "神圣同盟",
+        "奥斯曼帝国"
+      ],
+      "outcome": "神圣同盟胜利，终结奥斯曼地中海扩张",
+      "keyParticipants": [
+        "唐·胡安",
+        "威尼斯加莱赛巨桨船"
+      ]
+    }
+  },
+  {
+    "id": "hist:battle:noryang",
+    "moduleId": "history-core",
+    "category": "battle",
+    "name": "露梁海战",
+    "nameEn": "Battle of Noryang",
+    "subtitle": "明朝水师与朝鲜水师并肩终战",
+    "era": "sail",
+    "faction": "cn",
+    "rarity": 2,
+    "yearStart": 1598,
+    "yearEnd": 1598,
+    "radar": [
+      84,
+      88,
+      86,
+      86,
+      68,
+      88
+    ],
+    "traitIds": [
+      "trait:unsung_sacrifice",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "battle:noryang",
+      "faction:cn",
+      "faction:kr"
+    ],
+    "snapshots": [
+      {
+        "year": 1598,
+        "month": 12,
+        "title": "寒夜火攻照亮露梁海峡",
+        "quote": "陈璘、邓子龙与李舜臣在南海寒风中并肩阻击撤退敌舰，两位名将同时血洒海面。",
+        "weight": 1
+      }
+    ],
+    "summary": "万历朝鲜战争最后一场大规模海战，明军水师提督陈璘、老将邓子龙与朝鲜李舜臣联手重创日本撤退舰队。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "battle_sail_clash",
+      "accentColor": "#e11d48",
+      "imagePath": "assets/cards/history/battle/noryang.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "『征倭紀功図巻』に描かれた露梁海戦",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E3%80%8E%E5%BE%81%E5%80%AD%E7%B4%80%E5%8A%9F%E5%9B%B3%E5%B7%BB%E3%80%8F%E3%81%AB%E6%8F%8F%E3%81%8B%E3%82%8C%E3%81%9F%E9%9C%B2%E6%A2%81%E6%B5%B7%E6%88%A6.jpg"
+      }
+    },
+    "detail": {
+      "theater": "朝鲜南海 · 露梁海峡",
+      "dateText": "1598年12月16日",
+      "belligerents": [
+        "明朝水师 & 朝鲜水师",
+        "日本丰臣军水军"
+      ],
+      "outcome": "中朝联军获胜，战争正式结束",
+      "keyParticipants": [
+        "陈璘",
+        "邓子龙",
+        "李舜臣",
+        "龟船"
+      ]
+    }
+  },
+  {
+    "id": "hist:battle:trafalgar",
+    "moduleId": "history-core",
+    "category": "battle",
+    "name": "特拉法尔加海战",
+    "nameEn": "Battle of Trafalgar",
+    "subtitle": "奠定百年日不落制海权的风帆巅峰",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 4,
+    "yearStart": 1805,
+    "yearEnd": 1805,
+    "radar": [
+      92,
+      92,
+      98,
+      98,
+      72,
+      100
+    ],
+    "traitIds": [
+      "trait:nelson_touch",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "battle:trafalgar",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1805,
+        "month": 10,
+        "title": "双纵队垂直切穿法西战列线",
+        "quote": "在阵亡损失为零艘的代价下俘毁法西舰队22艘战列舰，彻底断绝拿破仑渡海攻英计划。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "1805年10月21日英国皇家海军在特拉法尔加角外以27艘战列舰大破33艘法西联合舰队，确立长达一个多世纪的英国海上霸权。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "battle_sail_clash",
+      "accentColor": "#3b82f6",
+      "imagePath": "assets/cards/history/battle/trafalgar.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Clarkson Frederick Stanfield",
+        "sourceTitle": "The Battle of Trafalgar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Battle_of_Trafalgar_by_William_Clarkson_Stanfield.jpg"
+      }
+    },
+    "detail": {
+      "theater": "大西洋 · 西班牙特拉法尔加角外海",
+      "dateText": "1805年10月21日",
+      "belligerents": [
+        "大英帝国皇家海军",
+        "法兰西第一帝国 & 西班牙联合舰队"
+      ],
+      "outcome": "英国压倒性胜利",
+      "keyParticipants": [
+        "纳尔逊",
+        "胜利号",
+        "圣三一号"
+      ]
+    }
+  },
+  {
+    "id": "hist:battle:yellow_sea",
+    "moduleId": "history-core",
+    "category": "battle",
+    "name": "黄海海战 (大东沟)",
+    "nameEn": "Battle of the Yalu River (1894)",
+    "subtitle": "世界首次蒸汽铁甲舰队大规模实战",
+    "era": "ironclad",
+    "faction": "cn",
+    "rarity": 3,
+    "yearStart": 1894,
+    "yearEnd": 1894,
+    "radar": [
+      78,
+      86,
+      80,
+      90,
+      82,
+      94
+    ],
+    "traitIds": [
+      "trait:iron_belt",
+      "trait:unsung_sacrifice"
+    ],
+    "synergyTags": [
+      "battle:yellow_sea",
+      "faction:cn"
+    ],
+    "snapshots": [
+      {
+        "year": 1894,
+        "month": 9,
+        "title": "五小时铁甲炮烟弥漫大东沟",
+        "quote": "横队迎战单纵队，快射炮对垒重型主炮——全球海军观察家从这场血战中改写了新世纪军舰设计。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "甲午战争中最具决定性的海上大决战，北洋水师与日本联合舰队在大东沟外激战五个小时，也是人类史上首次蒸汽钢甲舰队大对决。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "battle_fleet_line",
+      "accentColor": "#e11d48",
+      "imagePath": "assets/cards/history/battle/yellow_sea.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Public Archive Contributor",
+        "sourceTitle": "Battle of the Yellow Sea by Korechika",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Battle_of_the_Yellow_Sea_by_Korechika.jpg"
+      }
+    },
+    "detail": {
+      "theater": "黄海 · 大东沟外海",
+      "dateText": "1894年9月17日",
+      "belligerents": [
+        "清朝北洋水师",
+        "日本联合舰队"
+      ],
+      "outcome": "日军夺得黄海制海权，北洋痛失五舰",
+      "keyParticipants": [
+        "丁汝昌",
+        "邓世昌",
+        "定远号",
+        "致远号"
+      ]
+    }
+  },
+  {
+    "id": "hist:battle:tsushima",
+    "moduleId": "history-core",
+    "category": "battle",
+    "name": "对马海战",
+    "nameEn": "Battle of Tsushima",
+    "subtitle": "前无畏舰队战列线对决的绝巅",
+    "era": "ironclad",
+    "faction": "jp",
+    "rarity": 3,
+    "yearStart": 1905,
+    "yearEnd": 1905,
+    "radar": [
+      90,
+      92,
+      92,
+      94,
+      84,
+      94
+    ],
+    "traitIds": [
+      "trait:crossing_the_t",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "battle:tsushima",
+      "faction:jp"
+    ],
+    "snapshots": [
+      {
+        "year": 1905,
+        "month": 5,
+        "title": "绕行半个地球的疲师决战",
+        "quote": "在无电报侦察与T字抢位下，万里奔波的俄国第二太平洋舰队在两天内几乎全军覆没。",
+        "weight": 1
+      }
+    ],
+    "summary": "1905年日俄战争决定性海战，也是前无畏舰与无线电侦察初次改变海战格局的标志性战役，加速各国转向无畏舰制造。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "battle_fleet_line",
+      "accentColor": "#ef4444",
+      "imagePath": "assets/cards/history/battle/tsushima.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Tōjō Shōtarō",
+        "sourceTitle": "Battle of Tsushima, 1905 by Tōjō Shōtarō",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Battle_of_Tsushima,_1905_by_T%C5%8Dj%C5%8D_Sh%C5%8Dtar%C5%8D.jpg"
+      }
+    },
+    "detail": {
+      "theater": "朝鲜海峡 / 对马海峡",
+      "dateText": "1905年5月27日–28日",
+      "belligerents": [
+        "日本联合舰队",
+        "俄罗斯帝国第二太平洋舰队"
+      ],
+      "outcome": "日本压倒性歼灭胜利",
+      "keyParticipants": [
+        "东乡平八郎",
+        "三笠号",
+        "罗杰斯特文斯基"
+      ]
+    }
+  },
+  {
+    "id": "hist:battle:jutland",
+    "moduleId": "history-core",
+    "category": "battle",
+    "name": "日德兰海战",
+    "nameEn": "Battle of Jutland",
+    "subtitle": "两百五十艘钢铁战舰的唯一总决战",
+    "era": "dreadnought",
+    "faction": "uk",
+    "rarity": 4,
+    "yearStart": 1916,
+    "yearEnd": 1916,
+    "radar": [
+      100,
+      96,
+      86,
+      84,
+      88,
+      98
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:crossing_the_t"
+    ],
+    "synergyTags": [
+      "battle:jutland",
+      "era:dreadnought"
+    ],
+    "snapshots": [
+      {
+        "year": 1916,
+        "month": 5,
+        "title": "北海雾幕中的战列线对撞",
+        "quote": "58艘无畏型主力舰在北海展开人类史上规模最大的炮战，德国战术占优却未能打破封锁。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "一战期间英国大舰队与德国公海舰队在日德兰半岛外海爆发的世纪大决战，共投入约250艘军舰，大舰巨炮史的规模巅峰。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "battle_fleet_line",
+      "accentColor": "#3b82f6",
+      "imagePath": "assets/cards/history/battle/jutland.webp",
+      "credit": {
+        "license": "PD",
+        "author": "photographer not identified",
+        "sourceTitle": "HMS Warspite and HMS Malaya during the battle of Jutland",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HMS_Warspite_and_HMS_Malaya_during_the_battle_of_Jutland.jpg"
+      }
+    },
+    "detail": {
+      "theater": "北海 · 丹麦日德兰半岛西海域",
+      "dateText": "1916年5月31日–6月1日",
+      "belligerents": [
+        "英国皇家海军大舰队",
+        "德意志帝国公海舰队"
+      ],
+      "outcome": "德国战术击沉吨位占优，英国战略封锁获胜",
+      "keyParticipants": [
+        "杰利科",
+        "舍尔",
+        "厌战号",
+        "塞德利茨号"
+      ]
+    }
+  },
+  {
+    "id": "hist:battle:denmark_strait",
+    "moduleId": "history-core",
+    "category": "battle",
+    "name": "丹麦海峡海战",
+    "nameEn": "Battle of the Denmark Strait",
+    "subtitle": "胡德号殉爆与俾斯麦突围",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 2,
+    "yearStart": 1941,
+    "yearEnd": 1941,
+    "radar": [
+      82,
+      88,
+      76,
+      82,
+      80,
+      92
+    ],
+    "traitIds": [
+      "trait:fast_capital",
+      "trait:giant_cannon_peak"
+    ],
+    "synergyTags": [
+      "battle:denmark_strait",
+      "era:ww2"
+    ],
+    "snapshots": [
+      {
+        "year": 1941,
+        "month": 5,
+        "title": "冰海晨曦中的八分钟炮战",
+        "quote": "一发穿甲弹穿透了胡德号薄弱甲板，千余名水兵瞬间消逝，也点燃了丘吉尔“击沉俾斯麦”的怒火。",
+        "weight": 1
+      }
+    ],
+    "summary": "1941年5月24日俾斯麦号与欧根亲王号迎战胡德号与威尔士亲王号的短暂而惨烈炮战，重塑了大西洋海战走向。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "battle_fleet_line",
+      "accentColor": "#64748b",
+      "imagePath": "assets/cards/history/battle/denmark_strait.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Lagemann",
+        "sourceTitle": "Schlachtschiff Bismarck, Seegefecht",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1984-055-13,_Schlachtschiff_Bismarck,_Seegefecht.jpg"
+      }
+    },
+    "detail": {
+      "theater": "北大西洋 · 格陵兰与冰岛间丹麦海峡",
+      "dateText": "1941年5月24日",
+      "belligerents": [
+        "英国皇家海军",
+        "纳粹德国海军"
+      ],
+      "outcome": "德方战术胜出，胡德号战沉",
+      "keyParticipants": [
+        "俾斯麦号",
+        "胡德号",
+        "欧根亲王号",
+        "威尔士亲王号"
+      ]
+    }
+  },
+  {
+    "id": "hist:battle:midway",
+    "moduleId": "history-core",
+    "category": "battle",
+    "name": "中途岛海战",
+    "nameEn": "Battle of Midway",
+    "subtitle": "决定太平洋战局的五分钟奇迹",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 4,
+    "yearStart": 1942,
+    "yearEnd": 1942,
+    "radar": [
+      92,
+      94,
+      96,
+      100,
+      94,
+      100
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "battle:midway",
+      "era:ww2"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "month": 6,
+        "title": "10点22分的晴空俯冲",
+        "quote": "美军舰载俯冲轰炸机在日军防空战机被鱼雷机牵制至海面的空白窗口从天而降，五分钟重创三艘航母。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "1942年6月美日航母编队在中途岛海域进行的决定性海空决战，美军凭借情报破译与企业号等航母一举击沉日本四艘主力航母。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "battle_carrier_air",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/battle/midway.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Japanese aircraft carrier Hiryu maneuvers to avoid bombs on 4 June 1942 (USAF-3725)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Japanese_aircraft_carrier_Hiryu_maneuvers_to_avoid_bombs_on_4_June_1942_(USAF-3725).jpg"
+      }
+    },
+    "detail": {
+      "theater": "中太平洋 · 中途岛西北海域",
+      "dateText": "1942年6月4日–7日",
+      "belligerents": [
+        "美国海军太平洋舰队",
+        "日本联合舰队第一机动部队"
+      ],
+      "outcome": "美军决定性逆转胜利",
+      "keyParticipants": [
+        "企业号 (CV-6)",
+        "斯普鲁恩斯",
+        "SBD无畏",
+        "南云忠一"
+      ]
+    }
+  },
+  {
+    "id": "hist:battle:leyte_gulf",
+    "moduleId": "history-core",
+    "category": "battle",
+    "name": "莱特湾海战",
+    "nameEn": "Battle of Leyte Gulf",
+    "subtitle": "人类现代史上规模最庞大的海空总决战",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1944,
+    "yearEnd": 1944,
+    "radar": [
+      100,
+      94,
+      86,
+      92,
+      92,
+      96
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1944,
+        "month": 10,
+        "title": "萨马岛护航驱逐舰的悲壮冲锋",
+        "quote": "塔菲三号分队的几艘2000吨护航驱逐舰顶着大和号460毫米炮火烟幕冲锋，逼退了十倍于己的战列舰群。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "1944年10月发生在菲律宾群岛的四场联动海空大战，也是人类最后一次战列舰队列交锋与最后一次大规模水面舰队决战。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "battle_carrier_air",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/battle/leyte_gulf.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Public Archive Contributor",
+        "sourceTitle": "Japanese battleship Yamato is hit by a bomb during the Battle of the Sibuyan Sea, 24 October 1944 (80-G-325952)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Japanese_battleship_Yamato_is_hit_by_a_bomb_during_the_Battle_of_the_Sibuyan_Sea,_24_October_1944_(80-G-325952).jpg"
+      }
+    },
+    "detail": {
+      "theater": "西太平洋 · 菲律宾莱特湾四片海区",
+      "dateText": "1944年10月23日–26日",
+      "belligerents": [
+        "美国 & 澳大利亚海军",
+        "日本联合舰队"
+      ],
+      "outcome": "盟军彻底摧毁日军有组织远洋作战能力",
+      "keyParticipants": [
+        "哈尔西",
+        "栗田健男",
+        "塔菲三号分队"
+      ]
+    }
+  },
+  {
+    "id": "hist:battle:atlantic_convoy",
+    "moduleId": "history-core",
+    "category": "battle",
+    "name": "大西洋护航战",
+    "nameEn": "Battle of the Atlantic",
+    "subtitle": "贯穿二战全程的漫长海上生命线争夺",
+    "era": "ww2",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1939,
+    "yearEnd": 1945,
+    "radar": [
+      76,
+      96,
+      78,
+      90,
+      86,
+      90
+    ],
+    "traitIds": [
+      "trait:wolfpack_hunt",
+      "trait:escort_shield"
+    ],
+    "synergyTags": [
+      "era:ww2"
+    ],
+    "snapshots": [
+      {
+        "year": 1943,
+        "month": 5,
+        "title": "黑色五月逆转大西洋",
+        "quote": "护航航母、高频定向仪与远距反潜机合围之下，狼群战术的黄金时代在一月之内走向崩溃。",
+        "weight": 1
+      }
+    ],
+    "summary": "第二次世界大战持续时间最长的一场海上战役，盟军护航舰队与德国U艇狼群围绕北美至欧洲海上补给线展开六年拉锯。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "battle_fleet_line",
+      "accentColor": "#64748b",
+      "imagePath": "assets/cards/history/battle/atlantic_convoy.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Post-Work: User:W.wolny",
+        "sourceTitle": "Officers on the bridge",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Officers_on_the_bridge.jpg"
+      }
+    },
+    "detail": {
+      "theater": "北大西洋航线",
+      "dateText": "1939年9月–1945年5月",
+      "belligerents": [
+        "盟军护航编队",
+        "德国U艇部队"
+      ],
+      "outcome": "盟军保住大西洋补给命脉",
+      "keyParticipants": [
+        "护航驱逐舰",
+        "U-96 号潜艇",
+        "护航航母"
+      ]
+    }
+  }
+]

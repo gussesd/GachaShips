@@ -1,0 +1,12 @@
+[
+  { "id": "wows:trait:repair_party", "name": "维修小组(大宝剑)", "tier": 1, "description": "持续恢复部分受损血量，决定战列舰与巡洋舰持久作战能力。", "scoreBonus": 3 },
+  { "id": "wows:trait:radar", "name": "警戒雷达", "tier": 2, "description": "无视烟雾与岛屿强制点亮一定半径内敌方舰艇。", "scoreBonus": 5 },
+  { "id": "wows:trait:hydro", "name": "水底搜索", "tier": 1, "description": "提前探测鱼雷航迹并近距强制点亮敌舰。", "scoreBonus": 3 },
+  { "id": "wows:trait:smoke", "name": "发烟器", "tier": 1, "description": "释放烟幕隐藏船体，实现拉烟洗甲板或紧急脱战。", "scoreBonus": 3 },
+  { "id": "wows:trait:mbrb", "name": "主炮装填助推器", "tier": 2, "description": "短时间内大幅缩短主炮装填，瞬间倾泻爆发齐射。", "scoreBonus": 5 },
+  { "id": "wows:trait:dfaa", "name": "防御型对空火力", "tier": 1, "description": "强化防空炮秒伤与黑云爆炸伤害以驱离舰载机。", "scoreBonus": 2 },
+  { "id": "wows:trait:engine_boost", "name": "引擎增压", "tier": 1, "description": "提升航速上限与加减速响应，适合抓机会与拉侧。", "scoreBonus": 2 },
+  { "id": "wows:trait:combat_instructions", "name": "战斗指令 (F键)", "tier": 4, "description": "超战专属充能机制，激活后获得精度或主炮射速大幅增幅。", "scoreBonus": 8 },
+  { "id": "wows:trait:overmatch_ap", "name": "碾压口径 AP", "tier": 3, "description": "依靠口径优势直接碾压目标船头船尾装甲而无视跳弹角度。", "scoreBonus": 7 },
+  { "id": "wows:trait:torp_wall", "name": "隐身雷击海", "tier": 2, "description": "低水面隐蔽配合多联装高伤鱼雷实施区域封锁。", "scoreBonus": 5 }
+]

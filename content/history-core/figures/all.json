@@ -1,0 +1,819 @@
+[
+  {
+    "id": "hist:fig:themistocles",
+    "moduleId": "history-core",
+    "category": "figure",
+    "name": "提米斯托克利",
+    "nameEn": "Themistocles",
+    "subtitle": "用木墙拯救雅典的海权先知",
+    "era": "ancient",
+    "faction": "med_ancient",
+    "rarity": 2,
+    "yearStart": -524,
+    "yearEnd": -459,
+    "radar": [
+      90,
+      94,
+      84,
+      88,
+      72,
+      92
+    ],
+    "traitIds": [
+      "trait:ramming_prow",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "battle:salamis",
+      "era:ancient"
+    ],
+    "snapshots": [
+      {
+        "year": -480,
+        "month": 9,
+        "title": "萨拉米斯诱敌入狭湾",
+        "quote": "“木墙”不是雅典卫城的篱笆，而是两百艘整装待发的三列桨战船！",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "古雅典政治家与海军统帅，力排众议用银矿收入建设两百艘三列桨舰队，并在萨拉米斯狭窄水道全歼波斯庞大海军。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "fig_ancient_commander",
+      "accentColor": "#eab308",
+      "imagePath": "assets/cards/history/fig/themistocles.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Pimpinellus",
+        "sourceTitle": "Themistokles, Herrenbüste",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Themistokles,_Herrenb%C3%BCste.jpg"
+      }
+    },
+    "detail": {
+      "role": "admiral",
+      "rankTitle": "雅典十将军 / 舰队总指挥",
+      "flagships": [
+        "雅典三列桨旗舰"
+      ],
+      "notableBattles": [
+        "萨拉米斯海战",
+        "阿尔忒弥西翁海战"
+      ]
+    }
+  },
+  {
+    "id": "hist:fig:zheng_he",
+    "moduleId": "history-core",
+    "category": "figure",
+    "name": "郑和",
+    "nameEn": "Zheng He",
+    "subtitle": "率庞大船队七下西洋的东方航海家",
+    "era": "ancient",
+    "faction": "cn",
+    "rarity": 4,
+    "yearStart": 1371,
+    "yearEnd": 1433,
+    "radar": [
+      74,
+      94,
+      96,
+      86,
+      84,
+      98
+    ],
+    "traitIds": [
+      "trait:treasure_fleet",
+      "trait:sea_navigation"
+    ],
+    "synergyTags": [
+      "faction:cn",
+      "expedition:treasure"
+    ],
+    "snapshots": [
+      {
+        "year": 1405,
+        "month": 7,
+        "title": "太仓刘家港誓师远航",
+        "quote": "观夫海洋，洪涛接天，巨浪如山——然吾辈帆樯所向，贯通亚非三十余国。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "明代航海家与舰队统帅，1405至1433年间七次率领两万余人宝船编队跨越西太平洋与印度洋，比哥伦布早近九十年。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "fig_ancient_commander",
+      "accentColor": "#e11d48",
+      "imagePath": "assets/cards/history/fig/zheng_he.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Marcin Konsek",
+        "sourceTitle": "2016 Malakka, Stadhuys (09)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Malakka,_Stadhuys_(09).jpg"
+      }
+    },
+    "detail": {
+      "role": "explorer",
+      "rankTitle": "明朝钦差总兵正使太监",
+      "flagships": [
+        "郑和宝船"
+      ],
+      "notableBattles": [
+        "旧港擒陈祖义之战",
+        "锡兰山之战"
+      ]
+    }
+  },
+  {
+    "id": "hist:fig:yi_sun_sin",
+    "moduleId": "history-core",
+    "category": "figure",
+    "name": "李舜臣",
+    "nameEn": "Yi Sun-sin",
+    "subtitle": "鸣梁十二战百战不败的忠武公",
+    "era": "sail",
+    "faction": "kr",
+    "rarity": 3,
+    "yearStart": 1545,
+    "yearEnd": 1598,
+    "radar": [
+      96,
+      90,
+      92,
+      94,
+      70,
+      96
+    ],
+    "traitIds": [
+      "trait:unsung_sacrifice",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "battle:noryang",
+      "faction:kr"
+    ],
+    "snapshots": [
+      {
+        "year": 1597,
+        "month": 10,
+        "title": "鸣梁海峡写下死生书",
+        "quote": "“尚有十二艘战船！只要我还活着，贼军休想踏入西海。”",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "朝鲜水师名将，改良龟船并擅用鹤翼阵与潮流战术，在壬辰倭乱中以少胜多二十余战皆胜，最后在露梁海战中弹殉国。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "fig_ancient_commander",
+      "accentColor": "#06b6d4",
+      "imagePath": "assets/cards/history/fig/yi_sun_sin.webp",
+      "credit": {
+        "license": "PD",
+        "author": "The Dong-A Ilbo, illustration by Lee Sang-beom (이상범)",
+        "sourceTitle": "Yi Sun-sin, The Dong-A Ilbo 1931",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yi_Sun-sin,_The_Dong-A_Ilbo_1931.jpg"
+      }
+    },
+    "detail": {
+      "role": "admiral",
+      "rankTitle": "朝鲜三道水军统制使",
+      "flagships": [
+        "大将板屋船",
+        "龟船"
+      ],
+      "notableBattles": [
+        "闲山岛海战",
+        "鸣梁海战",
+        "露梁海战"
+      ]
+    }
+  },
+  {
+    "id": "hist:fig:drake",
+    "moduleId": "history-core",
+    "category": "figure",
+    "name": "弗朗西斯·德雷克",
+    "nameEn": "Francis Drake",
+    "subtitle": "烧毁西班牙无敌舰队胡须的人",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1540,
+    "yearEnd": 1596,
+    "radar": [
+      84,
+      78,
+      82,
+      92,
+      86,
+      90
+    ],
+    "traitIds": [
+      "trait:sea_navigation",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:sail",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1588,
+        "month": 8,
+        "title": "格拉沃利讷火船夜袭",
+        "quote": "先在加的斯港烧掉敌方补给桶，再于英吉利海峡以火船打乱无敌舰队的月牙阵形。",
+        "weight": 1
+      }
+    ],
+    "summary": "伊丽莎白时代英国传奇航海家、私掠船长与海军中将，完成环球航行并在1588年击败西班牙无敌舰队中担任副指挥。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "fig_admiral_sail",
+      "accentColor": "#eab308",
+      "imagePath": "assets/cards/history/fig/drake.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Marcus Gheeraerts the Younger",
+        "sourceTitle": "Sir Francis Drake wearing the Drake Jewel or Drake Pendant at his waist",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gheeraerts_Francis_Drake_1591.jpg"
+      }
+    },
+    "detail": {
+      "role": "corsair",
+      "rankTitle": "英国海军中将 / 爵士",
+      "flagships": [
+        "金鹿号",
+        "复仇号"
+      ],
+      "notableBattles": [
+        "加的斯奇袭",
+        "格拉沃利讷海战"
+      ]
+    }
+  },
+  {
+    "id": "hist:fig:nelson",
+    "moduleId": "history-core",
+    "category": "figure",
+    "name": "霍雷肖·纳尔逊",
+    "nameEn": "Horatio Nelson",
+    "subtitle": "打破海战教条的特拉法尔加战神",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 4,
+    "yearStart": 1758,
+    "yearEnd": 1805,
+    "radar": [
+      98,
+      92,
+      96,
+      98,
+      72,
+      100
+    ],
+    "traitIds": [
+      "trait:nelson_touch",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "battle:trafalgar",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1805,
+        "month": 10,
+        "title": "胜利号甲板上的最后一句话",
+        "quote": "“感谢上帝，我已尽了我的职责。”——皇家海军由此确立了延续百年的绝对制海权。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "英国皇家海军史上最具传奇色彩的海军上将，先后在圣文森特角、尼罗河口与特拉法尔加彻底粉碎拿破仑海上争霸野心。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "fig_admiral_sail",
+      "accentColor": "#3b82f6",
+      "imagePath": "assets/cards/history/fig/nelson.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Lemuel Francis Abbott",
+        "sourceTitle": "Rear-Admiral Sir Horatio Nelson, 1758-1805 label QS:Len,\"Rear-Admiral Sir Horatio Nelson, 1758-1805\" label QS:Lar,\"نائب أمير البحار البريطان",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HoratioNelson1.jpg"
+      }
+    },
+    "detail": {
+      "role": "admiral",
+      "rankTitle": "英国皇家海军中将 · 纳尔逊子爵",
+      "flagships": [
+        "胜利号",
+        "先锋号"
+      ],
+      "notableBattles": [
+        "尼罗河口海战",
+        "哥本哈根海战",
+        "特拉法尔加海战"
+      ]
+    }
+  },
+  {
+    "id": "hist:fig:john_paul_jones",
+    "moduleId": "history-core",
+    "category": "figure",
+    "name": "约翰·保罗·琼斯",
+    "nameEn": "John Paul Jones",
+    "subtitle": "“我甚至还没有开始战斗！”",
+    "era": "sail",
+    "faction": "us",
+    "rarity": 1,
+    "yearStart": 1747,
+    "yearEnd": 1792,
+    "radar": [
+      80,
+      68,
+      78,
+      96,
+      84,
+      86
+    ],
+    "traitIds": [
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:sail",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1779,
+        "month": 9,
+        "title": "好人理查德号濒沉反杀",
+        "quote": "船体进水起火，英舰长问是否投降，他高声回应：“投降？我甚至还没有开始战斗！”",
+        "weight": 1
+      }
+    ],
+    "summary": "美国独立战争时期最勇猛的海军指挥官，在实力悬殊的情况下率领改装商船“好人理查德号”跳帮俘获英国战舰。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "fig_admiral_sail",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/fig/john_paul_jones.webp",
+      "credit": {
+        "license": "PD",
+        "author": "After Charles Willson Peale",
+        "sourceTitle": "Portrait of John Paul Jones (1747-1792) label QS:Len,\"Portrait of John Paul Jones (1747-1792)\"",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cpt_John_Paul_Jones.jpg"
+      }
+    },
+    "detail": {
+      "role": "captain",
+      "rankTitle": "大陆海军舰长（美国海军之父之一）",
+      "flagships": [
+        "好人理查德号",
+        "游骑兵号"
+      ],
+      "notableBattles": [
+        "弗兰伯勒角海战"
+      ]
+    }
+  },
+  {
+    "id": "hist:fig:deng_shichang",
+    "moduleId": "history-core",
+    "category": "figure",
+    "name": "邓世昌",
+    "nameEn": "Deng Shichang",
+    "subtitle": "忠勇殉海的致远舰管带",
+    "era": "ironclad",
+    "faction": "cn",
+    "rarity": 3,
+    "yearStart": 1849,
+    "yearEnd": 1894,
+    "radar": [
+      82,
+      74,
+      88,
+      98,
+      54,
+      96
+    ],
+    "traitIds": [
+      "trait:unsung_sacrifice",
+      "trait:ramming_prow"
+    ],
+    "synergyTags": [
+      "battle:yellow_sea",
+      "faction:cn"
+    ],
+    "snapshots": [
+      {
+        "year": 1894,
+        "month": 9,
+        "title": "义犬太阳追随落海",
+        "quote": "“人谁无死，但愿得死所耳。”——他拒绝爱犬衔衣相救，随致远号共沉黄海碧波。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "中国近代海军杰出将领，福州船政学堂首届毕业生，1894年黄海海战中驾致远号以身护旗、冲撞日舰而壮烈殉国。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "fig_admiral_modern",
+      "accentColor": "#e11d48",
+      "imagePath": "assets/cards/history/fig/deng_shichang.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Public Archive Contributor",
+        "sourceTitle": "DengXiChang CHN",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:DengXiChang_CHN.png"
+      }
+    },
+    "detail": {
+      "role": "captain",
+      "rankTitle": "北洋海军中军中营副将 · 致远舰管带",
+      "flagships": [
+        "致远号"
+      ],
+      "notableBattles": [
+        "黄海海战"
+      ]
+    }
+  },
+  {
+    "id": "hist:fig:togo",
+    "moduleId": "history-core",
+    "category": "figure",
+    "name": "东乡平八郎",
+    "nameEn": "Tōgō Heihachirō",
+    "subtitle": "对马海战敌前大回转指挥者",
+    "era": "ironclad",
+    "faction": "jp",
+    "rarity": 3,
+    "yearStart": 1848,
+    "yearEnd": 1934,
+    "radar": [
+      92,
+      88,
+      90,
+      90,
+      82,
+      92
+    ],
+    "traitIds": [
+      "trait:crossing_the_t",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "battle:tsushima",
+      "faction:jp"
+    ],
+    "snapshots": [
+      {
+        "year": 1905,
+        "month": 5,
+        "title": "三笠舰桥下达左满舵",
+        "quote": "在俄国舰队炮火最猛烈的一瞬果断敌前转向，冒险成功将两支俄国分舰队压入毁灭性T字交叉。",
+        "weight": 1
+      }
+    ],
+    "summary": "日俄战争期间日本联合舰队总司令，指挥三笠号等主力在1905年对马海战全歼俄国第二太平洋舰队。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "fig_admiral_modern",
+      "accentColor": "#ef4444",
+      "imagePath": "assets/cards/history/fig/togo.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Tōgō Heihachirō",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:T%C5%8Dg%C5%8D_Heihachir%C5%8D.jpg"
+      }
+    },
+    "detail": {
+      "role": "admiral",
+      "rankTitle": "联合舰队司令长官 · 元帅海军大将",
+      "flagships": [
+        "三笠号"
+      ],
+      "notableBattles": [
+        "黄海海战 (1904)",
+        "对马海战"
+      ]
+    }
+  },
+  {
+    "id": "hist:fig:fisher",
+    "moduleId": "history-core",
+    "category": "figure",
+    "name": "约翰·费舍尔",
+    "nameEn": "Jackie Fisher",
+    "subtitle": "铸造无畏时代的皇家海军改革家",
+    "era": "dreadnought",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1841,
+    "yearEnd": 1920,
+    "radar": [
+      76,
+      98,
+      86,
+      84,
+      76,
+      88
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:fast_capital"
+    ],
+    "synergyTags": [
+      "era:dreadnought",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1904,
+        "month": 10,
+        "title": "大刀阔斧拆旧建新",
+        "quote": "“重击、快打、先发制人！”——他推动燃油锅炉、全重炮无畏舰与潜艇普及，重塑现代海军。",
+        "weight": 1
+      }
+    ],
+    "summary": "英国第一海务大臣，海军战略革新推手，一手主导建造划时代的“无畏号”战列舰与战列巡洋舰理念。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "fig_admiral_modern",
+      "accentColor": "#3b82f6",
+      "imagePath": "assets/cards/history/fig/fisher.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Hubert von Herkomer",
+        "sourceTitle": "John Arbuthnot Fisher, 1st Baron Fisher title QS:P1476,en:\"John Arbuthnot Fisher, 1st Baron Fisher \" label QS:Len,\"John Arbuthnot Fisher, 1s",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Arbuthnot_Fisher,_1st_Baron_Fisher_by_Sir_Hubert_von_Herkomer.jpg"
+      }
+    },
+    "detail": {
+      "role": "designer",
+      "rankTitle": "皇家海军元帅 · 第一海务大臣",
+      "flagships": [
+        "不屈号",
+        "无畏号（推动者）"
+      ],
+      "notableBattles": [
+        "海军军制与装备大革新"
+      ]
+    }
+  },
+  {
+    "id": "hist:fig:nimitz",
+    "moduleId": "history-core",
+    "category": "figure",
+    "name": "切斯特·尼米兹",
+    "nameEn": "Chester W. Nimitz",
+    "subtitle": "执掌太平洋庞大舰队的冷静舵手",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 4,
+    "yearStart": 1885,
+    "yearEnd": 1966,
+    "radar": [
+      86,
+      98,
+      96,
+      84,
+      88,
+      98
+    ],
+    "traitIds": [
+      "trait:strategic_master",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1941,
+        "month": 12,
+        "title": "飞抵冒烟的珍珠港",
+        "quote": "在沉船废墟之上信任情报破译组，在半年内就敢在中途岛押上全部航母家底决战。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "二战美国太平洋舰队总司令，五星海军上将，以沉着知人善任着称，统筹跳岛战略从珍珠港废墟一路反攻至东京湾受降。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "fig_admiral_modern",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/fig/nimitz.webp",
+      "credit": {
+        "license": "PD",
+        "author": "US Navy",
+        "sourceTitle": "Chester Nimitz as CNO (cropped)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chester_Nimitz_as_CNO_(cropped).jpg"
+      }
+    },
+    "detail": {
+      "role": "admiral",
+      "rankTitle": "美国太平洋舰队总司令 · 五星上将",
+      "flagships": [
+        "灰背鲸号(受任)",
+        "密苏里号(签字)"
+      ],
+      "notableBattles": [
+        "中途岛统筹",
+        "菲律宾海海战",
+        "冲绳战役"
+      ]
+    }
+  },
+  {
+    "id": "hist:fig:spruance",
+    "moduleId": "history-core",
+    "category": "figure",
+    "name": "雷蒙德·斯普鲁恩斯",
+    "nameEn": "Raymond A. Spruance",
+    "subtitle": "电子大脑般的精密海战指挥官",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1886,
+    "yearEnd": 1969,
+    "radar": [
+      96,
+      92,
+      88,
+      86,
+      84,
+      92
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "battle:midway",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "month": 6,
+        "title": "中途岛果断下令全机起飞",
+        "quote": "“现在就把能飞的都派出去！”——这一小时的时间差造就了改变太平洋历史的天空一击。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "以绝对冷静与精准著称的美国第五舰队司令，在中途岛接替哈尔西指挥第16特混舰队重创联合舰队，后赢得马里亚纳海战。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "fig_admiral_modern",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/fig/spruance.webp",
+      "credit": {
+        "license": "PD",
+        "author": "U.S. Navy",
+        "sourceTitle": "Ray Spruance",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ray_Spruance.jpg"
+      }
+    },
+    "detail": {
+      "role": "admiral",
+      "rankTitle": "美国第五舰队司令 · 海军上将",
+      "flagships": [
+        "企业号 (CV-6)",
+        "印第安纳波利斯号"
+      ],
+      "notableBattles": [
+        "中途岛海战",
+        "菲律宾海海战"
+      ]
+    }
+  },
+  {
+    "id": "hist:fig:yamamoto",
+    "moduleId": "history-core",
+    "category": "figure",
+    "name": "山本五十六",
+    "nameEn": "Isoroku Yamamoto",
+    "subtitle": "推动航母集群的赌局策划者",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 3,
+    "yearStart": 1884,
+    "yearEnd": 1943,
+    "radar": [
+      86,
+      88,
+      88,
+      90,
+      42,
+      94
+    ],
+    "traitIds": [
+      "trait:carrier_strike"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:jp"
+    ],
+    "snapshots": [
+      {
+        "year": 1941,
+        "month": 11,
+        "title": "策划奇袭珍珠港机动部队",
+        "quote": "深知国力悬殊而主张以第一航母机动部队先发制人，却在中途岛惨败后失去主动权。",
+        "weight": 1
+      }
+    ],
+    "summary": "二战日本联合舰队司令长官，早期航空派支持者，打破海军传统将六艘航母编成独立突击集群偷袭珍珠港。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "fig_admiral_modern",
+      "accentColor": "#ef4444",
+      "imagePath": "assets/cards/history/fig/yamamoto.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Portrait of Yamamoto Isoroku (cropped)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Yamamoto_Isoroku_(cropped).jpg"
+      }
+    },
+    "detail": {
+      "role": "admiral",
+      "rankTitle": "联合舰队司令长官 · 元帅海军大将",
+      "flagships": [
+        "长门号",
+        "大和号"
+      ],
+      "notableBattles": [
+        "偷袭珍珠港策划",
+        "中途岛海战"
+      ]
+    }
+  },
+  {
+    "id": "hist:fig:ordinary_quartermaster",
+    "moduleId": "history-core",
+    "category": "figure",
+    "name": "老练航海舵手",
+    "nameEn": "Veteran Naval Quartermaster",
+    "subtitle": "支撑万吨舰队远航的无名脊梁",
+    "era": "ww2",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1900,
+    "yearEnd": 1960,
+    "radar": [
+      52,
+      54,
+      68,
+      72,
+      66,
+      56
+    ],
+    "traitIds": [
+      "trait:mass_production",
+      "trait:sea_navigation"
+    ],
+    "synergyTags": [
+      "era:ww2"
+    ],
+    "snapshots": [
+      {
+        "year": 1943,
+        "month": 2,
+        "title": "暴风雨夜护航编队操舵",
+        "quote": "将军们在海图桌上画下箭头，而真正让军舰在十米巨浪里不偏半度航向的，是舵房里的这双手。",
+        "weight": 1
+      }
+    ],
+    "summary": "穿梭于各代战舰舰桥舵房与信号台的资深士官缩影，凭借经验读懂海流、星象与罗盘微颤。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "fig_admiral_modern",
+      "accentColor": "#94a3b8",
+      "imagePath": "assets/cards/history/fig/ordinary_quartermaster.webp",
+      "credit": {
+        "license": "PD",
+        "author": "U.S. Navy photo by chief photographer's mate Eric A. Clement / Released",
+        "sourceTitle": "011212-N-1328C-502 At the Helm",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:011212-N-1328C-502_At_the_Helm.jpg"
+      }
+    },
+    "detail": {
+      "role": "captain",
+      "rankTitle": "舰队资深舵手 / 航海长助手",
+      "flagships": [
+        "各类护航驱逐舰与商船"
+      ],
+      "notableBattles": [
+        "大西洋护航战"
+      ]
+    }
+  }
+]

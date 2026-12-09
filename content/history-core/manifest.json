@@ -1,0 +1,13 @@
+{
+  "id": "history-core",
+  "name": "人类海战史档案",
+  "version": "0.1.0",
+  "kind": "core",
+  "description": "横跨 3,000+ 年人类海战史的全景档案：涵盖古代桨帆、风帆战列、铁甲蒸汽、无畏与二战巨舰、冷战核海、现代蓝水、海战装备、名将与经典战役。",
+  "defaultEnabled": true,
+  "badge": {
+    "label": "史实",
+    "color": "#d4a853"
+  },
+  "licenseNotice": "本模块代码与矢量剪影基于 MIT 开源；历史照片与画作均筛选自 Public Domain / CC0 / CC-BY / CC-BY-SA 公有领域档案，具体署名与出处见卡面版权标签及设置中的版权总表。"
+}

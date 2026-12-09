@@ -1,0 +1,145 @@
+[
+  {
+    "id": "wows:pack:harbor_standard",
+    "moduleId": "game-wows",
+    "name": "WoWS 港湾综合包",
+    "subtitle": "World of Warships 全系 · 5张",
+    "shelf": "game",
+    "cardsPerPack": 5,
+    "foilStyle": "cobalt",
+    "emblemId": "wows",
+    "filter": { "moduleIds": ["game-wows"] }
+  },
+  {
+    "id": "wows:pack:us",
+    "moduleId": "game-wows",
+    "name": "WoWS 美国舰队包",
+    "subtitle": "U.S.A. · 5张",
+    "shelf": "game",
+    "cardsPerPack": 5,
+    "foilStyle": "cobalt",
+    "emblemId": "star",
+    "filter": { "moduleIds": ["game-wows"], "factions": ["us"] }
+  },
+  {
+    "id": "wows:pack:jp",
+    "moduleId": "game-wows",
+    "name": "WoWS 日本舰队包",
+    "subtitle": "Japan · 5张",
+    "shelf": "game",
+    "cardsPerPack": 5,
+    "foilStyle": "steel",
+    "emblemId": "sun",
+    "filter": { "moduleIds": ["game-wows"], "factions": ["jp"] }
+  },
+  {
+    "id": "wows:pack:de",
+    "moduleId": "game-wows",
+    "name": "WoWS 德国舰队包",
+    "subtitle": "Germany · 5张",
+    "shelf": "game",
+    "cardsPerPack": 5,
+    "foilStyle": "steel",
+    "emblemId": "cross",
+    "filter": { "moduleIds": ["game-wows"], "factions": ["de"] }
+  },
+  {
+    "id": "wows:pack:uk",
+    "moduleId": "game-wows",
+    "name": "WoWS 英国与英联邦包",
+    "subtitle": "U.K. & Commonwealth · 5张",
+    "shelf": "game",
+    "cardsPerPack": 5,
+    "foilStyle": "cobalt",
+    "emblemId": "crown",
+    "filter": { "moduleIds": ["game-wows"], "factions": ["uk"] }
+  },
+  {
+    "id": "wows:pack:ru",
+    "moduleId": "game-wows",
+    "name": "WoWS 苏俄舰队包",
+    "subtitle": "U.S.S.R. · 5张",
+    "shelf": "game",
+    "cardsPerPack": 5,
+    "foilStyle": "steel",
+    "emblemId": "anchor",
+    "filter": { "moduleIds": ["game-wows"], "factions": ["ru"] }
+  },
+  {
+    "id": "wows:pack:fr",
+    "moduleId": "game-wows",
+    "name": "WoWS 法国舰队包",
+    "subtitle": "France · 5张",
+    "shelf": "game",
+    "cardsPerPack": 5,
+    "foilStyle": "cobalt",
+    "emblemId": "compass",
+    "filter": { "moduleIds": ["game-wows"], "factions": ["fr"] }
+  },
+  {
+    "id": "wows:pack:it",
+    "moduleId": "game-wows",
+    "name": "WoWS 意大利舰队包",
+    "subtitle": "Italy · 5张",
+    "shelf": "game",
+    "cardsPerPack": 5,
+    "foilStyle": "paper",
+    "emblemId": "swords",
+    "filter": { "moduleIds": ["game-wows"], "factions": ["it"] }
+  },
+  {
+    "id": "wows:pack:pan_asia",
+    "moduleId": "game-wows",
+    "name": "WoWS 泛亚舰队包",
+    "subtitle": "Pan-Asia · 5张",
+    "shelf": "game",
+    "cardsPerPack": 5,
+    "foilStyle": "gold",
+    "emblemId": "dragon",
+    "filter": { "moduleIds": ["game-wows"], "factions": ["pan_asia"] }
+  },
+  {
+    "id": "wows:pack:europe",
+    "moduleId": "game-wows",
+    "name": "WoWS 欧洲舰队包",
+    "subtitle": "Europe · 5张",
+    "shelf": "game",
+    "cardsPerPack": 5,
+    "foilStyle": "cobalt",
+    "emblemId": "sail",
+    "filter": { "moduleIds": ["game-wows"], "factions": ["nordic"] }
+  },
+  {
+    "id": "wows:pack:nl",
+    "moduleId": "game-wows",
+    "name": "WoWS 荷兰舰队包",
+    "subtitle": "Netherlands · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "paper",
+    "emblemId": "sail",
+    "filter": { "moduleIds": ["game-wows"], "factions": ["nl"] }
+  },
+  {
+    "id": "wows:pack:pan_america",
+    "moduleId": "game-wows",
+    "name": "WoWS 泛美舰队包",
+    "subtitle": "Pan-America · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "medal",
+    "filter": { "moduleIds": ["game-wows"], "factions": ["pan_america"] }
+  },
+  {
+    "id": "wows:pack:es",
+    "moduleId": "game-wows",
+    "name": "WoWS 西班牙舰队包",
+    "subtitle": "Spain · 3张",
+    "shelf": "game",
+    "cardsPerPack": 3,
+    "foilStyle": "gold",
+    "emblemId": "crown",
+    "filter": { "moduleIds": ["game-wows"], "factions": ["es"] }
+  }
+]

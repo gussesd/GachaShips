@@ -1,0 +1,128 @@
+[
+  {
+    "id": "syn:midway_miracle",
+    "name": "命运五分钟·中途岛",
+    "description": "集齐企业号、SBD无畏俯冲轰炸机、斯普鲁恩斯与中途岛海战，还原扭转太平洋战局的决定性瞬间。",
+    "requirement": { "type": "cards", "cardIds": ["hist:ship:enterprise_cv6", "hist:equip:sbd_dauntless", "hist:fig:spruance", "hist:battle:midway"] },
+    "rewardExp": 12
+  },
+  {
+    "id": "syn:denmark_strait",
+    "name": "丹麦海峡惊雷",
+    "description": "集齐俾斯麦号、胡德号、380mm主炮与丹麦海峡海战，重现大西洋上的巨舰对决。",
+    "requirement": { "type": "cards", "cardIds": ["hist:ship:bismarck", "hist:ship:hood", "hist:equip:skc34_380", "hist:battle:denmark_strait"] },
+    "rewardExp": 10
+  },
+  {
+    "id": "syn:trafalgar_glory",
+    "name": "特拉法尔加的信号旗",
+    "description": "集齐胜利号、圣三一号、纳尔逊与特拉法尔加海战，见证风帆战列时代的巅峰终章。",
+    "requirement": { "type": "cards", "cardIds": ["hist:ship:victory", "hist:ship:santisima_trinidad", "hist:fig:nelson", "hist:battle:trafalgar"] },
+    "rewardExp": 12
+  },
+  {
+    "id": "syn:beiyang_soul",
+    "name": "甲午忠魂·黄海铁血",
+    "description": "集齐定远号、致远号、邓世昌与黄海海战，铭记近代中国海军悲壮抗争的一页。",
+    "requirement": { "type": "cards", "cardIds": ["hist:ship:dingyuan", "hist:ship:zhiyuan", "hist:fig:deng_shichang", "hist:battle:yellow_sea"] },
+    "rewardExp": 10
+  },
+  {
+    "id": "syn:yamato_peak",
+    "name": "大舰巨炮的绝唱",
+    "description": "集齐大和号、460mm九四式主炮与山本五十六，触摸钢铁战列舰时代最后的疯狂与落幕。",
+    "requirement": { "type": "cards", "cardIds": ["hist:ship:yamato", "hist:equip:type94_460", "hist:fig:yamamoto"] },
+    "rewardExp": 10
+  },
+  {
+    "id": "syn:dreadnought_rev",
+    "name": "无畏革新·海权洗牌",
+    "description": "集齐无畏号、费舍尔与日德兰海战，理解一艘战舰如何让全球现役战列舰一夜过时。",
+    "requirement": { "type": "cards", "cardIds": ["hist:ship:dreadnought", "hist:fig:fisher", "hist:battle:jutland"] },
+    "rewardExp": 9
+  },
+  {
+    "id": "syn:salamis_oars",
+    "name": "萨拉米斯木墙",
+    "description": "集齐雅典三列桨战船、青铜撞角、提米斯托克利与萨拉米斯海战。",
+    "requirement": { "type": "cards", "cardIds": ["hist:ship:trireme", "hist:equip:bronze_ram", "hist:fig:themistocles", "hist:battle:salamis"] },
+    "rewardExp": 10
+  },
+  {
+    "id": "syn:noryang_dragon",
+    "name": "鸣梁与露梁的龙首",
+    "description": "集齐朝鲜龟船、李舜臣与露梁海战。",
+    "requirement": { "type": "cards", "cardIds": ["hist:ship:turtle_ship", "hist:fig:yi_sun_sin", "hist:battle:noryang"] },
+    "rewardExp": 9
+  },
+  {
+    "id": "syn:tsushima_t",
+    "name": "日本海T字交叉",
+    "description": "集齐三笠号、东乡平八郎与对马海战。",
+    "requirement": { "type": "cards", "cardIds": ["hist:ship:mikasa", "hist:fig:togo", "hist:battle:tsushima"] },
+    "rewardExp": 9
+  },
+  {
+    "id": "syn:nuclear_dawn",
+    "name": "深海核纪元",
+    "description": "集齐鹦鹉螺号、企业号(CVN-65)与宙斯盾系统，开启无限续航与精确防空时代。",
+    "requirement": { "type": "cards", "cardIds": ["hist:ship:nautilus_ssn571", "hist:ship:enterprise_cvn65", "hist:equip:aegis_system"] },
+    "rewardExp": 9
+  },
+  {
+    "id": "syn:blueprint_giants",
+    "name": "图纸上的终极战舰",
+    "description": "集齐蒙大拿级方案与 H-44 方案战列舰，窥见未曾下水的超级战舰蓝图。",
+    "requirement": { "type": "cards", "cardIds": ["hist:ship:montana_bb67", "hist:ship:h44_blueprint"] },
+    "rewardExp": 8
+  },
+  {
+    "id": "syn:oriental_voyage",
+    "name": "七下西洋·郑和宝船",
+    "description": "集齐郑和宝船与航海统帅郑和。",
+    "requirement": { "type": "cards", "cardIds": ["hist:ship:zhenghe_treasure", "hist:fig:zheng_he"] },
+    "rewardExp": 8
+  },
+  {
+    "id": "syn:red_fleet_armada",
+    "name": "红海军铁幕舰队",
+    "description": "在史实档案中收集 6 张苏俄海军系别卡牌。",
+    "requirement": { "type": "tag", "tag": "faction:ru", "count": 6 },
+    "rewardExp": 10
+  },
+  {
+    "id": "syn:marine_nationale",
+    "name": "法兰西海洋骑士",
+    "description": "在史实档案中收集 6 张法国海军系别卡牌。",
+    "requirement": { "type": "tag", "tag": "faction:fr", "count": 6 },
+    "rewardExp": 10
+  },
+  {
+    "id": "syn:regia_marina",
+    "name": "地中海蓝缎·意大利舰队",
+    "description": "在史实档案中收集 5 张意大利海军系别卡牌。",
+    "requirement": { "type": "tag", "tag": "faction:it", "count": 5 },
+    "rewardExp": 10
+  },
+  {
+    "id": "syn:dutch_maritime",
+    "name": "海上马车夫·尼德兰舰队",
+    "description": "在史实档案中收集 5 张荷兰海军系别卡牌。",
+    "requirement": { "type": "tag", "tag": "faction:nl", "count": 5 },
+    "rewardExp": 10
+  },
+  {
+    "id": "syn:nordic_sea_guard",
+    "name": "北海与波罗的海舰群",
+    "description": "在史实档案中收集 6 张北欧与欧陆海军系别卡牌。",
+    "requirement": { "type": "tag", "tag": "faction:nordic", "count": 6 },
+    "rewardExp": 10
+  },
+  {
+    "id": "syn:pacific_armada",
+    "name": "大洋双雄·美日钢铁阵线",
+    "description": "在史实档案中收集 15 张美国海军系别卡牌。",
+    "requirement": { "type": "tag", "tag": "faction:us", "count": 15 },
+    "rewardExp": 12
+  }
+]

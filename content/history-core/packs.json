@@ -1,0 +1,191 @@
+[
+  {
+    "id": "hist:pack:all_eras",
+    "moduleId": "history-core",
+    "name": "全海战史综合包",
+    "subtitle": "All Naval History · 5张",
+    "shelf": "featured",
+    "cardsPerPack": 5,
+    "foilStyle": "cobalt",
+    "emblemId": "compass",
+    "categoryRatio": { "ship": 0.52, "equipment": 0.18, "figure": 0.18, "battle": 0.12 },
+    "filter": { "moduleIds": ["history-core"] }
+  },
+  {
+    "id": "hist:pack:us",
+    "moduleId": "history-core",
+    "name": "美国海军包",
+    "subtitle": "US Navy · 3张",
+    "shelf": "faction",
+    "cardsPerPack": 3,
+    "foilStyle": "cobalt",
+    "emblemId": "star",
+    "filter": { "moduleIds": ["history-core"], "factions": ["us"] }
+  },
+  {
+    "id": "hist:pack:uk",
+    "moduleId": "history-core",
+    "name": "皇家海军包",
+    "subtitle": "Royal Navy · 3张",
+    "shelf": "faction",
+    "cardsPerPack": 3,
+    "foilStyle": "cobalt",
+    "emblemId": "crown",
+    "filter": { "moduleIds": ["history-core"], "factions": ["uk"] }
+  },
+  {
+    "id": "hist:pack:jp",
+    "moduleId": "history-core",
+    "name": "日本联合舰队包",
+    "subtitle": "Imperial Japanese Navy · 3张",
+    "shelf": "faction",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "sun",
+    "filter": { "moduleIds": ["history-core"], "factions": ["jp"] }
+  },
+  {
+    "id": "hist:pack:de",
+    "moduleId": "history-core",
+    "name": "德国海军包",
+    "subtitle": "Kriegsmarine & Kaiserliche · 3张",
+    "shelf": "faction",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "cross",
+    "filter": { "moduleIds": ["history-core"], "factions": ["de"] }
+  },
+  {
+    "id": "hist:pack:pan_asia",
+    "moduleId": "history-core",
+    "name": "泛亚水师包",
+    "subtitle": "Pan-Asia (中/韩) · 3张",
+    "shelf": "faction",
+    "cardsPerPack": 3,
+    "foilStyle": "gold",
+    "emblemId": "dragon",
+    "filter": { "moduleIds": ["history-core"], "factions": ["cn", "kr", "pan_asia"] }
+  },
+  {
+    "id": "hist:pack:ru",
+    "moduleId": "history-core",
+    "name": "苏俄海军包",
+    "subtitle": "Soviet & Russian Navy · 3张",
+    "shelf": "faction",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "anchor",
+    "filter": { "moduleIds": ["history-core"], "factions": ["ru"] }
+  },
+  {
+    "id": "hist:pack:fr",
+    "moduleId": "history-core",
+    "name": "法国海军包",
+    "subtitle": "Marine Nationale · 3张",
+    "shelf": "faction",
+    "cardsPerPack": 3,
+    "foilStyle": "cobalt",
+    "emblemId": "compass",
+    "filter": { "moduleIds": ["history-core"], "factions": ["fr"] }
+  },
+  {
+    "id": "hist:pack:europe",
+    "moduleId": "history-core",
+    "name": "欧洲与地中海包",
+    "subtitle": "Europe & Mediterranean · 3张",
+    "shelf": "faction",
+    "cardsPerPack": 3,
+    "foilStyle": "paper",
+    "emblemId": "sail",
+    "filter": { "moduleIds": ["history-core"], "factions": ["med_ancient", "nordic", "es", "it", "nl", "intl"] }
+  },
+  {
+    "id": "hist:pack:ancient_sail",
+    "moduleId": "history-core",
+    "name": "古代桨帆与风帆包",
+    "subtitle": "Ancient & Age of Sail · 5张",
+    "shelf": "era",
+    "cardsPerPack": 5,
+    "foilStyle": "paper",
+    "emblemId": "sail",
+    "filter": { "moduleIds": ["history-core"], "eras": ["ancient", "sail"] }
+  },
+  {
+    "id": "hist:pack:iron_dreadnought",
+    "moduleId": "history-core",
+    "name": "铁甲蒸汽与无畏包",
+    "subtitle": "Ironclad & WWI · 5张",
+    "shelf": "era",
+    "cardsPerPack": 5,
+    "foilStyle": "steel",
+    "emblemId": "anchor",
+    "filter": { "moduleIds": ["history-core"], "eras": ["ironclad", "dreadnought"] }
+  },
+  {
+    "id": "hist:pack:ww2",
+    "moduleId": "history-core",
+    "name": "钢铁巨兽·二战包",
+    "subtitle": "World War II · 5张",
+    "shelf": "era",
+    "cardsPerPack": 5,
+    "foilStyle": "steel",
+    "emblemId": "turret",
+    "filter": { "moduleIds": ["history-core"], "eras": ["ww2"] }
+  },
+  {
+    "id": "hist:pack:coldwar_modern",
+    "moduleId": "history-core",
+    "name": "冷战核海与现代蓝水包",
+    "subtitle": "Cold War & Modern · 5张",
+    "shelf": "era",
+    "cardsPerPack": 5,
+    "foilStyle": "cobalt",
+    "emblemId": "radar",
+    "filter": { "moduleIds": ["history-core"], "eras": ["cold_war", "modern"] }
+  },
+  {
+    "id": "hist:pack:blueprint",
+    "moduleId": "history-core",
+    "name": "纸面幻影·方案包",
+    "subtitle": "Unbuilt Blueprints · 3张",
+    "shelf": "era",
+    "cardsPerPack": 3,
+    "foilStyle": "amethyst",
+    "emblemId": "blueprint",
+    "weightsOverride": [0, 35, 42, 18, 5],
+    "filter": { "eras": ["blueprint"] }
+  },
+  {
+    "id": "hist:pack:equipment",
+    "moduleId": "history-core",
+    "name": "海战黑科技装备包",
+    "subtitle": "Naval Armament & Tech · 3张",
+    "shelf": "category",
+    "cardsPerPack": 3,
+    "foilStyle": "steel",
+    "emblemId": "gear",
+    "filter": { "moduleIds": ["history-core"], "categories": ["equipment"] }
+  },
+  {
+    "id": "hist:pack:figures",
+    "moduleId": "history-core",
+    "name": "传奇海战名将包",
+    "subtitle": "Admirals & Pioneers · 3张",
+    "shelf": "category",
+    "cardsPerPack": 3,
+    "foilStyle": "amethyst",
+    "emblemId": "medal",
+    "filter": { "moduleIds": ["history-core"], "categories": ["figure"] }
+  },
+  {
+    "id": "hist:pack:battles",
+    "moduleId": "history-core",
+    "name": "经典海战档案包",
+    "subtitle": "Historic Sea Battles · 3张",
+    "shelf": "category",
+    "cardsPerPack": 3,
+    "foilStyle": "paper",
+    "emblemId": "swords",
+    "filter": { "moduleIds": ["history-core"], "categories": ["battle"] }
+  }
+]

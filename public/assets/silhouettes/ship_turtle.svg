@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 672 352" fill="currentColor" color="#e2e8f0">
+  <path d="M24 274 H648" stroke="currentColor" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="8 6"/>
+  <path d="M128 244 L535 244 L568 274 L118 274 Z"/>
+  <path d="M148 244 Q180 184 336 184 Q492 184 522 244 Z"/>
+  <path d="M128 244 L86 210 L114 202 L144 228 Z"/>
+  <path d="M522 244 L574 220 L558 250 Z"/>
+  <path d="M196 184 L204 166 L214 184 M242 184 L250 164 L260 184 M290 184 L298 164 L308 184 M338 184 L346 164 L356 184 M386 184 L394 164 L404 184 M434 184 L442 166 L452 184"/>
+  <rect x="328" y="114" width="6" height="72"/>
+  <path d="M270 120 L358 118 L352 170 L276 170 Z" fill-opacity="0.88"/>
+  <g stroke="currentColor" stroke-width="3">
+    <line x1="190" y1="262" x2="174" y2="298"/><line x1="230" y1="262" x2="214" y2="298"/>
+    <line x1="270" y1="262" x2="254" y2="298"/><line x1="310" y1="262" x2="294" y2="298"/>
+    <line x1="350" y1="262" x2="334" y2="298"/><line x1="390" y1="262" x2="374" y2="298"/>
+    <line x1="430" y1="262" x2="414" y2="298"/><line x1="470" y1="262" x2="454" y2="298"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "id": "game-wows",
+  "name": "战舰世界 (WoWS) 专题",
+  "version": "0.1.0",
+  "kind": "game_extension",
+  "description": "收录《战舰世界》游戏内舰船渲染体系、等级定位、消耗品机制与标志性图纸超战，独立于真实海战史档案并支持同舰互链对照。",
+  "defaultEnabled": true,
+  "badge": {
+    "label": "WoWS",
+    "color": "#38bdf8"
+  },
+  "licenseNotice": "本游戏专题模块为非商业粉丝扩展，所有游戏舰船渲染图、消耗品与游戏设定均属 Wargaming.net 知识产权，与真实历史档案严格区分展示。"
+}

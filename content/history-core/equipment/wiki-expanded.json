@@ -1,0 +1,5645 @@
+[
+  {
+    "id": "hist:equip:grumman_f_14_tomcat",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "F-14雄猫战斗机",
+    "nameEn": "Grumman F-14 Tomcat",
+    "subtitle": "航母舰载战机 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 4,
+    "yearStart": 1974,
+    "yearEnd": null,
+    "radar": [
+      94,
+      91,
+      82,
+      82,
+      91,
+      96
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1974,
+        "title": "1974年 制式列装",
+        "quote": "美国",
+        "weight": 1
+      }
+    ],
+    "summary": "美国",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/grumman_f_14_tomcat.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f43f5e",
+      "credit": {
+        "license": "PD",
+        "author": "Cdr. David Baranek, U.S. Navy photo 330-CFD-DN-SD-00-03487",
+        "sourceTitle": "F-14A Tomcat over Iraq during Southern Watch",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:F-14A_Tomcat_over_Iraq_during_Southern_Watch.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:grumman_f6f_hellcat",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "F6F地狱猫战斗机",
+    "nameEn": "Grumman F6F Hellcat",
+    "subtitle": "航母舰载战机 · 美国",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 4,
+    "yearStart": 1943,
+    "yearEnd": null,
+    "radar": [
+      90,
+      94,
+      82,
+      71,
+      93,
+      93
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1943,
+        "title": "1943年 制式列装",
+        "quote": "1942 fighter aircraft family by the Grumman Corporation",
+        "weight": 1
+      }
+    ],
+    "summary": "1942 fighter aircraft family by the Grumman Corporation",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/grumman_f6f_hellcat.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f43f5e",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Airwolfhound from Hertfordshire, UK",
+        "sourceTitle": "Grumman F6F Hellcat - Chino Airshow 2014 (16581440362)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grumman_F6F_Hellcat_-_Chino_Airshow_2014_(16581440362).jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:3m22_zircon",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "锆石导弹",
+    "nameEn": "3M22 Zircon",
+    "subtitle": "反舰导弹系统 · 俄罗斯",
+    "era": "modern",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 2023,
+    "yearEnd": null,
+    "radar": [
+      99,
+      99,
+      87,
+      88,
+      99,
+      81
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 2023,
+        "title": "2023年 制式列装",
+        "quote": "俄罗斯研发的高超音速导弹",
+        "weight": 1
+      }
+    ],
+    "summary": "俄罗斯研发的高超音速导弹",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/3m22_zircon.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY",
+        "author": "Минобороны РФ",
+        "sourceTitle": "Zirkon 03.12.2024",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zirkon_03.12.2024.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "俄罗斯主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:a_40_albatros",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "A-40飛艇",
+    "nameEn": "A-40 Albatros",
+    "subtitle": "海军水上飞机/侦察艇 · 俄罗斯海军",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 1986,
+    "yearEnd": null,
+    "radar": [
+      92,
+      85,
+      74,
+      72,
+      93,
+      75
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1986,
+        "title": "1986年 制式列装",
+        "quote": "amphibious flying boat by Beriev",
+        "weight": 1
+      }
+    ],
+    "summary": "amphibious flying boat by Beriev",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/a_40_albatros.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Beriev Be-42 Albatros A-40 front LH",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beriev_Be-42_Albatros_A-40_front_LH.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:aichi_b7a_ryusei",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "流星",
+    "nameEn": "Aichi B7A Ryusei",
+    "subtitle": "舰载鱼雷轰炸机 · 日本",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 3,
+    "yearStart": 1944,
+    "yearEnd": null,
+    "radar": [
+      84,
+      85,
+      69,
+      85,
+      98,
+      78
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:jp"
+    ],
+    "snapshots": [
+      {
+        "year": 1944,
+        "title": "1944年 制式列装",
+        "quote": "1940s carrier-based attack aircraft by Aichi",
+        "weight": 1
+      }
+    ],
+    "summary": "1940s carrier-based attack aircraft by Aichi",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/aichi_b7a_ryusei.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Aichi B7A Ryusei",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aichi_B7A_Ryusei.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "舰载鱼雷轰炸机",
+      "notableCarriers": [
+        "日本主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:ak_630",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "AK-630近迫武器系統",
+    "nameEn": "AK-630",
+    "subtitle": "海军舰炮火炮 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 1976,
+    "yearEnd": null,
+    "radar": [
+      98,
+      85,
+      84,
+      88,
+      90,
+      75
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1976,
+        "title": "1976年 制式列装",
+        "quote": "Soviet and Russian fully automatic naval close-in weapon system",
+        "weight": 1
+      }
+    ],
+    "summary": "Soviet and Russian fully automatic naval close-in weapon system",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/ak_630.webp",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "The AK-630 gatling-action six barrel gun",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_AK-630_gatling-action_six_barrel_gun.JPEG"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "海军舰炮火炮",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:beriev_be_12_chayka",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "Be-12飛艇",
+    "nameEn": "Beriev Be-12 Chayka",
+    "subtitle": "海军水上飞机/侦察艇 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 1965,
+    "yearEnd": null,
+    "radar": [
+      96,
+      87,
+      71,
+      72,
+      91,
+      81
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1965,
+        "title": "1965年 制式列装",
+        "quote": "Soviet maritime patrol flying boat",
+        "weight": 1
+      }
+    ],
+    "summary": "Soviet maritime patrol flying boat",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/beriev_be_12_chayka.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Yevgeny Pashnin",
+        "sourceTitle": "Beriev Be-12 Gelenzhik 2Sept2004",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beriev_Be-12_Gelenzhik_2Sept2004.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:boeing_314_clipper",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "波音314",
+    "nameEn": "Boeing 314 Clipper",
+    "subtitle": "海军水上飞机/侦察艇 · 美国",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1939,
+    "yearEnd": null,
+    "radar": [
+      82,
+      88,
+      83,
+      84,
+      96,
+      84
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1939,
+        "title": "1939年 制式列装",
+        "quote": "flying boat airliner",
+        "weight": 1
+      }
+    ],
+    "summary": "flying boat airliner",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/boeing_314_clipper.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "Boeing Aircraft",
+        "sourceTitle": "Boeing 314 Clipper-cropped",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boeing_314_Clipper-cropped.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:bristol_beaufort",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "布里斯托尔博福特轟炸機",
+    "nameEn": "Bristol Beaufort",
+    "subtitle": "舰载鱼雷轰炸机 · 英国",
+    "era": "ww2",
+    "faction": "uk",
+    "rarity": 3,
+    "yearStart": 1940,
+    "yearEnd": null,
+    "radar": [
+      95,
+      92,
+      71,
+      73,
+      88,
+      75
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1940,
+        "title": "1940年 制式列装",
+        "quote": "torpedo bomber",
+        "weight": 1
+      }
+    ],
+    "summary": "torpedo bomber",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/bristol_beaufort.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Aircraft of the Royal Air Force, 1939-1945; Bristol Type 152 Beaufort (IWM COL 181) (cropped)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aircraft_of_the_Royal_Air_Force,_1939-1945;_Bristol_Type_152_Beaufort_(IWM_COL_181)_(cropped).jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "舰载鱼雷轰炸机",
+      "notableCarriers": [
+        "英国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:british_aerospace_sea_harrier",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "海鹞战斗攻击机",
+    "nameEn": "British Aerospace Sea Harrier",
+    "subtitle": "航母舰载战机 · 英国",
+    "era": "cold_war",
+    "faction": "uk",
+    "rarity": 3,
+    "yearStart": 1979,
+    "yearEnd": null,
+    "radar": [
+      86,
+      87,
+      74,
+      81,
+      96,
+      76
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1979,
+        "title": "1979年 制式列装",
+        "quote": "fighter aircraft series by BAE Systems",
+        "weight": 1
+      }
+    ],
+    "summary": "fighter aircraft series by BAE Systems",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/british_aerospace_sea_harrier.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "PH3 (AC) Stephen L. Batiz, USN",
+        "sourceTitle": "FRS.1 ski-jump take-off HMS Invincible",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:FRS.1_ski-jump_take-off_HMS_Invincible.JPEG"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "英国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:bv_222_wiking",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "BV 222運輸機",
+    "nameEn": "BV 222 Wiking",
+    "subtitle": "海军水上飞机/侦察艇 · 德国海军",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 3,
+    "yearStart": 1940,
+    "yearEnd": null,
+    "radar": [
+      95,
+      90,
+      69,
+      77,
+      87,
+      75
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:de"
+    ],
+    "snapshots": [
+      {
+        "year": 1940,
+        "title": "1940年 制式列装",
+        "quote": "1940 flying boat family by Blohm & Voss",
+        "weight": 1
+      }
+    ],
+    "summary": "1940 flying boat family by Blohm & Voss",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/bv_222_wiking.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Unknown Unknown",
+        "sourceTitle": "Großflugboot BV 222 \"Wiking\"",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1978-061-09,_Gro%C3%9Fflugboot_BV_222_%22Wiking%22.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:de_havilland_sea_vixen",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "海潑婦戰鬥機",
+    "nameEn": "de Havilland Sea Vixen",
+    "subtitle": "航母舰载战机 · 英国",
+    "era": "cold_war",
+    "faction": "uk",
+    "rarity": 3,
+    "yearStart": 1959,
+    "yearEnd": null,
+    "radar": [
+      97,
+      91,
+      69,
+      82,
+      94,
+      76
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1959,
+        "title": "1959年 制式列装",
+        "quote": "carrier-based fighter aircraft family",
+        "weight": 1
+      }
+    ],
+    "summary": "carrier-based fighter aircraft family",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/de_havilland_sea_vixen.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY",
+        "author": "David Merrett",
+        "sourceTitle": "De Havilland (later Hawker Siddeley) Sea Vixen",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:De_Havilland_(later_Hawker_Siddeley)_Sea_Vixen.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "英国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:do_x",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "Do-X飛艇",
+    "nameEn": "Do X",
+    "subtitle": "海军水上飞机/侦察艇 · 德国海军",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 3,
+    "yearStart": 1930,
+    "yearEnd": null,
+    "radar": [
+      97,
+      93,
+      70,
+      71,
+      99,
+      77
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:de"
+    ],
+    "snapshots": [
+      {
+        "year": 1930,
+        "title": "1930年 制式列装",
+        "quote": "1929 airliner flying boat model by Dornier",
+        "weight": 1
+      }
+    ],
+    "summary": "1929 airliner flying boat model by Dornier",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/do_x.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Flugboot \"Do X\"",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-12963,_Flugboot_%22Do_X%22.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:douglas_a_20_havoc",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "A-20浩劫攻擊機",
+    "nameEn": "Douglas A-20 Havoc",
+    "subtitle": "舰载鱼雷轰炸机 · 美国",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1939,
+    "yearEnd": null,
+    "radar": [
+      86,
+      83,
+      74,
+      72,
+      99,
+      84
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1939,
+        "title": "1939年 制式列装",
+        "quote": "multi-role combat aircraft family",
+        "weight": 1
+      }
+    ],
+    "summary": "multi-role combat aircraft family",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/douglas_a_20_havoc.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "U.S. Air Force photo",
+        "sourceTitle": "Douglas A-20G Havoc USAF",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Douglas_A-20G_Havoc_USAF.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "舰载鱼雷轰炸机",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:douglas_a_3_skywarrior",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "道格拉斯A-3空中戰士",
+    "nameEn": "Douglas A-3 Skywarrior",
+    "subtitle": "航母舰载战机 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1956,
+    "yearEnd": null,
+    "radar": [
+      83,
+      81,
+      82,
+      75,
+      93,
+      77
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1956,
+        "title": "1956年 制式列装",
+        "quote": "1952 carrier-capable attack aircraft family by the Douglas Aircraft Company",
+        "weight": 1
+      }
+    ],
+    "summary": "1952 carrier-capable attack aircraft family by the Douglas Aircraft Company",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/douglas_a_3_skywarrior.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "U.S. Navy",
+        "sourceTitle": "EA-3B VQ-1 in flight South China Sea 1974",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:EA-3B_VQ-1_in_flight_South_China_Sea_1974.jpeg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:douglas_skyraider",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "A-1攻擊機",
+    "nameEn": "Douglas Skyraider",
+    "subtitle": "舰载鱼雷轰炸机 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1946,
+    "yearEnd": null,
+    "radar": [
+      96,
+      96,
+      83,
+      80,
+      96,
+      85
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1946,
+        "title": "1946年 制式列装",
+        "quote": "1945 attack aircraft family by the Douglas Aircraft Company",
+        "weight": 1
+      }
+    ],
+    "summary": "1945 attack aircraft family by the Douglas Aircraft Company",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/douglas_skyraider.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "Lt.Cdr. Jerry Tabrum, USN",
+        "sourceTitle": "Douglas AD-6 Skyraider of VA-65 in flight in March 1958",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Douglas_AD-6_Skyraider_of_VA-65_in_flight_in_March_1958.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "舰载鱼雷轰炸机",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:fairey_albacore",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "青花魚式魚雷轟炸機",
+    "nameEn": "Fairey Albacore",
+    "subtitle": "舰载鱼雷轰炸机 · 英国",
+    "era": "ww2",
+    "faction": "uk",
+    "rarity": 3,
+    "yearStart": 1939,
+    "yearEnd": null,
+    "radar": [
+      85,
+      84,
+      76,
+      82,
+      90,
+      75
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1939,
+        "title": "1939年 制式列装",
+        "quote": "1938 torpedo bomber",
+        "weight": 1
+      }
+    ],
+    "summary": "1938 torpedo bomber",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/fairey_albacore.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "Public Archive Contributor",
+        "sourceTitle": "Fairey Albacore",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fairey_Albacore.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "舰载鱼雷轰炸机",
+      "notableCarriers": [
+        "英国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:fairey_swordfish",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "剑鱼式鱼雷轰炸机",
+    "nameEn": "Fairey Swordfish",
+    "subtitle": "舰载鱼雷轰炸机 · 英国",
+    "era": "ww2",
+    "faction": "uk",
+    "rarity": 3,
+    "yearStart": 1936,
+    "yearEnd": null,
+    "radar": [
+      93,
+      89,
+      70,
+      84,
+      97,
+      86
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1936,
+        "title": "1936年 制式列装",
+        "quote": "1934 carrier-based torpedo bomber family",
+        "weight": 1
+      }
+    ],
+    "summary": "1934 carrier-based torpedo bomber family",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/fairey_swordfish.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Mr. Peter Noble from UK Flying Displays and Museums",
+        "sourceTitle": "Fairey Swordfish on Airfield",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fairey_Swordfish_on_Airfield.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "舰载鱼雷轰炸机",
+      "notableCarriers": [
+        "英国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:grumman_avenger",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "TBF复仇者式轰炸机",
+    "nameEn": "Grumman Avenger",
+    "subtitle": "舰载鱼雷轰炸机 · 美国",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1942,
+    "yearEnd": null,
+    "radar": [
+      86,
+      86,
+      84,
+      82,
+      87,
+      89
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "title": "1942年 制式列装",
+        "quote": "1941 torpedo bomber aircraft model",
+        "weight": 1
+      }
+    ],
+    "summary": "1941 torpedo bomber aircraft model",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/grumman_avenger.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Greg Goebel",
+        "sourceTitle": "Grumman TBM Avenger, Chino, California",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grumman_TBM_Avenger,_Chino,_California.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "舰载鱼雷轰炸机",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:grumman_f11f_tiger",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "F-11战斗机",
+    "nameEn": "Grumman F11F Tiger",
+    "subtitle": "航母舰载战机 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1956,
+    "yearEnd": null,
+    "radar": [
+      90,
+      83,
+      72,
+      72,
+      99,
+      76
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1956,
+        "title": "1956年 制式列装",
+        "quote": "fighter aircraft family by the Grumman Corporation",
+        "weight": 1
+      }
+    ],
+    "summary": "fighter aircraft family by the Grumman Corporation",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/grumman_f11f_tiger.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "USN",
+        "sourceTitle": "F11F Tiger NATC in flight",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:F11F_Tiger_NATC_in_flight.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:grumman_f8f_bearcat",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "F8F熊貓戰鬥機",
+    "nameEn": "Grumman F8F Bearcat",
+    "subtitle": "航母舰载战机 · 美国",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1945,
+    "yearEnd": null,
+    "radar": [
+      88,
+      85,
+      83,
+      73,
+      99,
+      75
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1945,
+        "title": "1945年 制式列装",
+        "quote": "1944 fighter aircraft family by Grumman",
+        "weight": 1
+      }
+    ],
+    "summary": "1944 fighter aircraft family by Grumman",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/grumman_f8f_bearcat.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Greg Goebel",
+        "sourceTitle": "Grumman F8F Bearcat, Chino, California",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grumman_F8F_Bearcat,_Chino,_California.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:grumman_s_2_tracker",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "S-2搜索者巡逻机",
+    "nameEn": "Grumman S-2 Tracker",
+    "subtitle": "航母舰载战机 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1954,
+    "yearEnd": null,
+    "radar": [
+      92,
+      94,
+      80,
+      77,
+      91,
+      75
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1954,
+        "title": "1954年 制式列装",
+        "quote": "anti-submarine aircraft family by the Grumman Corporation",
+        "weight": 1
+      }
+    ],
+    "summary": "anti-submarine aircraft family by the Grumman Corporation",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/grumman_s_2_tracker.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "Official US Navy Photo by PHC(AW/SW) Mahlon K. Miller, USN",
+        "sourceTitle": "S-2E VS-29 CVS-33",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:S-2E_VS-29_CVS-33.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:harpoon",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "AGM-84导弹",
+    "nameEn": "Harpoon",
+    "subtitle": "反舰导弹系统 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1977,
+    "yearEnd": null,
+    "radar": [
+      98,
+      99,
+      87,
+      82,
+      99,
+      86
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1977,
+        "title": "1977年 制式列装",
+        "quote": "1977 anti-ship missile family by McDonnell Douglas",
+        "weight": 1
+      }
+    ],
+    "summary": "1977 anti-ship missile family by McDonnell Douglas",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/harpoon.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "Public Archive Contributor",
+        "sourceTitle": "AGM-84 Harpoon launched from USS Leahy (CG-16)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:AGM-84_Harpoon_launched_from_USS_Leahy_(CG-16).jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:hughes_h_4_hercules",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "休斯H-4大力神",
+    "nameEn": "Hughes H-4 Hercules",
+    "subtitle": "海军水上飞机/侦察艇 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1947,
+    "yearEnd": null,
+    "radar": [
+      92,
+      94,
+      82,
+      85,
+      99,
+      89
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1947,
+        "title": "1947年 制式列装",
+        "quote": "flying boat, commonly known as \"Spruce Goose\"",
+        "weight": 1
+      }
+    ],
+    "summary": "flying boat, commonly known as \"Spruce Goose\"",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/hughes_h_4_hercules.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "SDASM Archives",
+        "sourceTitle": "H-4 Hercules 2",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:H-4_Hercules_2.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:kaiten_class_human_torpedo",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "回天",
+    "nameEn": "Kaiten-class human torpedo",
+    "subtitle": "舰载/潜射鱼雷 · 日本",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 3,
+    "yearStart": 1944,
+    "yearEnd": null,
+    "radar": [
+      91,
+      67,
+      72,
+      79,
+      84,
+      78
+    ],
+    "traitIds": [
+      "trait:night_torpedo",
+      "trait:wolfpack_hunt"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:jp"
+    ],
+    "snapshots": [
+      {
+        "year": 1944,
+        "title": "1944年 制式列装",
+        "quote": "日本於第二次世界大戰間使用的一種由人手直接操舵的魚雷",
+        "weight": 1
+      }
+    ],
+    "summary": "日本於第二次世界大戰間使用的一種由人手直接操舵的魚雷",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/kaiten_class_human_torpedo.webp",
+      "silhouetteId": "equip_torpedo",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Nick-D",
+        "sourceTitle": "Kaiten Type 1 on display at the Yūshūkan in October 2008",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaiten_Type_1_on_display_at_the_Y%C5%ABsh%C5%ABkan_in_October_2008.JPG"
+      }
+    },
+    "detail": {
+      "equipType": "torpedo",
+      "specSummary": "舰载/潜射鱼雷",
+      "notableCarriers": [
+        "日本主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:kawanishi_h8k",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "二式飞行艇",
+    "nameEn": "Kawanishi H8K",
+    "subtitle": "海军水上飞机/侦察艇 · 日本海军",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 3,
+    "yearStart": 1942,
+    "yearEnd": null,
+    "radar": [
+      93,
+      86,
+      74,
+      77,
+      94,
+      75
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:jp"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "title": "1942年 制式列装",
+        "quote": "Japanese maritime patrol aircraft",
+        "weight": 1
+      }
+    ],
+    "summary": "Japanese maritime patrol aircraft",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/kawanishi_h8k.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "Max Smith",
+        "sourceTitle": "Kawanishi H8K2 (Emily) flying boat",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawanishi_H8K2_(Emily)_flying_boat.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:kh_22",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "Kh-22导弹",
+    "nameEn": "Kh-22",
+    "subtitle": "反舰导弹系统 · 苏联",
+    "era": "ww2",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 1942,
+    "yearEnd": null,
+    "radar": [
+      96,
+      92,
+      83,
+      75,
+      98,
+      78
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "title": "1942年 制式列装",
+        "quote": "air-launched anti-ship missile",
+        "weight": 1
+      }
+    ],
+    "summary": "air-launched anti-ship missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/kh_22.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Антон Бородин",
+        "sourceTitle": "Raduga Kh-22, side view",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raduga_Kh-22,_side_view.JPG"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:kh_35",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "SS-N-25导弹",
+    "nameEn": "Kh-35",
+    "subtitle": "反舰导弹系统 · 俄罗斯",
+    "era": "modern",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 1994,
+    "yearEnd": null,
+    "radar": [
+      92,
+      97,
+      89,
+      83,
+      99,
+      75
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1994,
+        "title": "1994年 制式列装",
+        "quote": "anti-ship missile",
+        "weight": 1
+      }
+    ],
+    "summary": "anti-ship missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/kh_35.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Allocer",
+        "sourceTitle": "Kh-35E fol maks2009",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kh-35E_fol_maks2009.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "俄罗斯主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:kh_59_ovod",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "Kh-59ME空對地導彈",
+    "nameEn": "Kh-59 Ovod",
+    "subtitle": "反舰导弹系统 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 1982,
+    "yearEnd": null,
+    "radar": [
+      99,
+      92,
+      92,
+      81,
+      99,
+      76
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1982,
+        "title": "1982年 制式列装",
+        "quote": "air-launched land attack cruise missile",
+        "weight": 1
+      }
+    ],
+    "summary": "air-launched land attack cruise missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/kh_59_ovod.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Allocer",
+        "sourceTitle": "Kh-59MK2 maks2009",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kh-59MK2_maks2009.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:ltv_a_7_corsair_ii",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "A-7海盜二式攻擊機",
+    "nameEn": "LTV A-7 Corsair II",
+    "subtitle": "航母舰载战机 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1967,
+    "yearEnd": null,
+    "radar": [
+      92,
+      88,
+      82,
+      77,
+      99,
+      81
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1967,
+        "title": "1967年 制式列装",
+        "quote": "1967 attack aircraft family by Ling-Temco-Vought",
+        "weight": 1
+      }
+    ],
+    "summary": "1967 attack aircraft family by Ling-Temco-Vought",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/ltv_a_7_corsair_ii.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "Cmdr. John R. Leenhouts, U.S. Navy",
+        "sourceTitle": "A-7E Corsair II of VA-72 heads for a target in Iraq on 26 February 1991 (6464630)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A-7E_Corsair_II_of_VA-72_heads_for_a_target_in_Iraq_on_26_February_1991_(6464630).jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:mig_29k",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "米格-29K戰鬥機",
+    "nameEn": "MiG-29K",
+    "subtitle": "航母舰载战机 · 俄罗斯海军",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 1988,
+    "yearEnd": null,
+    "radar": [
+      89,
+      88,
+      69,
+      83,
+      87,
+      76
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1988,
+        "title": "1988年 制式列装",
+        "quote": "carrier-based multirole combat aircraft",
+        "weight": 1
+      }
+    ],
+    "summary": "carrier-based multirole combat aircraft",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/mig_29k.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY",
+        "author": "Indian Navy",
+        "sourceTitle": "Mikoyan MiG-29K of the Indian Navy",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mikoyan_MiG-29K_of_the_Indian_Navy.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:oto_melara_76_mm_gun",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "奥托布雷达76舰炮",
+    "nameEn": "OTO Melara 76 mm gun",
+    "subtitle": "海军舰炮火炮 · 意大利",
+    "era": "cold_war",
+    "faction": "it",
+    "rarity": 3,
+    "yearStart": 1964,
+    "yearEnd": null,
+    "radar": [
+      91,
+      76,
+      79,
+      81,
+      78,
+      76
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:it"
+    ],
+    "snapshots": [
+      {
+        "year": 1964,
+        "title": "1964年 制式列装",
+        "quote": "意大利产舰炮",
+        "weight": 1
+      }
+    ],
+    "summary": "意大利产舰炮",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/oto_melara_76_mm_gun.webp",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Hunini",
+        "sourceTitle": "Oto Melara 76mm Super Rapid Gun mount on HTMS Bhumibol Adulyadej (FFG-471) right front view at JMSDF Yokosuka Naval Base November 3, 2022 01",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oto_Melara_76mm_Super_Rapid_Gun_mount_on_HTMS_Bhumibol_Adulyadej_(FFG-471)_right_front_view_at_JMSDF_Yokosuka_Naval_Base_November_3,_2022_01.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "海军舰炮火炮",
+      "notableCarriers": [
+        "意大利主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:p_15_termit",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "SS-N-2冥河导弹",
+    "nameEn": "P-15 Termit",
+    "subtitle": "反舰导弹系统 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 1960,
+    "yearEnd": null,
+    "radar": [
+      99,
+      91,
+      94,
+      79,
+      99,
+      75
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1960,
+        "title": "1960年 制式列装",
+        "quote": "1960 anti-ship missile family by the Soviet Union",
+        "weight": 1
+      }
+    ],
+    "summary": "1960 anti-ship missile family by the Soviet Union",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/p_15_termit.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "DON S. MONTGOMERY",
+        "sourceTitle": "Hiddensee P-20 missile",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hiddensee_P-20_missile.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:p_270_moskit",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "P-270蚊子导弹",
+    "nameEn": "P-270 Moskit",
+    "subtitle": "反舰导弹系统 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 1981,
+    "yearEnd": null,
+    "radar": [
+      99,
+      91,
+      89,
+      81,
+      99,
+      76
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1981,
+        "title": "1981年 制式列装",
+        "quote": "anti-ship and land attack cruise missile",
+        "weight": 1
+      }
+    ],
+    "summary": "anti-ship and land attack cruise missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/p_270_moskit.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Boevaya mashina",
+        "sourceTitle": "3M80E Moskit SS-N-22 Sunburn at ARMY-2022",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:3M80E_Moskit_SS-N-22_Sunburn_at_ARMY-2022.JPG"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:savoia_marchetti_sm_79_sparviero",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "SM.79食雀鹰",
+    "nameEn": "Savoia-Marchetti SM.79 Sparviero",
+    "subtitle": "舰载鱼雷轰炸机 · 意大利",
+    "era": "ww2",
+    "faction": "it",
+    "rarity": 3,
+    "yearStart": 1937,
+    "yearEnd": null,
+    "radar": [
+      94,
+      87,
+      73,
+      72,
+      94,
+      78
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:it"
+    ],
+    "snapshots": [
+      {
+        "year": 1937,
+        "title": "1937年 制式列装",
+        "quote": "1934 bomber aircraft family by Savoia-Marchetti",
+        "weight": 1
+      }
+    ],
+    "summary": "1934 bomber aircraft family by Savoia-Marchetti",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/savoia_marchetti_sm_79_sparviero.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Andrea Nicola",
+        "sourceTitle": "SM79 193",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SM79_193.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "舰载鱼雷轰炸机",
+      "notableCarriers": [
+        "意大利主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:sea_fury",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "霍克海怒战斗机",
+    "nameEn": "Sea Fury",
+    "subtitle": "航母舰载战机 · 英国",
+    "era": "ww2",
+    "faction": "uk",
+    "rarity": 3,
+    "yearStart": 1944,
+    "yearEnd": null,
+    "radar": [
+      87,
+      90,
+      77,
+      78,
+      92,
+      78
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1944,
+        "title": "1944年 制式列装",
+        "quote": "carrier-based fighter aircraft",
+        "weight": 1
+      }
+    ],
+    "summary": "carrier-based fighter aircraft",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/sea_fury.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY",
+        "author": "Julian Herzog ( Website )",
+        "sourceTitle": "Hawker Sea Fury FB 10 F-AZXJ OTT 2013 10",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hawker_Sea_Fury_FB_10_F-AZXJ_OTT_2013_10.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "英国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:sukhoi_su_47_berkut",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "苏-47金雕式战斗机",
+    "nameEn": "Sukhoi Su-47 Berkut",
+    "subtitle": "航母舰载战机 · 俄罗斯",
+    "era": "modern",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 1997,
+    "yearEnd": null,
+    "radar": [
+      89,
+      92,
+      82,
+      74,
+      98,
+      88
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1997,
+        "title": "1997年 制式列装",
+        "quote": "experimental fighter aircraft",
+        "weight": 1
+      }
+    ],
+    "summary": "experimental fighter aircraft",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/sukhoi_su_47_berkut.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY",
+        "author": "User:Jno",
+        "sourceTitle": "S-37 3 - cropped",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:S-37_3_-_cropped.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "俄罗斯主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:supermarine_seafire",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "海火式戰鬥機",
+    "nameEn": "Supermarine Seafire",
+    "subtitle": "航母舰载战机 · 英国海军",
+    "era": "ww2",
+    "faction": "uk",
+    "rarity": 3,
+    "yearStart": 1942,
+    "yearEnd": null,
+    "radar": [
+      94,
+      89,
+      70,
+      74,
+      91,
+      74
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "title": "1942年 制式列装",
+        "quote": "1942 fighter aircraft family by Supermarine",
+        "weight": 1
+      }
+    ],
+    "summary": "1942 fighter aircraft family by Supermarine",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/supermarine_seafire.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "Royal Canadian Air Force",
+        "sourceTitle": "Seafire 1",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seafire_1.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:trident",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "三叉戟飞弹",
+    "nameEn": "Trident",
+    "subtitle": "潜射战略弹道导弹 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1979,
+    "yearEnd": null,
+    "radar": [
+      99,
+      90,
+      92,
+      84,
+      98,
+      75
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1979,
+        "title": "1979年 制式列装",
+        "quote": "class of submarine-launched ballistic missile",
+        "weight": 1
+      }
+    ],
+    "summary": "class of submarine-launched ballistic missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/trident.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "National Museum of the U.S. Navy",
+        "sourceTitle": "Trident I C4 (C4X-1) launch and maiden flight - pad LC-25C CCSFS - 1977-01-18",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trident_I_C4_(C4X-1)_launch_and_maiden_flight_-_pad_LC-25C_CCSFS_-_1977-01-18.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "潜射战略弹道导弹",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:tupolev_tu_14",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "图-14",
+    "nameEn": "Tupolev Tu-14",
+    "subtitle": "舰载鱼雷轰炸机 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 3,
+    "yearStart": 1951,
+    "yearEnd": null,
+    "radar": [
+      83,
+      88,
+      74,
+      75,
+      96,
+      75
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1951,
+        "title": "1951年 制式列装",
+        "quote": "torpedo bomber aircraft",
+        "weight": 1
+      }
+    ],
+    "summary": "torpedo bomber aircraft",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/tupolev_tu_14.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "SDASM Archives",
+        "sourceTitle": "Tu-14 01 00089082",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tu-14_01_00089082.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "舰载鱼雷轰炸机",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:ugm_27_polaris",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "UGM-27北极星导弹",
+    "nameEn": "UGM-27 Polaris",
+    "subtitle": "潜射战略弹道导弹 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1961,
+    "yearEnd": null,
+    "radar": [
+      99,
+      99,
+      91,
+      88,
+      99,
+      76
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1961,
+        "title": "1961年 制式列装",
+        "quote": "兩級固體燃料核武裝潛射彈道導彈",
+        "weight": 1
+      }
+    ],
+    "summary": "兩級固體燃料核武裝潛射彈道導彈",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/ugm_27_polaris.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "User:J_JMesserly",
+        "sourceTitle": "Polaris A1 A3 Bowfin museum Honolulu",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Polaris_A1_A3_Bowfin_museum_Honolulu.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "潜射战略弹道导弹",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:ugm_73_poseidon",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "UGM-73海神弹道导弹",
+    "nameEn": "UGM-73 Poseidon",
+    "subtitle": "潜射战略弹道导弹 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1971,
+    "yearEnd": null,
+    "radar": [
+      99,
+      96,
+      92,
+      82,
+      99,
+      74
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1971,
+        "title": "1971年 制式列装",
+        "quote": "two-stage solid-fuel nuclear-armed submarine-launched ballistic missile",
+        "weight": 1
+      }
+    ],
+    "summary": "two-stage solid-fuel nuclear-armed submarine-launched ballistic missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/ugm_73_poseidon.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#f59e0b",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "UGM-73 Poseidon C-3",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:UGM-73_Poseidon_C-3.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "潜射战略弹道导弹",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:38_cm_sk_c_34_gun",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "380毫米C/34型舰炮",
+    "nameEn": "38 cm SK C/34 gun",
+    "subtitle": "海军舰炮火炮 · 德国",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 2,
+    "yearStart": 1940,
+    "yearEnd": null,
+    "radar": [
+      96,
+      85,
+      79,
+      86,
+      90,
+      66
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:de"
+    ],
+    "snapshots": [
+      {
+        "year": 1940,
+        "title": "1940年 制式列装",
+        "quote": "German naval/coastal defence gun",
+        "weight": 1
+      }
+    ],
+    "summary": "German naval/coastal defence gun",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/38_cm_sk_c_34_gun.webp",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Rehor, Willy",
+        "sourceTitle": "Nordeuropa, Küstenbatterie",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-113-0010-17,_Nordeuropa,_K%C3%BCstenbatterie.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "海军舰炮火炮",
+      "notableCarriers": [
+        "德国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:5_inch_54_caliber_mark_45_gun",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "Mk 45艦砲",
+    "nameEn": "5 inch/54 caliber Mark 45 gun",
+    "subtitle": "海军舰炮火炮 · 美国",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1942,
+    "yearEnd": null,
+    "radar": [
+      92,
+      83,
+      74,
+      81,
+      85,
+      67
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "title": "1942年 制式列装",
+        "quote": "American naval artillery",
+        "weight": 1
+      }
+    ],
+    "summary": "American naval artillery",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/5_inch_54_caliber_mark_45_gun.webp",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "U.S. Navy photo by Mass Communication Specialist Seaman Apprentice Joshua Adam Nuzzo",
+        "sourceTitle": "US Navy 070111-N-4515N-509 Guided missile destroyer USS Forest Sherman (DDG 98) test fires its five-inch gun on the bow of the ship during t",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:US_Navy_070111-N-4515N-509_Guided_missile_destroyer_USS_Forest_Sherman_(DDG_98)_test_fires_its_five-inch_gun_on_the_bow_of_the_ship_during_training.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "海军舰炮火炮",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:agm_158c_1_lrasm",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "远程反舰导弹",
+    "nameEn": "AGM-158C-1 LRASM",
+    "subtitle": "反舰导弹系统 · 美国",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1942,
+    "yearEnd": null,
+    "radar": [
+      99,
+      87,
+      84,
+      87,
+      91,
+      68
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "title": "1942年 制式列装",
+        "quote": "反舰导弹",
+        "weight": 1
+      }
+    ],
+    "summary": "反舰导弹",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/agm_158c_1_lrasm.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "U.S Navy",
+        "sourceTitle": "A LRASM at NAS Patuxent River 2015 Aug. 12, 2015",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_LRASM_at_NAS_Patuxent_River_2015_Aug._12,_2015.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:aichi_d1a",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "D1A俯衝轟炸機",
+    "nameEn": "Aichi D1A",
+    "subtitle": "航母舰载战机 · 日本",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 2,
+    "yearStart": 1934,
+    "yearEnd": null,
+    "radar": [
+      82,
+      87,
+      77,
+      84,
+      95,
+      70
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:jp"
+    ],
+    "snapshots": [
+      {
+        "year": 1934,
+        "title": "1934年 制式列装",
+        "quote": "1934 dive bomber by Aichi",
+        "weight": 1
+      }
+    ],
+    "summary": "1934 dive bomber by Aichi",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/aichi_d1a.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Aichi D1A2",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aichi_D1A2.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "日本主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:ak_130_gun",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "AK 130艦砲",
+    "nameEn": "AK-130 gun",
+    "subtitle": "海军舰炮火炮 · 俄罗斯",
+    "era": "ww2",
+    "faction": "ru",
+    "rarity": 2,
+    "yearStart": 1942,
+    "yearEnd": null,
+    "radar": [
+      97,
+      77,
+      79,
+      79,
+      79,
+      66
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "title": "1942年 制式列装",
+        "quote": "Russian naval artillery",
+        "weight": 1
+      }
+    ],
+    "summary": "Russian naval artillery",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/ak_130_gun.webp",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY",
+        "author": "Mr. Jack",
+        "sourceTitle": "AK-130 on destroyer «Nastoychivyy» in Baltiysk, 2008 (1)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:AK-130_on_destroyer_%C2%ABNastoychivyy%C2%BB_in_Baltiysk,_2008_(1).jpg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "海军舰炮火炮",
+      "notableCarriers": [
+        "俄罗斯主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:ak_230_gun",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "AK-230艦炮",
+    "nameEn": "AK-230 gun",
+    "subtitle": "海军舰炮火炮 · 苏联",
+    "era": "ww2",
+    "faction": "ru",
+    "rarity": 2,
+    "yearStart": 1942,
+    "yearEnd": null,
+    "radar": [
+      90,
+      78,
+      70,
+      79,
+      80,
+      67
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "title": "1942年 制式列装",
+        "quote": "Soviet fully automatic naval twin 30 mm gun",
+        "weight": 1
+      }
+    ],
+    "summary": "Soviet fully automatic naval twin 30 mm gun",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/ak_230_gun.webp",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Esquilo",
+        "sourceTitle": "Forward AK-230, Keihässalmi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Forward_AK-230,_Keih%C3%A4ssalmi.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "海军舰炮火炮",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:avic_ag600",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "鲲龙",
+    "nameEn": "AVIC AG600",
+    "subtitle": "海军水上飞机/侦察艇 · 中国",
+    "era": "modern",
+    "faction": "cn",
+    "rarity": 2,
+    "yearStart": 2017,
+    "yearEnd": null,
+    "radar": [
+      92,
+      94,
+      81,
+      77,
+      90,
+      72
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:cn"
+    ],
+    "snapshots": [
+      {
+        "year": 2017,
+        "title": "2017年 制式列装",
+        "quote": "中華人民共和國研製的大型水陸兩用運輸機",
+        "weight": 1
+      }
+    ],
+    "summary": "中華人民共和國研製的大型水陸兩用運輸機",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/avic_ag600.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Alert5",
+        "sourceTitle": "AG-600 at Airshow China 2016",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:AG-600_at_Airshow_China_2016.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "中国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:bl_15_inch_mk_i_naval_gun",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "BL 15英吋 Mark I",
+    "nameEn": "BL 15 inch Mk I naval gun",
+    "subtitle": "海军舰炮火炮 · 英国海军",
+    "era": "dreadnought",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1915,
+    "yearEnd": null,
+    "radar": [
+      87,
+      84,
+      72,
+      89,
+      82,
+      66
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:dreadnought",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1915,
+        "title": "1915年 制式列装",
+        "quote": "British naval gun produced 1912–1918",
+        "weight": 1
+      }
+    ],
+    "summary": "British naval gun produced 1912–1918",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/bl_15_inch_mk_i_naval_gun.webp",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "MAKER:Surgeon Oscar Parkes",
+        "sourceTitle": "HMS Terror 15 inch guns 1915 IWM SP 1612",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HMS_Terror_15_inch_guns_1915_IWM_SP_1612.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "海军舰炮火炮",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:blackburn_firebrand",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "煽動者",
+    "nameEn": "Blackburn Firebrand",
+    "subtitle": "航母舰载战机 · 英国",
+    "era": "ww2",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1943,
+    "yearEnd": null,
+    "radar": [
+      82,
+      82,
+      75,
+      73,
+      94,
+      66
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1943,
+        "title": "1943年 制式列装",
+        "quote": "WWII naval strike-fighter",
+        "weight": 1
+      }
+    ],
+    "summary": "WWII naval strike-fighter",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/blackburn_firebrand.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Royal Navy",
+        "sourceTitle": "Blackburn TF Mk. IV",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blackburn_TF_Mk._IV.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "英国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:blohm_voss_bv_138",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "布洛姆-福斯 BV 138",
+    "nameEn": "Blohm & Voss BV 138",
+    "subtitle": "海军水上飞机/侦察艇 · 德国海军",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 2,
+    "yearStart": 1940,
+    "yearEnd": null,
+    "radar": [
+      93,
+      87,
+      74,
+      72,
+      98,
+      73
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:de"
+    ],
+    "snapshots": [
+      {
+        "year": 1940,
+        "title": "1940年 制式列装",
+        "quote": "1937 flying boat family by Blohm & Voss",
+        "weight": 1
+      }
+    ],
+    "summary": "1937 flying boat family by Blohm & Voss",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/blohm_voss_bv_138.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Ministry of Information photograph",
+        "sourceTitle": "Blohm und Voss Bv138",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blohm_und_Voss_Bv138.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:bv_238",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "布洛姆-福斯BV 238",
+    "nameEn": "BV 238",
+    "subtitle": "海军水上飞机/侦察艇 · 德国海军",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 2,
+    "yearStart": 1944,
+    "yearEnd": null,
+    "radar": [
+      88,
+      92,
+      82,
+      75,
+      84,
+      69
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:de"
+    ],
+    "snapshots": [
+      {
+        "year": 1944,
+        "title": "1944年 制式列装",
+        "quote": "1944 military flying boat by Blohm & Voss",
+        "weight": 1
+      }
+    ],
+    "summary": "1944 military flying boat by Blohm & Voss",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/bv_238.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Hoffmann",
+        "sourceTitle": "Flugzeug Blohm &amp; Voss BV 238 V1",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-667-7142-24,_Flugzeug_Blohm_-_Vo%C3%9F_BV_238_V1.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:ca_60_transaereo",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "卡普羅尼 Ca.60",
+    "nameEn": "Ca.60 Transaereo",
+    "subtitle": "海军水上飞机/侦察艇 · 意大利",
+    "era": "dreadnought",
+    "faction": "it",
+    "rarity": 2,
+    "yearStart": 1921,
+    "yearEnd": null,
+    "radar": [
+      83,
+      95,
+      78,
+      76,
+      89,
+      71
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:dreadnought",
+      "faction:it"
+    ],
+    "snapshots": [
+      {
+        "year": 1921,
+        "title": "1921年 制式列装",
+        "quote": "prototype nine-wing flying boat airliner",
+        "weight": 1
+      }
+    ],
+    "summary": "prototype nine-wing flying boat airliner",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/ca_60_transaereo.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "CaproniCa.60",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CaproniCa.60.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "意大利主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:cant_z_501_gabbiano",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "CANT Z.501 Gabbiano",
+    "nameEn": "CANT Z.501 Gabbiano",
+    "subtitle": "海军水上飞机/侦察艇 · 意大利海军",
+    "era": "ww2",
+    "faction": "it",
+    "rarity": 2,
+    "yearStart": 1935,
+    "yearEnd": null,
+    "radar": [
+      86,
+      95,
+      77,
+      81,
+      96,
+      66
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:it"
+    ],
+    "snapshots": [
+      {
+        "year": 1935,
+        "title": "1935年 制式列装",
+        "quote": "1934 maritime patrol flying boat by CANT",
+        "weight": 1
+      }
+    ],
+    "summary": "1934 maritime patrol flying boat by CANT",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/cant_z_501_gabbiano.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Public Archive Contributor",
+        "sourceTitle": "Cant Z.501 beached",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cant_Z.501_beached.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:dolphin",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "道格拉斯海豚",
+    "nameEn": "Dolphin",
+    "subtitle": "海军水上飞机/侦察艇 · 美国海军",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1931,
+    "yearEnd": null,
+    "radar": [
+      84,
+      82,
+      74,
+      83,
+      93,
+      70
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1931,
+        "title": "1931年 制式列装",
+        "quote": "1930 multi-role flying boat family by Douglas",
+        "weight": 1
+      }
+    ],
+    "summary": "1930 multi-role flying boat family by Douglas",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/dolphin.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "USCG",
+        "sourceTitle": "USCG Douglas RD2 June1932",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USCG_Douglas_RD2_June1932.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:fairey_barracuda",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "梭魚式魚雷轟炸機",
+    "nameEn": "Fairey Barracuda",
+    "subtitle": "舰载鱼雷轰炸机 · 英国",
+    "era": "ww2",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1943,
+    "yearEnd": null,
+    "radar": [
+      80,
+      83,
+      83,
+      80,
+      95,
+      73
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1943,
+        "title": "1943年 制式列装",
+        "quote": "1940 attack aircraft family",
+        "weight": 1
+      }
+    ],
+    "summary": "1940 attack aircraft family",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/fairey_barracuda.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Lt. S.J. Beadell, Royal Navy official photographer",
+        "sourceTitle": "Fairey Barracuda",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fairey_Barracuda.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "舰载鱼雷轰炸机",
+      "notableCarriers": [
+        "英国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:gabriel",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "天使飛彈",
+    "nameEn": "Gabriel",
+    "subtitle": "反舰导弹系统 · 多国海军",
+    "era": "cold_war",
+    "faction": "intl",
+    "rarity": 2,
+    "yearStart": 1962,
+    "yearEnd": null,
+    "radar": [
+      90,
+      92,
+      88,
+      84,
+      93,
+      72
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:intl"
+    ],
+    "snapshots": [
+      {
+        "year": 1962,
+        "title": "1962年 制式列装",
+        "quote": "反艦飛彈",
+        "weight": 1
+      }
+    ],
+    "summary": "反艦飛彈",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/gabriel.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY",
+        "author": "Clandestine Immigration and Navy Museom, Haifa",
+        "sourceTitle": "Gabrielout",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gabrielout.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:grumman_c_1_trader",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "C-1商人式運輸機",
+    "nameEn": "Grumman C-1 Trader",
+    "subtitle": "航母舰载战机 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1952,
+    "yearEnd": null,
+    "radar": [
+      89,
+      90,
+      84,
+      81,
+      97,
+      70
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1952,
+        "title": "1952年 制式列装",
+        "quote": "carrier on-board delivery aircraft family by the Grumman Corporation",
+        "weight": 1
+      }
+    ],
+    "summary": "carrier on-board delivery aircraft family by the Grumman Corporation",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/grumman_c_1_trader.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "PH1 Dave MacLean, U.S. Navy",
+        "sourceTitle": "Grumman C-1 flying side view",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grumman_C-1_flying_side_view.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:grumman_f9f_cougar",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "格鲁曼F9F/F-9美洲狮",
+    "nameEn": "Grumman F9F Cougar",
+    "subtitle": "航母舰载战机 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1952,
+    "yearEnd": null,
+    "radar": [
+      92,
+      92,
+      74,
+      79,
+      88,
+      73
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1952,
+        "title": "1952年 制式列装",
+        "quote": "fighter aircraft series",
+        "weight": 1
+      }
+    ],
+    "summary": "fighter aircraft series",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/grumman_f9f_cougar.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "U.S. Navy",
+        "sourceTitle": "F9F-8 with Sidewinder missiles 1956",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:F9F-8_with_Sidewinder_missiles_1956.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:h6k",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "九七式飞行艇",
+    "nameEn": "H6K",
+    "subtitle": "海军水上飞机/侦察艇 · 日本",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 2,
+    "yearStart": 1936,
+    "yearEnd": null,
+    "radar": [
+      94,
+      81,
+      77,
+      74,
+      86,
+      72
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:jp"
+    ],
+    "snapshots": [
+      {
+        "year": 1936,
+        "title": "1936年 制式列装",
+        "quote": "1938 military flying boat family by Kawanishi",
+        "weight": 1
+      }
+    ],
+    "summary": "1938 military flying boat family by Kawanishi",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/h6k.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "KawanishiH6K",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:KawanishiH6K.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "日本主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:heinkel_he_115",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "He 115水上轰炸机",
+    "nameEn": "Heinkel He 115",
+    "subtitle": "舰载鱼雷轰炸机 · 德国",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 2,
+    "yearStart": 1939,
+    "yearEnd": null,
+    "radar": [
+      93,
+      85,
+      82,
+      83,
+      92,
+      73
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:de"
+    ],
+    "snapshots": [
+      {
+        "year": 1939,
+        "title": "1939年 制式列装",
+        "quote": "floatplane family by Heinkel",
+        "weight": 1
+      }
+    ],
+    "summary": "floatplane family by Heinkel",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/heinkel_he_115.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Publisher Arvi A. Karisto, Hämeenlinna Finland",
+        "sourceTitle": "Heinkel He 115 Finland Air Force",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heinkel_He_115_Finland_Air_Force.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "舰载鱼雷轰炸机",
+      "notableCarriers": [
+        "德国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:hy_2",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "“海鹰二号”岸舰导弹",
+    "nameEn": "HY-2",
+    "subtitle": "反舰导弹系统 · 中国",
+    "era": "cold_war",
+    "faction": "cn",
+    "rarity": 2,
+    "yearStart": 1974,
+    "yearEnd": null,
+    "radar": [
+      99,
+      98,
+      94,
+      86,
+      99,
+      66
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:cn"
+    ],
+    "snapshots": [
+      {
+        "year": 1974,
+        "title": "1974年 制式列装",
+        "quote": "飞航式反舰导弹",
+        "weight": 1
+      }
+    ],
+    "summary": "飞航式反舰导弹",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/hy_2.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Tyg728",
+        "sourceTitle": "HY-2 Missile 20170902",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HY-2_Missile_20170902.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "中国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:jl_2",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "巨浪-2",
+    "nameEn": "JL-2",
+    "subtitle": "潜射战略弹道导弹 · 中国",
+    "era": "modern",
+    "faction": "cn",
+    "rarity": 2,
+    "yearStart": 2011,
+    "yearEnd": null,
+    "radar": [
+      89,
+      98,
+      96,
+      84,
+      96,
+      69
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:cn"
+    ],
+    "snapshots": [
+      {
+        "year": 2011,
+        "title": "2011年 制式列装",
+        "quote": "Chinese intercontinental-range submarine-launched ballistic missile",
+        "weight": 1
+      }
+    ],
+    "summary": "Chinese intercontinental-range submarine-launched ballistic missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/jl_2.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Tosaka",
+        "sourceTitle": "JL-1 and JL-2",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:JL-1_and_JL-2.PNG"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "潜射战略弹道导弹",
+      "notableCarriers": [
+        "中国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:k_300p_bastion_p",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "K-300P反艦飛彈",
+    "nameEn": "K-300P Bastion-P",
+    "subtitle": "反舰导弹系统 · 俄罗斯",
+    "era": "ww2",
+    "faction": "ru",
+    "rarity": 2,
+    "yearStart": 1942,
+    "yearEnd": null,
+    "radar": [
+      99,
+      88,
+      82,
+      73,
+      96,
+      72
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "title": "1942年 制式列装",
+        "quote": "coastal defense missile system",
+        "weight": 1
+      }
+    ],
+    "summary": "coastal defense missile system",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/k_300p_bastion_p.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY",
+        "author": "Ministry of Defence of the Russian Federation",
+        "sourceTitle": "K-300P Bastion-P",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:K-300P_Bastion-P.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "俄罗斯主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:kashtan_ciws",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "Kashtan-M近防系统",
+    "nameEn": "Kashtan CIWS",
+    "subtitle": "海军舰炮火炮 · 苏联",
+    "era": "modern",
+    "faction": "ru",
+    "rarity": 2,
+    "yearStart": 2009,
+    "yearEnd": null,
+    "radar": [
+      87,
+      73,
+      75,
+      79,
+      86,
+      71
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 2009,
+        "title": "2009年 制式列装",
+        "quote": "Russian close-in weapon system",
+        "weight": 1
+      }
+    ],
+    "summary": "Russian close-in weapon system",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/kashtan_ciws.webp",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Black leon",
+        "sourceTitle": "Кортик на корвете Стерегущий",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%80%D1%82%D0%B8%D0%BA_%D0%BD%D0%B0_%D0%BA%D0%BE%D1%80%D0%B2%D0%B5%D1%82%D0%B5_%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%B3%D1%83%D1%89%D0%B8%D0%B9.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "海军舰炮火炮",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:kh_31",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "Kh-31导弹",
+    "nameEn": "Kh-31",
+    "subtitle": "反舰导弹系统 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 2,
+    "yearStart": 1988,
+    "yearEnd": null,
+    "radar": [
+      96,
+      92,
+      88,
+      84,
+      99,
+      73
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1988,
+        "title": "1988年 制式列装",
+        "quote": "air-launched anti-ship cruise missile",
+        "weight": 1
+      }
+    ],
+    "summary": "air-launched anti-ship cruise missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/kh_31.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Panther",
+        "sourceTitle": "Russian missile -MAKS Airshow 2003",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Russian_missile_-MAKS_Airshow_2003.JPG"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:ks_1_komet",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "AS-1狗窝",
+    "nameEn": "KS-1 Komet",
+    "subtitle": "反舰导弹系统 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 2,
+    "yearStart": 1955,
+    "yearEnd": null,
+    "radar": [
+      99,
+      99,
+      85,
+      86,
+      99,
+      66
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1955,
+        "title": "1955年 制式列装",
+        "quote": "anti-ship air-to-surface missile",
+        "weight": 1
+      }
+    ],
+    "summary": "anti-ship air-to-surface missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/ks_1_komet.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "davidelit",
+        "sourceTitle": "P2280218",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:P2280218.JPG"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:ksr_5",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "KSR-5飛彈",
+    "nameEn": "KSR-5",
+    "subtitle": "反舰导弹系统 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 2,
+    "yearStart": 1973,
+    "yearEnd": null,
+    "radar": [
+      89,
+      96,
+      84,
+      80,
+      99,
+      67
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1973,
+        "title": "1973年 制式列装",
+        "quote": "air-launched anti-ship cruise missile",
+        "weight": 1
+      }
+    ],
+    "summary": "air-launched anti-ship cruise missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/ksr_5.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Raduga KSR-5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raduga_KSR-5.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:mark_46",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "Mk46型魚雷",
+    "nameEn": "Mark 46",
+    "subtitle": "舰载/潜射鱼雷 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1963,
+    "yearEnd": null,
+    "radar": [
+      99,
+      68,
+      75,
+      79,
+      85,
+      69
+    ],
+    "traitIds": [
+      "trait:night_torpedo",
+      "trait:wolfpack_hunt"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1963,
+        "title": "1963年 制式列装",
+        "quote": "light-weight anti-submarine torpedo",
+        "weight": 1
+      }
+    ],
+    "summary": "light-weight anti-submarine torpedo",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/mark_46.webp",
+      "silhouetteId": "equip_torpedo",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "United States Navy, Mass Communication Specialist John L. Beeman",
+        "sourceTitle": "MK46 torpedo launch",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MK46_torpedo_launch.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "torpedo",
+      "specSummary": "舰载/潜射鱼雷",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:mark_48_torpedo",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "Mk 48型鱼雷",
+    "nameEn": "Mark 48 torpedo",
+    "subtitle": "舰载/潜射鱼雷 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1978,
+    "yearEnd": null,
+    "radar": [
+      98,
+      62,
+      63,
+      85,
+      93,
+      71
+    ],
+    "traitIds": [
+      "trait:night_torpedo",
+      "trait:wolfpack_hunt"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1978,
+        "title": "1978年 制式列装",
+        "quote": "美國研發之重型魚雷",
+        "weight": 1
+      }
+    ],
+    "summary": "美國研發之重型魚雷",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/mark_48_torpedo.webp",
+      "silhouetteId": "equip_torpedo",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "United States Navy",
+        "sourceTitle": "Mk 48 torpedo maintenance 1982",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mk_48_torpedo_maintenance_1982.JPEG"
+      }
+    },
+    "detail": {
+      "equipType": "torpedo",
+      "specSummary": "舰载/潜射鱼雷",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:mark_54_lightweight_torpedo",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "Mk-54魚雷",
+    "nameEn": "Mark 54 Lightweight Torpedo",
+    "subtitle": "舰载/潜射鱼雷 · 美国",
+    "era": "modern",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 2004,
+    "yearEnd": null,
+    "radar": [
+      98,
+      62,
+      69,
+      73,
+      84,
+      68
+    ],
+    "traitIds": [
+      "trait:night_torpedo",
+      "trait:wolfpack_hunt"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 2004,
+        "title": "2004年 制式列装",
+        "quote": "torpedo",
+        "weight": 1
+      }
+    ],
+    "summary": "torpedo",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/mark_54_lightweight_torpedo.webp",
+      "silhouetteId": "equip_torpedo",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "U.S. Navy photo by Mass Communication Specialist Seaman Cory Rose",
+        "sourceTitle": "WTUS PostWWII mk54 pic",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:WTUS_PostWWII_mk54_pic.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "torpedo",
+      "specSummary": "舰载/潜射鱼雷",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:mcdonnell_douglas_a_12_avenger_ii",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "A-12復仇者II式攻擊機",
+    "nameEn": "McDonnell Douglas A-12 Avenger II",
+    "subtitle": "航母舰载战机 · 美国海军",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1942,
+    "yearEnd": null,
+    "radar": [
+      92,
+      90,
+      71,
+      79,
+      96,
+      72
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "title": "1942年 制式列装",
+        "quote": "proposed attack aircraft family by McDonnell Douglas and General Dynamics",
+        "weight": 1
+      }
+    ],
+    "summary": "proposed attack aircraft family by McDonnell Douglas and General Dynamics",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/mcdonnell_douglas_a_12_avenger_ii.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "U.S. Navy",
+        "sourceTitle": "A-12 Avenger Concept",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A-12_Avenger_Concept.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:mcdonnell_douglas_t_45_goshawk",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "T-45蒼鷹教練機",
+    "nameEn": "McDonnell Douglas T-45 Goshawk",
+    "subtitle": "航母舰载战机 · 美国海军",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1988,
+    "yearEnd": null,
+    "radar": [
+      79,
+      92,
+      83,
+      82,
+      84,
+      69
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1988,
+        "title": "1988年 制式列装",
+        "quote": "military trainer aircraft family by McDonnell Douglas",
+        "weight": 1
+      }
+    ],
+    "summary": "military trainer aircraft family by McDonnell Douglas",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/mcdonnell_douglas_t_45_goshawk.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Lt. j.g. John A. Ivancic",
+        "sourceTitle": "USN T-45A Goshawk Trainer",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USN_T-45A_Goshawk_Trainer.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:nakajima_a1n",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "三式舰上战斗机",
+    "nameEn": "Nakajima A1N",
+    "subtitle": "航母舰载战机 · 日本海军",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 2,
+    "yearStart": 1929,
+    "yearEnd": null,
+    "radar": [
+      92,
+      83,
+      80,
+      71,
+      97,
+      67
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:jp"
+    ],
+    "snapshots": [
+      {
+        "year": 1929,
+        "title": "1929年 制式列装",
+        "quote": "1927 carrier-based fighter aircraft series",
+        "weight": 1
+      }
+    ],
+    "summary": "1927 carrier-based fighter aircraft series",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/nakajima_a1n.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Nakajima A1N",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nakajima_A1N.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:naval_strike_missile",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "NSM反艦飛彈",
+    "nameEn": "Naval Strike Missile",
+    "subtitle": "反舰导弹系统 · 挪威",
+    "era": "modern",
+    "faction": "nordic",
+    "rarity": 2,
+    "yearStart": 2012,
+    "yearEnd": null,
+    "radar": [
+      96,
+      91,
+      86,
+      86,
+      89,
+      73
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:nordic"
+    ],
+    "snapshots": [
+      {
+        "year": 2012,
+        "title": "2012年 制式列装",
+        "quote": "Norwegian anti-ship and land-attack missile",
+        "weight": 1
+      }
+    ],
+    "summary": "Norwegian anti-ship and land-attack missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/naval_strike_missile.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Pibwl",
+        "sourceTitle": "NSM PICT0001",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:NSM_PICT0001.JPG"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "挪威主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:north_american_t_2_buckeye",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "T-2七叶树教练机",
+    "nameEn": "North American T-2 Buckeye",
+    "subtitle": "航母舰载战机 · 美国",
+    "era": "modern",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 2008,
+    "yearEnd": null,
+    "radar": [
+      92,
+      89,
+      74,
+      72,
+      88,
+      71
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 2008,
+        "title": "2008年 制式列装",
+        "quote": "1958 military trainer aircraft family by North American Aviation",
+        "weight": 1
+      }
+    ],
+    "summary": "1958 military trainer aircraft family by North American Aviation",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/north_american_t_2_buckeye.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "United States Navy, Photographer’s Mate 2nd Class Daniel J. McLain",
+        "sourceTitle": "T-2C Buckeye Pax River",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:T-2C_Buckeye_Pax_River.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:otomat",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "奧托馬反艦飛彈",
+    "nameEn": "Otomat",
+    "subtitle": "反舰导弹系统 · 意大利",
+    "era": "cold_war",
+    "faction": "it",
+    "rarity": 2,
+    "yearStart": 1977,
+    "yearEnd": null,
+    "radar": [
+      99,
+      97,
+      92,
+      80,
+      99,
+      70
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:it"
+    ],
+    "snapshots": [
+      {
+        "year": 1977,
+        "title": "1977年 制式列装",
+        "quote": "anti-ship missile",
+        "weight": 1
+      }
+    ],
+    "summary": "anti-ship missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/otomat.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "US Navy",
+        "sourceTitle": "DN-ST-84-03922",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:DN-ST-84-03922.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "意大利主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:p_500_bazalt",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "P-500导弹",
+    "nameEn": "P-500 Bazalt",
+    "subtitle": "反舰导弹系统 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 2,
+    "yearStart": 1975,
+    "yearEnd": null,
+    "radar": [
+      95,
+      99,
+      87,
+      80,
+      99,
+      71
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1975,
+        "title": "1975年 制式列装",
+        "quote": "Russia ship-launched cruise missile",
+        "weight": 1
+      }
+    ],
+    "summary": "Russia ship-launched cruise missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/p_500_bazalt.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Hellmaster ru",
+        "sourceTitle": "P-500 Bazalt in Vladivostok Fortress Museum",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:P-500_Bazalt_in_Vladivostok_Fortress_Museum.JPG"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:qf_3_pounder_hotchkiss",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "47毫米海军炮",
+    "nameEn": "QF 3 pounder Hotchkiss",
+    "subtitle": "海军舰炮火炮 · 法国",
+    "era": "ironclad",
+    "faction": "fr",
+    "rarity": 2,
+    "yearStart": 1886,
+    "yearEnd": null,
+    "radar": [
+      86,
+      78,
+      80,
+      86,
+      87,
+      66
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:ironclad",
+      "faction:fr"
+    ],
+    "snapshots": [
+      {
+        "year": 1886,
+        "title": "1886年 制式列装",
+        "quote": "1886 French naval artillery",
+        "weight": 1
+      }
+    ],
+    "summary": "1886 French naval artillery",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/qf_3_pounder_hotchkiss.webp",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Photographer unknown. Royal Navy.",
+        "sourceTitle": "QF3pdrHotchkissRN1915",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:QF3pdrHotchkissRN1915.jpeg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "海军舰炮火炮",
+      "notableCarriers": [
+        "法国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:r_13",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "R-13彈道飛彈",
+    "nameEn": "R-13",
+    "subtitle": "潜射战略弹道导弹 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 2,
+    "yearStart": 1961,
+    "yearEnd": null,
+    "radar": [
+      96,
+      91,
+      89,
+      82,
+      89,
+      67
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1961,
+        "title": "1961年 制式列装",
+        "quote": "submarine-launched ballistic missile",
+        "weight": 1
+      }
+    ],
+    "summary": "submarine-launched ballistic missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/r_13.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Памятный_знак_«Ракета»_в_честь_25-летия_Североморска.jpg : Insider derivative work: Leonidl ( talk )",
+        "sourceTitle": "Severomorsk R-13 monument",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Severomorsk_R-13_monument.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "潜射战略弹道导弹",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:r_21",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "R-21",
+    "nameEn": "R-21",
+    "subtitle": "潜射战略弹道导弹 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 2,
+    "yearStart": 1963,
+    "yearEnd": null,
+    "radar": [
+      89,
+      91,
+      90,
+      83,
+      99,
+      66
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1963,
+        "title": "1963年 制式列装",
+        "quote": "submarine-launched ballistic missile",
+        "weight": 1
+      }
+    ],
+    "summary": "submarine-launched ballistic missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/r_21.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Johnny Rotten",
+        "sourceTitle": "P-21 (SS-N-5 «Serb»)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:P-21_(SS-N-5_%C2%ABSerb%C2%BB).jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "潜射战略弹道导弹",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:r_39_rif",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "R-39 Rif",
+    "nameEn": "R-39 Rif",
+    "subtitle": "潜射战略弹道导弹 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 2,
+    "yearStart": 1983,
+    "yearEnd": null,
+    "radar": [
+      94,
+      92,
+      90,
+      77,
+      96,
+      71
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1983,
+        "title": "1983年 制式列装",
+        "quote": "submarine-launched ballistic missile",
+        "weight": 1
+      }
+    ],
+    "summary": "submarine-launched ballistic missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/r_39_rif.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Савин Игорь Игоревич",
+        "sourceTitle": "Rsm52",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rsm52.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "潜射战略弹道导弹",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:rbs_15",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "RBS-15导弹",
+    "nameEn": "RBS-15",
+    "subtitle": "反舰导弹系统 · 瑞典",
+    "era": "cold_war",
+    "faction": "nordic",
+    "rarity": 2,
+    "yearStart": 1985,
+    "yearEnd": null,
+    "radar": [
+      97,
+      91,
+      83,
+      83,
+      99,
+      72
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:nordic"
+    ],
+    "snapshots": [
+      {
+        "year": 1985,
+        "title": "1985年 制式列装",
+        "quote": "Swedish anti-ship missile",
+        "weight": 1
+      }
+    ],
+    "summary": "Swedish anti-ship missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/rbs_15.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Boerjelundin",
+        "sourceTitle": "Rb15",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rb15.JPG"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "瑞典主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:republic_rc_3_seabee",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "RC-3水陸兩用機",
+    "nameEn": "Republic RC-3 Seabee",
+    "subtitle": "海军水上飞机/侦察艇 · 美国海军",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1946,
+    "yearEnd": null,
+    "radar": [
+      94,
+      84,
+      77,
+      84,
+      93,
+      67
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1946,
+        "title": "1946年 制式列装",
+        "quote": "Civilian amphibious aircraft",
+        "weight": 1
+      }
+    ],
+    "summary": "Civilian amphibious aircraft",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/republic_rc_3_seabee.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Ahunt at English Wikipedia",
+        "sourceTitle": "RepublicSeabee01",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:RepublicSeabee01.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:short_empire",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "肖特S23帝國",
+    "nameEn": "Short Empire",
+    "subtitle": "海军水上飞机/侦察艇 · 英国海军",
+    "era": "ww2",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1936,
+    "yearEnd": null,
+    "radar": [
+      79,
+      87,
+      75,
+      76,
+      96,
+      69
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1936,
+        "title": "1936年 制式列装",
+        "quote": "flying boat",
+        "weight": 1
+      }
+    ],
+    "summary": "flying boat",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/short_empire.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Contributor(s): Queensland Newspapers Pty Ltd",
+        "sourceTitle": "StateLibQld 1 190231 Seaplane S.23, Coriolanus, moored at Pinkenba on the Brisbane River, 1939",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:StateLibQld_1_190231_Seaplane_S.23,_Coriolanus,_moored_at_Pinkenba_on_the_Brisbane_River,_1939.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:sikorsky_s_38",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "西科斯基 S-38",
+    "nameEn": "Sikorsky S-38",
+    "subtitle": "海军水上飞机/侦察艇 · 美国",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1928,
+    "yearEnd": null,
+    "radar": [
+      92,
+      88,
+      75,
+      72,
+      85,
+      66
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1928,
+        "title": "1928年 制式列装",
+        "quote": "1938 flying boat family by Sikorsky",
+        "weight": 1
+      }
+    ],
+    "summary": "1938 flying boat family by Sikorsky",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/sikorsky_s_38.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY",
+        "author": "Linmhall at English Wikipedia",
+        "sourceTitle": "Sikorsky S-38",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sikorsky_S-38.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:sikorsky_s_43",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "西科斯基 S-43",
+    "nameEn": "Sikorsky S-43",
+    "subtitle": "海军水上飞机/侦察艇 · 美国",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1942,
+    "yearEnd": null,
+    "radar": [
+      92,
+      83,
+      70,
+      72,
+      90,
+      66
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "title": "1942年 制式列装",
+        "quote": "1935 airliner flying boat family by Sikorsky",
+        "weight": 1
+      }
+    ],
+    "summary": "1935 airliner flying boat family by Sikorsky",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/sikorsky_s_43.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "USN",
+        "sourceTitle": "Sikorsky JRS-1 USN in flight",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sikorsky_JRS-1_USN_in_flight.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "海军水上飞机/侦察艇",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:supermarine_scimitar",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "彎刀戰鬥機",
+    "nameEn": "Supermarine Scimitar",
+    "subtitle": "航母舰载战机 · 英国海军",
+    "era": "cold_war",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1956,
+    "yearEnd": null,
+    "radar": [
+      86,
+      96,
+      79,
+      86,
+      94,
+      71
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1956,
+        "title": "1956年 制式列装",
+        "quote": "1956 fighter-bomber aircraft family by Supermarine",
+        "weight": 1
+      }
+    ],
+    "summary": "1956 fighter-bomber aircraft family by Supermarine",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/supermarine_scimitar.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "TSRL",
+        "sourceTitle": "Scimitars 62",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scimitars_62.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:ugm_133_trident_ii",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "三叉戟II型弹道导弹",
+    "nameEn": "UGM-133 Trident II",
+    "subtitle": "潜射战略弹道导弹 · 美国",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1990,
+    "yearEnd": null,
+    "radar": [
+      99,
+      99,
+      81,
+      79,
+      96,
+      69
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1990,
+        "title": "1990年 制式列装",
+        "quote": "submarine-launched ballistic missile, built by Lockheed Martin Space System",
+        "weight": 1
+      }
+    ],
+    "summary": "submarine-launched ballistic missile, built by Lockheed Martin Space System",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/ugm_133_trident_ii.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Trident II missile image",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trident_II_missile_image.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "潜射战略弹道导弹",
+      "notableCarriers": [
+        "美国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:westland_wyvern",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "韦斯特兰 飞龙",
+    "nameEn": "Westland Wyvern",
+    "subtitle": "航母舰载战机 · 英国海军",
+    "era": "cold_war",
+    "faction": "uk",
+    "rarity": 2,
+    "yearStart": 1946,
+    "yearEnd": null,
+    "radar": [
+      89,
+      81,
+      70,
+      72,
+      85,
+      68
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1946,
+        "title": "1946年 制式列装",
+        "quote": "British military aircraft",
+        "weight": 1
+      }
+    ],
+    "summary": "British military aircraft",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/westland_wyvern.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Public Archive Contributor",
+        "sourceTitle": "Westland Wyvern S Mk.4",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Westland_Wyvern_S_Mk.4.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "多国海军主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:wurzburg_radar",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "维尔茨堡雷达",
+    "nameEn": "Würzburg radar",
+    "subtitle": "舰载火控/搜索雷达 · 德国",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 2,
+    "yearStart": 1942,
+    "yearEnd": null,
+    "radar": [
+      53,
+      87,
+      94,
+      89,
+      99,
+      67
+    ],
+    "traitIds": [
+      "trait:radar_eye",
+      "trait:aegis_dome"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:de"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "title": "1942年 制式列装",
+        "quote": "primary ground-based gun laying radar for both the Luftwaffe and the Wehrmacht during Wo",
+        "weight": 1
+      }
+    ],
+    "summary": "primary ground-based gun laying radar for both the Luftwaffe and the Wehrmacht during World War II",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/wurzburg_radar.webp",
+      "silhouetteId": "equip_radar",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Alan Wilson from Stilton, Peterborough, Cambs, UK",
+        "sourceTitle": "Würzburg radar – Sola, Norway. 10-6-2017 (43360291355)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:W%C3%BCrzburg_radar_%E2%80%93_Sola,_Norway._10-6-2017_(43360291355).jpg"
+      }
+    },
+    "detail": {
+      "equipType": "sensor",
+      "specSummary": "舰载火控/搜索雷达",
+      "notableCarriers": [
+        "德国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:yak_36",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "Yak-36实验机",
+    "nameEn": "Yak-36",
+    "subtitle": "航母舰载战机 · 苏联",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 2,
+    "yearStart": 1963,
+    "yearEnd": null,
+    "radar": [
+      87,
+      84,
+      77,
+      84,
+      93,
+      72
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1963,
+        "title": "1963年 制式列装",
+        "quote": "1963 experimental VTOL aircraft by Yakovlev",
+        "weight": 1
+      }
+    ],
+    "summary": "1963 experimental VTOL aircraft by Yakovlev",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/yak_36.webp",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Kobel",
+        "sourceTitle": "Jak-36",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jak-36.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "航母舰载战机",
+      "notableCarriers": [
+        "苏联主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:yj_83",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "鹰击-83反舰导弹",
+    "nameEn": "YJ-83",
+    "subtitle": "反舰导弹系统 · 中国",
+    "era": "modern",
+    "faction": "cn",
+    "rarity": 2,
+    "yearStart": 1998,
+    "yearEnd": null,
+    "radar": [
+      99,
+      99,
+      92,
+      76,
+      89,
+      67
+    ],
+    "traitIds": [
+      "trait:missile_era",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:cn"
+    ],
+    "snapshots": [
+      {
+        "year": 1998,
+        "title": "1998年 制式列装",
+        "quote": "Chinese anti-ship cruise missile",
+        "weight": 1
+      }
+    ],
+    "summary": "Chinese anti-ship cruise missile",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/yj_83.webp",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Tyg728",
+        "sourceTitle": "YJ-83J Missile 20170902",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:YJ-83J_Missile_20170902.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "反舰导弹系统",
+      "notableCarriers": [
+        "中国主力舰队"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:5_1_twin_100_mm_naval_artillery",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "СМ-5-1 twin 100 mm naval artillery",
+    "nameEn": "СМ-5-1 twin 100 mm naval artillery",
+    "subtitle": "苏联海军 · 海战装备档案",
+    "era": "ww2",
+    "faction": "ru",
+    "rarity": 0,
+    "yearStart": 1938,
+    "yearEnd": null,
+    "radar": [
+      93,
+      82,
+      71,
+      84,
+      73,
+      52
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1938,
+        "title": "列装服役记录",
+        "quote": "СМ-5-1 twin 100 mm naval artillery（СМ-5-1 twin 100 mm naval artillery），海战史档案收录词条。",
+        "weight": 1
+      }
+    ],
+    "summary": "СМ-5-1 twin 100 mm naval artillery（СМ-5-1 twin 100 mm naval artillery），海战史档案收录词条。",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/5_1_twin_100_mm_naval_artillery.webp",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Николай Путин",
+        "sourceTitle": "Cruiser MikhailKutuzov9",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cruiser_MikhailKutuzov9.JPG"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "naval artillery",
+      "notableCarriers": [
+        "世界海军主力舰艇"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:mdt_naval_mine",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "MDT naval mine",
+    "nameEn": "MDT naval mine",
+    "subtitle": "苏俄 · 海战装备档案",
+    "era": "ww2",
+    "faction": "ru",
+    "rarity": 0,
+    "yearStart": 1938,
+    "yearEnd": null,
+    "radar": [
+      81,
+      64,
+      67,
+      80,
+      89,
+      51
+    ],
+    "traitIds": [
+      "trait:night_torpedo",
+      "trait:wolfpack_hunt"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1938,
+        "title": "列装服役记录",
+        "quote": "soviet naval mine",
+        "weight": 1
+      }
+    ],
+    "summary": "soviet naval mine",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/mdt_naval_mine.webp",
+      "silhouetteId": "equip_torpedo",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Anastasiya Lvova",
+        "sourceTitle": "Экспонаты рядом с музеем Маринеско СПб 07",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B0%D1%82%D1%8B_%D1%80%D1%8F%D0%B4%D0%BE%D0%BC_%D1%81_%D0%BC%D1%83%D0%B7%D0%B5%D0%B5%D0%BC_%D0%9C%D0%B0%D1%80%D0%B8%D0%BD%D0%B5%D1%81%D0%BA%D0%BE_%D0%A1%D0%9F%D0%B1_07.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "torpedo",
+      "specSummary": "torpedo",
+      "notableCarriers": [
+        "苏俄主力舰艇"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:set_40",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "SET-40",
+    "nameEn": "SET-40",
+    "subtitle": "苏俄 · 海战装备档案",
+    "era": "ww2",
+    "faction": "ru",
+    "rarity": 0,
+    "yearStart": 1938,
+    "yearEnd": null,
+    "radar": [
+      88,
+      68,
+      74,
+      74,
+      75,
+      53
+    ],
+    "traitIds": [
+      "trait:night_torpedo",
+      "trait:wolfpack_hunt"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1938,
+        "title": "列装服役记录",
+        "quote": "soviet anti-submarine torpedo",
+        "weight": 1
+      }
+    ],
+    "summary": "soviet anti-submarine torpedo",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/set_40.webp",
+      "silhouetteId": "equip_torpedo",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Anastasiya Lvova",
+        "sourceTitle": "SET-40 torpedo in Museum of World ocean",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SET-40_torpedo_in_Museum_of_World_ocean.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "torpedo",
+      "specSummary": "torpedo",
+      "notableCarriers": [
+        "苏俄主力舰艇"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:sm_24_zif",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "SM-24-ZIF",
+    "nameEn": "SM-24-ZIF",
+    "subtitle": "苏联海军 · 海战装备档案",
+    "era": "cold_war",
+    "faction": "ru",
+    "rarity": 0,
+    "yearStart": 1955,
+    "yearEnd": null,
+    "radar": [
+      89,
+      71,
+      78,
+      84,
+      73,
+      53
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1955,
+        "title": "列装服役记录",
+        "quote": "57-mm twin anti-aircraft gun",
+        "weight": 1
+      }
+    ],
+    "summary": "57-mm twin anti-aircraft gun",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/sm_24_zif.webp",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "AlixSaz",
+        "sourceTitle": "Военная горка Military Hill IMG 4956",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B3%D0%BE%D1%80%D0%BA%D0%B0_Military_Hill_IMG_4956.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "naval artillery",
+      "notableCarriers": [
+        "世界海军主力舰艇"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:zif_75",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "ZIF-75",
+    "nameEn": "ZIF-75",
+    "subtitle": "苏联海军 · 海战装备档案",
+    "era": "ww2",
+    "faction": "ru",
+    "rarity": 0,
+    "yearStart": 1938,
+    "yearEnd": null,
+    "radar": [
+      91,
+      73,
+      75,
+      77,
+      83,
+      53
+    ],
+    "traitIds": [
+      "trait:all_big_gun",
+      "trait:broadside_volley"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:ru"
+    ],
+    "snapshots": [
+      {
+        "year": 1938,
+        "title": "列装服役记录",
+        "quote": "ZIF-75（ZIF-75），海战史档案收录词条。",
+        "weight": 1
+      }
+    ],
+    "summary": "ZIF-75（ZIF-75），海战史档案收录词条。",
+    "media": {
+      "origin": "historical_photo",
+      "imagePath": "assets/cards/history/equip/zif_75.webp",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#3b82f6",
+      "credit": {
+        "license": "PD",
+        "author": "Photographer's Name: PH2 D. Beech",
+        "sourceTitle": "ZiF-75 on large anti-submarine ship «Gremyashchiy», 1983 (1)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ZiF-75_on_large_anti-submarine_ship_%C2%ABGremyashchiy%C2%BB,_1983_(1).jpg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "naval artillery",
+      "notableCarriers": [
+        "世界海军主力舰艇"
+      ]
+    }
+  }
+]

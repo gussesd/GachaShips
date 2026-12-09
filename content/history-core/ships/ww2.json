@@ -1,0 +1,636 @@
+[
+  {
+    "id": "hist:ship:yamato",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "大和号",
+    "nameEn": "Yamato",
+    "subtitle": "460毫米巨炮的钢铁孤魂",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 4,
+    "yearStart": 1940,
+    "yearEnd": 1945,
+    "radar": [
+      100,
+      96,
+      62,
+      22,
+      54,
+      100
+    ],
+    "traitIds": [
+      "trait:giant_cannon_peak",
+      "trait:all_big_gun"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:jp",
+      "gun:460mm"
+    ],
+    "linkedCardId": "wows:ship:yamato",
+    "snapshots": [
+      {
+        "year": 1941,
+        "month": 10,
+        "title": "宿毛湾海试全速破浪",
+        "quote": "球鼻艏切开碧海，九门460毫米巨炮在绝密之中指向太平洋。",
+        "weight": 1
+      },
+      {
+        "year": 1945,
+        "month": 4,
+        "title": "坊之岬海战孤身冲锋",
+        "quote": "在数百架美军舰载机的轮番鱼雷与炸弹围攻下，大舰巨炮的时代随她的倾覆一同终结。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "人类历史上排水量最大、主炮口径最大（460mm）、装甲最厚重的战列舰，生于航母接管大洋的年代，1945年沉没于菊水特攻。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_bb_yamato",
+      "accentColor": "#ef4444",
+      "imagePath": "assets/cards/history/ship/yamato.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Hasuya Hirohata",
+        "sourceTitle": "Japanese battleship Yamato running trials off Bungo Strait, 20 October 1941",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Japanese_battleship_Yamato_running_trials_off_Bungo_Strait,_20_October_1941.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "超级战列舰",
+      "shipClassName": "大和级一番舰",
+      "displacementTons": 72809,
+      "speedKnots": 27.5,
+      "mainArmament": "460mm 三联装主炮 × 3",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "hist:ship:bismarck",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "俾斯麦号",
+    "nameEn": "Bismarck",
+    "subtitle": "莱茵演习的钢铁巨兽",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 3,
+    "yearStart": 1939,
+    "yearEnd": 1941,
+    "radar": [
+      90,
+      92,
+      76,
+      30,
+      62,
+      96
+    ],
+    "traitIds": [
+      "trait:fast_capital",
+      "trait:iron_belt"
+    ],
+    "synergyTags": [
+      "battle:denmark_strait",
+      "faction:de"
+    ],
+    "linkedCardId": "wows:ship:bismarck",
+    "snapshots": [
+      {
+        "year": 1941,
+        "month": 5,
+        "title": "丹麦海峡击沉胡德号",
+        "quote": "开火仅八分钟便引爆皇家海军的骄傲，却也在大西洋招致了整支英国本土舰队的追杀。",
+        "rarityShift": 1,
+        "weight": 1
+      },
+      {
+        "year": 1941,
+        "month": 5,
+        "title": "方向舵卡死的最后清晨",
+        "quote": "一发剑鱼鱼雷卡死在12度舵角，让五万吨巨舰只能在原地打转迎战围攻。",
+        "weight": 1
+      }
+    ],
+    "summary": "二战德国海军旗舰级战列舰，1941年突入大西洋并在丹麦海峡击沉胡德号，随后遭剑鱼鱼雷击伤舵机并被英舰围歼。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_bb_ww2",
+      "accentColor": "#64748b",
+      "imagePath": "assets/cards/history/ship/bismarck.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Schlachtschiff Bismarck",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_193-04-1-26,_Schlachtschiff_Bismarck.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "高速战列舰",
+      "shipClassName": "俾斯麦级首舰",
+      "displacementTons": 50300,
+      "speedKnots": 30,
+      "mainArmament": "380mm 双联装主炮 × 4",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "hist:ship:tirpitz",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "提尔皮茨号",
+    "nameEn": "Tirpitz",
+    "subtitle": "盘踞峡湾的北方孤狼",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 2,
+    "yearStart": 1939,
+    "yearEnd": 1944,
+    "radar": [
+      90,
+      92,
+      74,
+      34,
+      58,
+      86
+    ],
+    "traitIds": [
+      "trait:fast_capital",
+      "trait:iron_belt"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:de"
+    ],
+    "linkedCardId": "wows:ship:tirpitz",
+    "snapshots": [
+      {
+        "year": 1942,
+        "month": 7,
+        "title": "存在舰队的无声威慑",
+        "quote": "哪怕她只是停泊在挪威峡湾不出港，也足以牵制盟军多艘主力舰与整条北极航线。",
+        "weight": 1
+      }
+    ],
+    "summary": "俾斯麦级二号舰，整个战争期间凭借“存在舰队”战略长期停驻挪威峡湾牵制盟军重兵，最终被英国兰开斯特高脚柜炸弹击沉。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_bb_ww2",
+      "accentColor": "#64748b",
+      "imagePath": "assets/cards/history/ship/tirpitz.webp",
+      "credit": {
+        "license": "PD",
+        "author": "File:Tirpitz-2.jpg : here derivative work: Georgfotoart",
+        "sourceTitle": "Tirpitz-2 b",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tirpitz-2_b.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "高速战列舰",
+      "shipClassName": "俾斯麦级二号舰",
+      "displacementTons": 52600,
+      "speedKnots": 30.8,
+      "mainArmament": "380mm 双联装主炮 × 4 + 533mm 鱼雷",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "hist:ship:missouri",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "密苏里号",
+    "nameEn": "USS Missouri (BB-63)",
+    "subtitle": "东京湾受降的战后终章",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 4,
+    "yearStart": 1944,
+    "yearEnd": 1992,
+    "radar": [
+      92,
+      88,
+      86,
+      30,
+      88,
+      98
+    ],
+    "traitIds": [
+      "trait:fast_capital",
+      "trait:decisive_turning",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1945,
+        "month": 9,
+        "title": "东京湾甲板受降仪式",
+        "quote": "二号主炮炮塔旁的降伏文书签字桌前，第二次世界大战正式落下帷幕。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "衣阿华级三号战列舰，在1945年9月2日作为同盟国受降舰在东京湾见证日本无条件投降，1991年海湾战争仍发射战斧导弹参战。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_bb_ww2",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/ship/missouri.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Public Archive Contributor",
+        "sourceTitle": "Missouri post refit",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Missouri_post_refit.JPG"
+      }
+    },
+    "detail": {
+      "shipType": "高速战列舰",
+      "shipClassName": "衣阿华级三号舰",
+      "displacementTons": 58000,
+      "speedKnots": 33,
+      "mainArmament": "406mm L/50 三联装主炮 × 3",
+      "fate": "museum"
+    },
+    "linkedCardId": "wows:ship:missouri"
+  },
+  {
+    "id": "hist:ship:iowa",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "衣阿华号",
+    "nameEn": "USS Iowa (BB-61)",
+    "subtitle": "33节极速穿行巴拿马的巨舰",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1942,
+    "yearEnd": 1990,
+    "radar": [
+      92,
+      86,
+      88,
+      30,
+      86,
+      90
+    ],
+    "traitIds": [
+      "trait:fast_capital",
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "linkedCardId": "wows:ship:iowa",
+    "snapshots": [
+      {
+        "year": 1943,
+        "month": 11,
+        "title": "护送总统横渡大西洋",
+        "quote": "既有接近巡洋舰的33节航速，又刚好能挤进33米宽的巴拿马运河船闸。",
+        "weight": 1
+      }
+    ],
+    "summary": "美国衣阿华级高速战列舰首舰，将高航速、雷达火控与406mm/50倍径主炮完美融合，曾一路服役至冷战末期。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_bb_ww2",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/ship/iowa.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Department of Defense",
+        "sourceTitle": "USS Iowa firing main gun",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Iowa_firing_main_gun.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "高速战列舰",
+      "shipClassName": "衣阿华级首舰",
+      "displacementTons": 57540,
+      "speedKnots": 33,
+      "mainArmament": "406mm L/50 三联装主炮 × 3",
+      "fate": "museum"
+    }
+  },
+  {
+    "id": "hist:ship:enterprise_cv6",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "企业号 (CV-6)",
+    "nameEn": "USS Enterprise (CV-6)",
+    "subtitle": "大E · 太平洋最传奇的航母",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 4,
+    "yearStart": 1936,
+    "yearEnd": 1947,
+    "radar": [
+      86,
+      68,
+      86,
+      46,
+      98,
+      100
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:lucky_e"
+    ],
+    "synergyTags": [
+      "battle:midway",
+      "faction:us"
+    ],
+    "linkedCardId": "wows:ship:enterprise",
+    "snapshots": [
+      {
+        "year": 1942,
+        "month": 6,
+        "title": "中途岛俯冲轰炸机出击",
+        "quote": "第6俯冲轰炸机中队从云隙俯冲而下，几分钟内将赤城与加贺化作海面火炬。",
+        "rarityShift": 1,
+        "weight": 1
+      },
+      {
+        "year": 1942,
+        "month": 11,
+        "title": "企业号 vs 日本帝国",
+        "quote": "姊妹舰悉数沉没或重伤，飞行甲板刷上那句名言：Enterprise vs Japan。",
+        "weight": 1
+      }
+    ],
+    "summary": "约克城级二号航母，二战获得最多（20枚）战斗之星的美军舰船，参加中途岛、瓜岛、莱特湾等几乎全部太平洋重大战役。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_cv_ww2",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/ship/enterprise_cv6.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Public Archive Contributor",
+        "sourceTitle": "USS Enterprise (CV-6) in Puget Sound, September 1945",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Enterprise_(CV-6)_in_Puget_Sound,_September_1945.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "舰队航空母舰",
+      "shipClassName": "约克城级二号舰",
+      "displacementTons": 25500,
+      "speedKnots": 32.5,
+      "mainArmament": "80–90架舰载机联队",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "hist:ship:warspite",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "厌战号",
+    "nameEn": "HMS Warspite (03)",
+    "subtitle": "老女士 · 跨越两战的常胜战舰",
+    "era": "ww2",
+    "faction": "uk",
+    "rarity": 3,
+    "yearStart": 1913,
+    "yearEnd": 1947,
+    "radar": [
+      86,
+      84,
+      72,
+      34,
+      76,
+      96
+    ],
+    "traitIds": [
+      "trait:lucky_ship",
+      "trait:all_big_gun"
+    ],
+    "synergyTags": [
+      "battle:jutland",
+      "faction:uk"
+    ],
+    "linkedCardId": "wows:ship:warspite",
+    "snapshots": [
+      {
+        "year": 1940,
+        "month": 7,
+        "title": "卡拉布里亚创最远命中纪录",
+        "quote": "在24,000米外精确命中移动中的朱利奥·凯撒号，创造了战列舰炮战史最远命中纪录之一。",
+        "rarityShift": 1,
+        "weight": 1
+      },
+      {
+        "year": 1947,
+        "month": 4,
+        "title": "拒绝被拆解而搁浅普鲁士湾",
+        "quote": "连拖缆都被她挣断——老女士用自己的方式告别大海，不愿走进拆船厂。",
+        "weight": 1
+      }
+    ],
+    "summary": "英国皇家海军传奇战列舰，从日德兰、纳尔维克、马塔潘角一路激战至诺曼底登陆，是皇家海军历史上荣获战功荣誉最多的战舰。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_bb_ww2",
+      "accentColor": "#3b82f6",
+      "imagePath": "assets/cards/history/ship/warspite.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Oulds, D C (Lt) Royal Navy official photographer",
+        "sourceTitle": "HMS Warspite, Indian Ocean 1942",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HMS_Warspite,_Indian_Ocean_1942.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "超级战列舰",
+      "shipClassName": "伊丽莎白女王级二号舰",
+      "displacementTons": 36450,
+      "speedKnots": 24,
+      "mainArmament": "381mm 双联装主炮 × 4",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "hist:ship:yukikaze",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "雪风号",
+    "nameEn": "Yukikaze",
+    "subtitle": "吴港的奇迹祥瑞驱逐舰",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 2,
+    "yearStart": 1939,
+    "yearEnd": 1970,
+    "radar": [
+      66,
+      42,
+      92,
+      82,
+      54,
+      94
+    ],
+    "traitIds": [
+      "trait:lucky_ship",
+      "trait:night_torpedo"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:jp"
+    ],
+    "snapshots": [
+      {
+        "year": 1945,
+        "month": 4,
+        "title": "天一号作战奇迹无伤返航",
+        "quote": "伴随大和号赴死却几乎毫发无伤归来，十八艘同级阳炎型唯有她战后完整幸存。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "阳炎级驱逐舰八号舰，太平洋战争全程参与十余次惨烈海战而从未受重创，战后引渡中国更名“丹阳号”，被称为东亚驱逐舰史奇迹。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_dd_ww2",
+      "accentColor": "#ef4444",
+      "imagePath": "assets/cards/history/ship/yukikaze.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Shizuo Fukui",
+        "sourceTitle": "Yukikaze 2",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yukikaze_2.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "舰队驱逐舰",
+      "shipClassName": "阳炎级八号舰",
+      "displacementTons": 2490,
+      "speedKnots": 35,
+      "mainArmament": "127mm 双联装炮 × 3 + 610mm 四联装鱼雷 × 2",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "hist:ship:prinz_eugen",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "欧根亲王号",
+    "nameEn": "Prinz Eugen",
+    "subtitle": "三度幸存的不死重巡",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 2,
+    "yearStart": 1938,
+    "yearEnd": 1946,
+    "radar": [
+      74,
+      72,
+      82,
+      46,
+      68,
+      86
+    ],
+    "traitIds": [
+      "trait:lucky_ship",
+      "trait:fast_capital"
+    ],
+    "synergyTags": [
+      "battle:denmark_strait",
+      "faction:de"
+    ],
+    "linkedCardId": "wows:ship:prinz_eugen",
+    "snapshots": [
+      {
+        "year": 1941,
+        "month": 5,
+        "title": "丹麦海峡与俾斯麦并肩齐射",
+        "quote": "作为德国战后唯一完好幸存的大型水面战舰，她甚至撑过了比基尼环礁的第一轮核试验。",
+        "weight": 1
+      }
+    ],
+    "summary": "希佩尔海军上将级重巡洋舰三号舰，曾伴随俾斯麦出击丹麦海峡并参与“瑟布鲁斯”冲破英吉利海峡行动，战后于核试沉没。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_ca_ww2",
+      "accentColor": "#64748b",
+      "imagePath": "assets/cards/history/ship/prinz_eugen.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Australian armed forces",
+        "sourceTitle": "Cruiser Prinz Eugen underway in May 1945",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cruiser_Prinz_Eugen_underway_in_May_1945.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "重巡洋舰",
+      "shipClassName": "希佩尔海军上将级",
+      "displacementTons": 18700,
+      "speedKnots": 32,
+      "mainArmament": "203mm 双联装主炮 × 4",
+      "fate": "sunk"
+    }
+  },
+  {
+    "id": "hist:ship:u96",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "U-96 号潜艇",
+    "nameEn": "German Submarine U-96",
+    "subtitle": "微笑剑鱼 · 大西洋狼群",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 1,
+    "yearStart": 1940,
+    "yearEnd": 1945,
+    "radar": [
+      68,
+      36,
+      56,
+      94,
+      66,
+      86
+    ],
+    "traitIds": [
+      "trait:wolfpack_hunt",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:de"
+    ],
+    "snapshots": [
+      {
+        "year": 1941,
+        "month": 11,
+        "title": "深入直布罗陀海峡潜航",
+        "quote": "指挥塔绘着绿色微笑剑鱼，在深海声呐声与深水炸弹轰鸣中书写了《从海底出击》原型故事。",
+        "weight": 1
+      }
+    ],
+    "summary": "二战德国 VII-C 型远洋潜艇的著名代表，11次巡逻共击沉27艘盟军船只（18万余吨），也是经典电影《从海底出击》原型。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_sub_ww2",
+      "accentColor": "#64748b",
+      "imagePath": "assets/cards/history/ship/u96.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "File:U995 2004 1.jpg : Darkone derivative work: Georgfotoart",
+        "sourceTitle": "U995 2004 1 b",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:U995_2004_1_b.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "远洋常规潜艇",
+      "shipClassName": "VII-C 型潜艇",
+      "displacementTons": 871,
+      "speedKnots": 17.7,
+      "mainArmament": "533mm 鱼雷发射管 × 5 + 88mm 甲板炮",
+      "fate": "sunk"
+    }
+  }
+]

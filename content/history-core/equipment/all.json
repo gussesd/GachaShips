@@ -1,0 +1,779 @@
+[
+  {
+    "id": "hist:equip:greek_fire",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "希腊火",
+    "nameEn": "Greek Fire",
+    "subtitle": "遇水愈燃的拜占庭绝密喷火器",
+    "era": "ancient",
+    "faction": "med_ancient",
+    "rarity": 3,
+    "yearStart": 672,
+    "yearEnd": 1204,
+    "radar": [
+      86,
+      36,
+      48,
+      88,
+      92,
+      96
+    ],
+    "traitIds": [
+      "trait:greek_fire_secret",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "era:ancient",
+      "tech:fire"
+    ],
+    "snapshots": [
+      {
+        "year": 717,
+        "month": 9,
+        "title": "君士坦丁堡金角湾烈焰",
+        "quote": "青铜虹吸管喷出粘稠火舌落在海面上，阿拉伯舰队的木船在水中越浇越旺。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "东罗马帝国发明的液体纵火武器，通过加压青铜虹吸管喷射石脑油混合物，能在海面漂浮燃烧，屡次守护君士坦丁堡。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "equip_ancient_fire",
+      "accentColor": "#f59e0b",
+      "imagePath": "assets/cards/history/equip/greek_fire.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Greekfire-madridskylitzes1",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greekfire-madridskylitzes1.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "ancient_weapon",
+      "specSummary": "加压青铜虹吸喷射纵火液",
+      "notableCarriers": [
+        "拜占庭德罗蒙战船"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:bronze_ram",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "青铜撞角",
+    "nameEn": "Naval Bronze Ram",
+    "subtitle": "桨帆海战的致命水下铁拳",
+    "era": "ancient",
+    "faction": "med_ancient",
+    "rarity": 0,
+    "yearStart": -800,
+    "yearEnd": -30,
+    "radar": [
+      72,
+      12,
+      68,
+      94,
+      48,
+      86
+    ],
+    "traitIds": [
+      "trait:ramming_prow",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "battle:salamis",
+      "era:ancient"
+    ],
+    "snapshots": [
+      {
+        "year": -480,
+        "month": 9,
+        "title": "阿特拉斯海角撞击时刻",
+        "quote": "整个战船就是一枚重达数十吨的人力鱼雷，而撞角是它唯一锋利的矛尖。",
+        "weight": 1
+      }
+    ],
+    "summary": "铸造青铜制成的古典地中海战船水线撞击武器，重达半吨以上，专为撕裂敌方桨帆船龙骨与船壳水线而设计。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "equip_ancient_fire",
+      "accentColor": "#d4a853",
+      "imagePath": "assets/cards/history/equip/bronze_ram.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Hanay",
+        "sourceTitle": "Israeli National Maritime Museum- Naval ram-1",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Israeli_National_Maritime_Museum-_Naval_ram-1.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "ancient_weapon",
+      "specSummary": "重约 450–600 kg 整体铸造青铜水线撞角",
+      "notableCarriers": [
+        "雅典三列桨战船",
+        "迦太基五列桨战船"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:carronade",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "卡隆短炮",
+    "nameEn": "Carronade",
+    "subtitle": "近距粉碎木壳的粉碎机",
+    "era": "sail",
+    "faction": "uk",
+    "rarity": 0,
+    "yearStart": 1778,
+    "yearEnd": 1850,
+    "radar": [
+      84,
+      24,
+      52,
+      86,
+      62,
+      78
+    ],
+    "traitIds": [
+      "trait:broadside_volley",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:sail",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1782,
+        "month": 4,
+        "title": "圣徒海峡近距轰击",
+        "quote": "虽打不远，但在百码之内发射的68磅实心弹与葡萄弹能把橡木船舷撕成碎木片。",
+        "weight": 1
+      }
+    ],
+    "summary": "苏格兰卡隆铁厂研制的短身管大口径滑膛舰炮，重量轻、耗药少而近距离破坏力惊人，在风帆海战近战中大显身手。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#3b82f6",
+      "imagePath": "assets/cards/history/equip/carronade.webp",
+      "credit": {
+        "license": "CC-BY",
+        "author": "User Darkone on de.wikipedia",
+        "sourceTitle": "Karronade 140mm",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karronade_140mm.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "24/32/68磅短身管大口径滑膛舰炮",
+      "notableCarriers": [
+        "胜利号",
+        "宪法号"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:whitehead_torpedo",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "白头自航鱼雷",
+    "nameEn": "Whitehead Torpedo",
+    "subtitle": "让小艇也能击沉巨舰的发明",
+    "era": "ironclad",
+    "faction": "uk",
+    "rarity": 1,
+    "yearStart": 1866,
+    "yearEnd": 1918,
+    "radar": [
+      80,
+      44,
+      56,
+      74,
+      92,
+      92
+    ],
+    "traitIds": [
+      "trait:night_torpedo",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "era:ironclad",
+      "tech:torpedo"
+    ],
+    "snapshots": [
+      {
+        "year": 1877,
+        "month": 5,
+        "title": "俄土战争首次实战击沉军舰",
+        "quote": "压缩空气活塞驱动水下螺旋桨，开启了“驱逐舰与潜艇猎杀主力舰”的百年海战新篇。",
+        "weight": 1
+      }
+    ],
+    "summary": "罗伯特·怀特黑德研发的人类第一种实用自航式水下鱼雷，引入定深稳态装置与压缩空气推进，直接催生了驱逐舰兵种。",
+    "media": {
+      "origin": "historical_art",
+      "silhouetteId": "equip_torpedo",
+      "accentColor": "#06b6d4",
+      "imagePath": "assets/cards/history/equip/whitehead_torpedo.webp",
+      "credit": {
+        "license": "PD",
+        "author": "William Heysham Overend",
+        "sourceTitle": "Torpedo-boat No. 76, discharging a_Whitehead_torpedo_at_HMS_Hercules",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torpedo-boat_No._76,_discharging_a_Whitehead_torpedo_at_HMS_Hercules_-_ILN_1888.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "torpedo",
+      "specSummary": "压缩空气自航定深鱼雷（356mm–450mm）",
+      "notableCarriers": [
+        "早期鱼雷艇",
+        "无畏级及各型潜艇"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:type94_460",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "460mm 九四式舰炮",
+    "nameEn": "40cm/45 Type 94 Naval Gun",
+    "subtitle": "人类舰炮史最大口径实装",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 3,
+    "yearStart": 1940,
+    "yearEnd": 1945,
+    "radar": [
+      100,
+      94,
+      72,
+      74,
+      76,
+      98
+    ],
+    "traitIds": [
+      "trait:giant_cannon_peak"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:jp",
+      "gun:460mm"
+    ],
+    "snapshots": [
+      {
+        "year": 1941,
+        "month": 10,
+        "title": "42公里超视距试射",
+        "quote": "单发九一式穿甲弹重达1460公斤，连炮口冲击波都能吹飞甲板上的救生艇。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "为掩人耳目代号“40厘米炮”的460mm/45倍径海军巨炮，单座三联装炮塔重逾两千七百吨，最大射程42公里。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#ef4444",
+      "imagePath": "assets/cards/history/equip/type94_460.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Yamato_battleship_under_construction.jpg : Kure Naval Base derivative work: Matrek ( talk )",
+        "sourceTitle": "Yamato's main battery guns 18.1”L45 Type 94",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamato%27s_main_battery_guns_18.1%E2%80%9DL45_Type_94.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "460mm L/45 · 1460kg 穿甲弹 · 射程 42 km",
+      "notableCarriers": [
+        "大和号",
+        "武藏号"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:skc34_380",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "380mm SK C/34 舰炮",
+    "nameEn": "38 cm SK C/34 Naval Gun",
+    "subtitle": "丹麦海峡的高初速重锤",
+    "era": "ww2",
+    "faction": "de",
+    "rarity": 2,
+    "yearStart": 1939,
+    "yearEnd": 1945,
+    "radar": [
+      88,
+      82,
+      86,
+      84,
+      72,
+      88
+    ],
+    "traitIds": [
+      "trait:fast_capital",
+      "trait:all_big_gun"
+    ],
+    "synergyTags": [
+      "battle:denmark_strait",
+      "faction:de"
+    ],
+    "snapshots": [
+      {
+        "year": 1941,
+        "month": 5,
+        "title": "820米/秒高初速穿甲弹齐射",
+        "quote": "26秒装填周期与精准的德式光学测距配合，第五次齐射即跨中目标。",
+        "weight": 1
+      }
+    ],
+    "summary": "克虏伯研制的380mm/52倍径双联装舰炮，具备极高炮口初速与平直弹道，在近中距离拥有出色穿甲与射速表现。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#64748b",
+      "imagePath": "assets/cards/history/equip/skc34_380.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "Schlachtschiff Bismarck",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_193-05-2-07A,_Schlachtschiff_Bismarck.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "380mm L/52 · 800kg 穿甲弹 · 初速 820 m/s",
+      "notableCarriers": [
+        "俾斯麦号",
+        "提尔皮茨号"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:type93_torpedo",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "九三式氧气鱼雷",
+    "nameEn": "Type 93 Oxygen Torpedo",
+    "subtitle": "长矛 · 无航迹的夜海死神",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 2,
+    "yearStart": 1935,
+    "yearEnd": 1945,
+    "radar": [
+      94,
+      92,
+      68,
+      56,
+      86,
+      92
+    ],
+    "traitIds": [
+      "trait:night_torpedo"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:jp",
+      "tech:torpedo"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "month": 11,
+        "title": "塔萨法隆格夜战突袭",
+        "quote": "纯氧助燃几乎不在海面留下气泡尾迹，四万米外悄无声息撕开盟军巡洋舰船体。",
+        "weight": 1
+      }
+    ],
+    "summary": "二战日本海军研制的610毫米纯氧推进鱼雷，兼具49节高航速、40公里最大射程与近半吨装药，但纯氧罐极易殉爆。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "equip_torpedo",
+      "accentColor": "#ef4444",
+      "imagePath": "assets/cards/history/equip/type93_torpedo.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Anonymous Unknown author",
+        "sourceTitle": "Type93torpedo",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Type93torpedo.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "torpedo",
+      "specSummary": "610mm 纯氧鱼雷 · 490kg 弹头 · 射程 20–40 km",
+      "notableCarriers": [
+        "雪风号",
+        "岛风号",
+        "高雄级重巡"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:a6m_zero",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "零式舰上战斗机 (A6M)",
+    "nameEn": "Mitsubishi A6M Zero",
+    "subtitle": "大航程格斗王与太平洋初期霸主",
+    "era": "ww2",
+    "faction": "jp",
+    "rarity": 1,
+    "yearStart": 1940,
+    "yearEnd": 1945,
+    "radar": [
+      68,
+      86,
+      76,
+      78,
+      72,
+      92
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:jp"
+    ],
+    "snapshots": [
+      {
+        "year": 1941,
+        "month": 12,
+        "title": "珍珠港护航与格斗神话",
+        "quote": "以极致减重换来二千公里转场航程与惊人盘旋率，直到地狱猫与海盗登场。",
+        "weight": 1
+      }
+    ],
+    "summary": "堀越二郎设计的日本海军主力舰载战斗机，凭借轻量化获得卓越格斗性能与超远航程，但缺乏装甲与自封油箱。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#ef4444",
+      "imagePath": "assets/cards/history/equip/a6m_zero.webp",
+      "credit": {
+        "license": "PD",
+        "author": "IJN",
+        "sourceTitle": "A6M3 Model22 UI105 Nishizawa",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A6M3_Model22_UI105_Nishizawa.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "20mm 机炮 × 2 + 7.7mm 机枪 × 2 · 航程 3,100 km",
+      "notableCarriers": [
+        "赤城号",
+        "加贺号",
+        "翔鹤号"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:sbd_dauntless",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "SBD 无畏式俯冲轰炸机",
+    "nameEn": "Douglas SBD Dauntless",
+    "subtitle": "改变太平洋命运的俯冲之鹰",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 2,
+    "yearStart": 1940,
+    "yearEnd": 1944,
+    "radar": [
+      86,
+      68,
+      92,
+      86,
+      66,
+      94
+    ],
+    "traitIds": [
+      "trait:carrier_strike",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "battle:midway",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "month": 6,
+        "title": "中途岛七十度垂直俯冲",
+        "quote": "打开多孔减速板，投弹手在两千英尺高度松开1000磅航弹，正中正在换弹的日军航母飞行甲板。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "道格拉斯公司研制的美国海军舰载俯冲轰炸机，虽航速平平却极其坚固精准，在中途岛一战击沉四艘日军主力航母。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "equip_aircraft",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/equip/sbd_dauntless.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Tomás Del Coro",
+        "sourceTitle": "NX670AM Douglas SBD-5 Dauntless Bu No 28536 Planes of Fame Air Museum (centered)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:NX670AM_Douglas_SBD-5_Dauntless_Bu_No_28536_Planes_of_Fame_Air_Museum_(centered).jpg"
+      }
+    },
+    "detail": {
+      "equipType": "aircraft",
+      "specSummary": "1,000磅主炸弹 + 穿孔俯冲减速板",
+      "notableCarriers": [
+        "企业号 (CV-6)",
+        "约克城号 (CV-5)"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:sg_radar",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "SG 对海搜索雷达",
+    "nameEn": "SG Surface-Search Radar",
+    "subtitle": "夜战黑夜中的单向透明",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 1,
+    "yearStart": 1942,
+    "yearEnd": 1955,
+    "radar": [
+      40,
+      82,
+      92,
+      84,
+      90,
+      88
+    ],
+    "traitIds": [
+      "trait:radar_eye"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us",
+      "tech:radar"
+    ],
+    "snapshots": [
+      {
+        "year": 1944,
+        "month": 10,
+        "title": "苏里高海峡夜战雷达盲射",
+        "quote": "绿色PPI荧光屏清晰勾勒出海岸线与敌舰纵队，美军舰队在漆黑夜海实现首轮雷达跨射。",
+        "weight": 1
+      }
+    ],
+    "summary": "世界上最早列装舰艇的微波S波段（10厘米）对海搜索雷达，具备高分辨率PPI平面位置显示，扭转夜间海战态势。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "equip_radar",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/history/equip/sg_radar.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Unknown author Unknown author",
+        "sourceTitle": "SG Radar Console 1945",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SG_Radar_Console_1945.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "sensor",
+      "specSummary": "S波段 10cm 微波雷达 · 探测水面大型目标 > 35 km",
+      "notableCarriers": [
+        "衣阿华级",
+        "华盛顿号",
+        "弗莱彻级"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:exocet_missile",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "飞鱼反舰导弹",
+    "nameEn": "Exocet Anti-Ship Missile",
+    "subtitle": "贴海两米飞行的现代杀手",
+    "era": "cold_war",
+    "faction": "fr",
+    "rarity": 2,
+    "yearStart": 1975,
+    "yearEnd": null,
+    "radar": [
+      86,
+      82,
+      90,
+      80,
+      88,
+      92
+    ],
+    "traitIds": [
+      "trait:missile_era"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:fr",
+      "tech:missile"
+    ],
+    "snapshots": [
+      {
+        "year": 1982,
+        "month": 5,
+        "title": "掠海突防突破雷达盲区",
+        "quote": "距海面仅两至三米掠海奔袭，迫使各国海军全面普及近防炮与垂直发射防空导弹。",
+        "weight": 1
+      }
+    ],
+    "summary": "法国研制的亚音速掠海飞行反舰导弹（AM39/MM38系列），因在1982年马岛海战中重创英军舰艇而闻名全球。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "equip_missile",
+      "accentColor": "#6366f1",
+      "imagePath": "assets/cards/history/equip/exocet_missile.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Marinha do Brasil",
+        "sourceTitle": "Lançamento de Armas 2021 Exocet 11 (51279148576)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lan%C3%A7amento_de_Armas_2021_Exocet_11_(51279148576).png"
+      }
+    },
+    "detail": {
+      "equipType": "missile",
+      "specSummary": "主动雷达制导掠海巡航 · 射程 40–70 km · 0.93马赫",
+      "notableCarriers": [
+        "超军旗战机",
+        "拉斐特级",
+        "42型对手"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:aegis_system",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "宙斯盾作战系统",
+    "nameEn": "Aegis Combat System",
+    "subtitle": "四面相控阵构筑的防空天网",
+    "era": "modern",
+    "faction": "us",
+    "rarity": 3,
+    "yearStart": 1983,
+    "yearEnd": null,
+    "radar": [
+      76,
+      94,
+      98,
+      90,
+      96,
+      94
+    ],
+    "traitIds": [
+      "trait:aegis_dome",
+      "trait:decisive_turning"
+    ],
+    "synergyTags": [
+      "era:modern",
+      "faction:us",
+      "tech:aegis"
+    ],
+    "snapshots": [
+      {
+        "year": 1983,
+        "month": 1,
+        "title": "提康德罗加号首次成军",
+        "quote": "不再依靠笨重旋转天线，四面固定八角形相控阵可同时跟踪数百个空海目标并引导拦截。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "集成AN/SPY无源/有源相控阵雷达、指挥决策电脑与Mk41垂直发射导弹的舰队防空反导作战核心，现代神盾舰共同基因。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "equip_radar",
+      "accentColor": "#38bdf8",
+      "imagePath": "assets/cards/history/equip/aegis_system.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "RoyKabanlit",
+        "sourceTitle": "USS Antietam-AN-SPY-1 Antenna",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Antietam-AN-SPY-1_Antenna.JPG"
+      }
+    },
+    "detail": {
+      "equipType": "sensor",
+      "specSummary": "SPY相控阵雷达 + 指挥计算机 + SM标准导弹垂发",
+      "notableCarriers": [
+        "提康德罗加级",
+        "阿利·伯克级",
+        "金刚级"
+      ]
+    }
+  },
+  {
+    "id": "hist:equip:bofors_40mm",
+    "moduleId": "history-core",
+    "category": "equipment",
+    "name": "博福斯 40mm 高射炮",
+    "nameEn": "Bofors 40 mm Automatic Gun",
+    "subtitle": "编织防空火网的近距守门员",
+    "era": "ww2",
+    "faction": "nordic",
+    "rarity": 0,
+    "yearStart": 1934,
+    "yearEnd": null,
+    "radar": [
+      68,
+      46,
+      78,
+      96,
+      58,
+      86
+    ],
+    "traitIds": [
+      "trait:escort_shield",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:nordic"
+    ],
+    "snapshots": [
+      {
+        "year": 1944,
+        "month": 6,
+        "title": "全舰甲板齐鸣的防空弹幕",
+        "quote": "节奏稳健的“砰-砰-砰”四联装齐射声，成了二战美英主力舰抵御俯冲轰炸机的最后屏障。",
+        "weight": 1
+      }
+    ],
+    "summary": "瑞典博福斯公司研制的经典40毫米中近程自动高射炮，可靠性极高、持续火力猛烈，几乎装遍二战盟军全部主力舰。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "equip_cannon",
+      "accentColor": "#14b8a6",
+      "imagePath": "assets/cards/history/equip/bofors_40mm.webp",
+      "credit": {
+        "license": "CC-BY",
+        "author": "No machine-readable author provided. Bukvoed assumed (based on copyright claims).",
+        "sourceTitle": "Bofors-40mm-batey-haosef-1",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bofors-40mm-batey-haosef-1.jpg"
+      }
+    },
+    "detail": {
+      "equipType": "gun",
+      "specSummary": "40mm L/60 · 射速 120发/分 · 四联装水冷",
+      "notableCarriers": [
+        "衣阿华级",
+        "埃塞克斯级",
+        "乔治五世级"
+      ]
+    }
+  }
+]

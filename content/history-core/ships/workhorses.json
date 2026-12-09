@@ -1,0 +1,355 @@
+[
+  {
+    "id": "hist:ship:viking_longship",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "维京龙头长船",
+    "nameEn": "Viking Longship",
+    "subtitle": "纵横北海与北大西洋的浅吃水快舟",
+    "era": "ancient",
+    "faction": "nordic",
+    "rarity": 0,
+    "yearStart": 800,
+    "yearEnd": 1100,
+    "radar": [
+      42,
+      30,
+      86,
+      82,
+      84,
+      88
+    ],
+    "traitIds": [
+      "trait:sea_navigation",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ancient",
+      "faction:nordic"
+    ],
+    "snapshots": [
+      {
+        "year": 1000,
+        "month": 6,
+        "title": "驶向文兰的远洋长船",
+        "quote": "极浅吃水让它既能在狂风巨浪中横渡北大西洋，也能直接逆流冲进内陆河岸。",
+        "weight": 1
+      }
+    ],
+    "summary": "中世纪北欧诺斯人建造的双头对称熟木叠板战船，兼备远洋航行与浅滩抢滩能力，曾一路航行至冰岛、格陵兰与北美。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_trireme",
+      "accentColor": "#14b8a6",
+      "imagePath": "assets/cards/history/ship/viking_longship.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Odd Roar Aalborg",
+        "sourceTitle": "Seilet heises ombord i \"Draken Harald Hårfagre\" ved Fjellskålnes i Osterfjorden",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seilet_heises_ombord_i_%22Draken_Harald_H%C3%A5rfagre%22_ved_Fjellsk%C3%A5lnes_i_Osterfjorden.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "维京长船",
+      "shipClassName": "戈克斯塔德/奥塞伯格型",
+      "displacementTons": 25,
+      "speedKnots": 12,
+      "mainArmament": "维京水兵战斧与弓箭手",
+      "fate": "museum"
+    }
+  },
+  {
+    "id": "hist:ship:fletcher_dd445",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "弗莱彻级驱逐舰",
+    "nameEn": "Fletcher-class Destroyer",
+    "subtitle": "太平洋量产一百七十五艘的钢铁劳模",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 0,
+    "yearStart": 1942,
+    "yearEnd": 2001,
+    "radar": [
+      68,
+      48,
+      88,
+      76,
+      74,
+      86
+    ],
+    "traitIds": [
+      "trait:mass_production",
+      "trait:escort_shield"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1944,
+        "month": 10,
+        "title": "萨马岛无畏烟幕冲锋",
+        "quote": "约翰斯顿号与霍埃尔号凭借五门127mm高平炮和十管鱼雷，直面战列舰群的巨炮弹幕。",
+        "rarityShift": 1,
+        "weight": 1
+      }
+    ],
+    "summary": "二战美国海军建造数量最多（175艘）的经典舰队驱逐舰级，火力均衡、防空优秀且抗损极强，部分舰艇战后服役至21世纪。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_dd_ww2",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/ship/fletcher_dd445.webp",
+      "credit": {
+        "license": "PD",
+        "author": "BMCS Richard Miller, U.S. Navy.",
+        "sourceTitle": "USS Erben (DD-631) underway the 1950s",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Erben_(DD-631)_underway_the_1950s.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "舰队驱逐舰",
+      "shipClassName": "弗莱彻级（DD-445）",
+      "displacementTons": 2500,
+      "speedKnots": 36.5,
+      "mainArmament": "127mm/38 单装炮 × 5 + 533mm 五联装鱼雷 × 2",
+      "fate": "museum"
+    }
+  },
+  {
+    "id": "hist:ship:flower_corvette",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "花级护卫舰",
+    "nameEn": "Flower-class Corvette",
+    "subtitle": "守护大西洋生命线的民船底座小舰",
+    "era": "ww2",
+    "faction": "uk",
+    "rarity": 0,
+    "yearStart": 1940,
+    "yearEnd": 1950,
+    "radar": [
+      40,
+      42,
+      58,
+      76,
+      80,
+      82
+    ],
+    "traitIds": [
+      "trait:escort_shield",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:uk"
+    ],
+    "snapshots": [
+      {
+        "year": 1941,
+        "month": 12,
+        "title": "寒冬暴浪中押运商船队",
+        "quote": "官兵戏称“连在湿草坪上都会晕船”，但正是两百多艘花级用深水炸弹顶住了德国狼群。",
+        "weight": 1
+      }
+    ],
+    "summary": "英国基于捕鲸船船体快速建造的二战反潜护卫舰，共造294艘，构成了大西洋护航船队反潜防御的绝对主力。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_dd_ww2",
+      "accentColor": "#3b82f6",
+      "imagePath": "assets/cards/history/ship/flower_corvette.webp",
+      "credit": {
+        "license": "PD",
+        "author": "World War II In View",
+        "sourceTitle": "HMCS Mimico K485 Revised Flower class corvette Normandy and Channel escort 1944 1945",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HMCS_Mimico_K485_Revised_Flower_class_corvette_Normandy_and_Channel_escort_1944_1945.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "反潜护卫舰",
+      "shipClassName": "花级护卫舰",
+      "displacementTons": 940,
+      "speedKnots": 16,
+      "mainArmament": "102mm 舰炮 × 1 + 深水炸弹抛射器",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "hist:ship:liberty_ship",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "自由轮 (EC2)",
+    "nameEn": "Liberty Ship (EC2-S-C1)",
+    "subtitle": "四天半造一艘的工业海运奇迹",
+    "era": "ww2",
+    "faction": "us",
+    "rarity": 0,
+    "yearStart": 1941,
+    "yearEnd": 1971,
+    "radar": [
+      24,
+      38,
+      42,
+      34,
+      96,
+      88
+    ],
+    "traitIds": [
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:ww2",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1942,
+        "month": 11,
+        "title": "罗伯特·皮里号四天十五小时下水",
+        "quote": "全焊接模块化流水线建造了2710艘万吨运输轮，下水速度比U艇击沉的速度还快。",
+        "weight": 1
+      }
+    ],
+    "summary": "二战期间美国通过全焊接流水线疯狂建造的万吨级标准货轮，总数高达2,710艘，用工业产能彻底淹没了轴心国破交战。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_ironclad",
+      "accentColor": "#64748b",
+      "imagePath": "assets/cards/history/ship/liberty_ship.webp",
+      "credit": {
+        "license": "CC-BY-SA",
+        "author": "Didier Duforest",
+        "sourceTitle": "Jeremiah O.Brien 2022-c",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeremiah_O.Brien_2022-c.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "武装标准货轮",
+      "shipClassName": "EC2-S-C1 自由轮",
+      "displacementTons": 14245,
+      "speedKnots": 11,
+      "mainArmament": "76mm/127mm 自卫舰炮 + 防空机炮",
+      "fate": "museum"
+    }
+  },
+  {
+    "id": "hist:ship:oliver_hazard_perry",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "佩里级护卫舰",
+    "nameEn": "Oliver Hazard Perry-class Frigate",
+    "subtitle": "冷战护航与海上应急处置多面手",
+    "era": "cold_war",
+    "faction": "us",
+    "rarity": 0,
+    "yearStart": 1976,
+    "yearEnd": 2015,
+    "radar": [
+      68,
+      56,
+      82,
+      64,
+      84,
+      78
+    ],
+    "traitIds": [
+      "trait:escort_shield",
+      "trait:mass_production"
+    ],
+    "synergyTags": [
+      "era:cold_war",
+      "faction:us"
+    ],
+    "snapshots": [
+      {
+        "year": 1988,
+        "month": 4,
+        "title": "塞缪尔·罗伯茨号触雷自救",
+        "quote": "龙骨被水雷炸裂仍靠全舰损管拖回船厂，证明了现代护卫舰严格的抗损分区价值。",
+        "weight": 1
+      }
+    ],
+    "summary": "冷战时期美国大量建造的低成本远洋反潜防空护卫舰，装有双机库与单臂导弹发射架，并出口多国海军。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_ddg_modern",
+      "accentColor": "#2563eb",
+      "imagePath": "assets/cards/history/ship/oliver_hazard_perry.webp",
+      "credit": {
+        "license": "PD",
+        "author": "PHC Francavillo, U.S. Navy",
+        "sourceTitle": "USS Oliver Hazard Perry FFG-7",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Oliver_Hazard_Perry_FFG-7.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "导弹护卫舰",
+      "shipClassName": "奥利弗·哈泽德·佩里级",
+      "displacementTons": 4100,
+      "speedKnots": 29,
+      "mainArmament": "Mk13 发射架（标准-1 / 鱼叉导弹）+ 76mm 舰炮",
+      "fate": "scrapped"
+    }
+  },
+  {
+    "id": "hist:ship:coastal_torpedo_boat",
+    "moduleId": "history-core",
+    "category": "ship",
+    "name": "近海鱼雷快艇 (PT/MTB)",
+    "nameEn": "Motor Torpedo Boat",
+    "subtitle": "夜幕近岸突袭的小型刺客",
+    "era": "ww2",
+    "faction": "intl",
+    "rarity": 0,
+    "yearStart": 1938,
+    "yearEnd": 1960,
+    "radar": [
+      62,
+      18,
+      96,
+      90,
+      34,
+      76
+    ],
+    "traitIds": [
+      "trait:coastal_patrol",
+      "trait:night_torpedo"
+    ],
+    "synergyTags": [
+      "era:ww2"
+    ],
+    "snapshots": [
+      {
+        "year": 1943,
+        "month": 8,
+        "title": "所罗门海夜幕高速伏击",
+        "quote": "胶合板船体搭载三台航空发动机，贴着礁石与夜色以40节高速放出鱼雷即刻撤离。",
+        "weight": 1
+      }
+    ],
+    "summary": "二战各国广泛运用的高航速木壳/轻合金鱼雷艇，成本低廉、机动敏捷，专为海峡夜袭、近海巡逻与破交而生。",
+    "media": {
+      "origin": "historical_photo",
+      "silhouetteId": "ship_dd_ww2",
+      "accentColor": "#94a3b8",
+      "imagePath": "assets/cards/history/ship/coastal_torpedo_boat.webp",
+      "credit": {
+        "license": "PD",
+        "author": "Official U.S. Navy Photograph, now in the collections of the National Archives",
+        "sourceTitle": "PT boat New Guinea 1943",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PT_boat_New_Guinea_1943.jpg"
+      }
+    },
+    "detail": {
+      "shipType": "鱼雷快艇",
+      "shipClassName": "PT / MTB / S-Boot 通用型",
+      "displacementTons": 55,
+      "speedKnots": 41,
+      "mainArmament": "鱼雷发射管 × 2–4 + 20mm/40mm 机炮",
+      "fate": "scrapped"
+    }
+  }
+]

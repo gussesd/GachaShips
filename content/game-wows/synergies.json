@@ -1,0 +1,58 @@
+[
+  {
+    "id": "wows:syn:yamato_mirror",
+    "name": "跨次元镜像·大和",
+    "description": "同时拥有《人类海战史档案》史实版大和号与《战舰世界》X级大和号，对比真实历史与游戏港口的数值诠释。",
+    "requirement": { "type": "cards", "cardIds": ["hist:ship:yamato", "wows:ship:yamato"] },
+    "rewardExp": 10
+  },
+  {
+    "id": "wows:syn:bismarck_twins",
+    "name": "港口副炮双雄",
+    "description": "在 WoWS 模块中同时收集 VIII 级俾斯麦与 VIII 级提尔皮茨。",
+    "requirement": { "type": "cards", "cardIds": ["wows:ship:bismarck", "wows:ship:tirpitz"] },
+    "rewardExp": 8
+  },
+  {
+    "id": "wows:syn:superships_assembly",
+    "name": "超战蓝图集结",
+    "description": "在 WoWS 模块中收集 5 艘 ★ 级超级战舰。",
+    "requirement": { "type": "tag", "tag": "wows:supership", "count": 5 },
+    "rewardExp": 15
+  },
+  {
+    "id": "wows:syn:tier10_armada",
+    "name": "十级房满编舰队",
+    "description": "在 WoWS 模块中收集 10 艘 X 级顶级战舰。",
+    "requirement": { "type": "tag", "tag": "wows:tier10", "count": 10 },
+    "rewardExp": 14
+  },
+  {
+    "id": "wows:syn:pan_asia_squadron",
+    "name": "泛亚深水雷击舰队",
+    "description": "在 WoWS 模块中收集 6 艘泛亚舰队战舰。",
+    "requirement": { "type": "tag", "tag": "wows:pan_asia", "count": 6 },
+    "rewardExp": 10
+  },
+  {
+    "id": "wows:syn:italian_sap",
+    "name": "意系高速烟雾与 SAP 齐射",
+    "description": "在 WoWS 模块中收集 6 艘意大利舰队战舰。",
+    "requirement": { "type": "tag", "tag": "wows:it", "count": 6 },
+    "rewardExp": 10
+  },
+  {
+    "id": "wows:syn:europe_wolfpack",
+    "name": "欧洲防空雷击驱逐编队",
+    "description": "在 WoWS 模块中收集 6 艘欧洲舰队战舰。",
+    "requirement": { "type": "tag", "tag": "wows:europe", "count": 6 },
+    "rewardExp": 10
+  },
+  {
+    "id": "wows:syn:dutch_airstrike",
+    "name": "荷兰空袭巡洋中队",
+    "description": "在 WoWS 模块中收集 5 艘荷兰舰队战舰。",
+    "requirement": { "type": "tag", "tag": "wows:nl", "count": 5 },
+    "rewardExp": 10
+  }
+]
