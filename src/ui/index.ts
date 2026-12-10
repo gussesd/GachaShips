@@ -801,8 +801,8 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
     mainView.innerHTML = `
       <section id="homeView" aria-labelledby="gameTitle">
         <div class="intro">
-          <h1 id="gameTitle"><span class="number">全海战史</span>大合集</h1>
-          <p class="tagline">抽取跨越三千年的舰船、装备、名将与战役 · 共 ${stats.totalCards} 张</p>
+          <h1 id="gameTitle"><span class="number">沧海</span>图志</h1>
+          <p class="tagline">揽三千年帆影与名舰 · 共 ${stats.totalCards} 张</p>
         </div>
 
         <div class="level-row">
