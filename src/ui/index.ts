@@ -569,37 +569,26 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
     const available = engine.getAvailablePacks();
     if (available.length === 0) return undefined;
     const current = available.find((p) => p.id === selectedPackId);
-    if (current) return current;
+    if (current && engine.getPackCount(current.id) > 0) return current;
     const ownedFirst = available.find((p) => engine.getPackCount(p.id) > 0);
-    const fallback = ownedFirst ?? available[0];
+    if (ownedFirst) {
+      selectedPackId = ownedFirst.id;
+      return ownedFirst;
+    }
+    const fallback = current ?? available[0];
     selectedPackId = fallback.id;
     return fallback;
   }
 
   function renderTopBar(): void {
     const soundOn = engine.getSave().settings.soundEnabled;
-    const dust = engine.getStardust();
     topBar.innerHTML = `
       <div class="tools">
-        <button type="button" class="stardust-pill notranslate" translate="no" id="stardustPill" title="当前星辰余额 · 点击进入商店">
-          <i>✦</i><b>${dust.toLocaleString()}</b><span>星辰</span>
-        </button>
         <button type="button" class="icon-button" id="soundButton" aria-label="${soundOn ? '关闭音效' : '开启音效'}" title="${soundOn ? '关闭音效' : '开启音效'}">
           ${icon(soundOn ? 'sound' : 'mute')}
         </button>
       </div>
     `;
-    topBar.querySelector('#stardustPill')?.addEventListener('click', () => {
-      if (activeTab === 'reveal' && singleCeremonyLive) return;
-      sound.playClick();
-      clearCeremony();
-      revealDeck = null;
-      revealBatch = null;
-      singleDetail = null;
-      activeTab = 'market';
-      mainView.scrollTop = 0;
-      renderAll();
-    });
     topBar.querySelector('#soundButton')?.addEventListener('click', () => {
       const next = !engine.getSave().settings.soundEnabled;
       engine.setSoundEnabled(next);
@@ -616,8 +605,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
 
     const stats = engine.getCollectionStats();
     const vis = engine.getVisualMode();
-    const shopState = engine.getShopState();
-    const hasSupply = shopState.supplyClaimedCycle < shopState.cycleId;
+    const hasSupply = engine.hasUnclaimedFreeOffers();
 
     sharedDock.innerHTML = `
       <nav class="home-entries" aria-label="主导航">
@@ -794,8 +782,8 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       })
       .join('');
 
-    const allPacks = engine.getAvailablePacks();
-    const trayHtml = allPacks
+    const ownedPacks = engine.getAvailablePacks().filter((p) => engine.getPackCount(p.id) > 0);
+    const trayHtml = ownedPacks
       .map((p) => {
         const c = engine.getPackCount(p.id);
         const thumbUrl = getPackThumbDataUrl(p);
@@ -809,14 +797,6 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       .join('');
 
     const totalOpenCards = batchCount * pack.cardsPerPack;
-    const packPricing = engine.getPackShopPrice(pack);
-    const canQuickBuy = packPricing.unlocked && engine.getStardust() >= packPricing.price;
-    const quickBtnLabel = canQuickBuy ? `买1包 ✦${packPricing.price}` : '去商店';
-    const quickBtnTitle = canQuickBuy
-      ? `消耗 ${packPricing.price} 星辰直接购买 1 包「${pack.name}」`
-      : packPricing.unlocked
-        ? '星辰不足，前往商店领取补给或查看优惠'
-        : `该卡包需商店 Lv.${packPricing.unlockLevel} 解锁，点击前往商店`;
 
     mainView.innerHTML = `
       <section id="homeView" aria-labelledby="gameTitle">
@@ -829,7 +809,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
           <b class="level-num notranslate" translate="no">Lv.${save.player.level}</b>
           <button type="button" class="level-info notranslate" translate="no" id="levelInfo" aria-label="抽卡概率">i</button>
           <div class="level-bar" aria-hidden="true">${cellsHtml}</div>
-          <button type="button" class="level-chest ${save.player.pendingChests > 0 ? 'has' : ''}" id="levelChest" aria-label="升级宝箱">
+          <button type="button" class="level-chest ${save.player.pendingChests > 0 ? 'has' : ''}" id="levelChest" aria-label="升级宝箱（点击一键领取全部）" title="${save.player.pendingChests > 0 ? `点击一键开启全部 ${save.player.pendingChests} 个宝箱` : '升级宝箱'}">
             ${CHEST_SVG}
             ${save.player.pendingChests > 0 ? `<i class="chest-badge notranslate" translate="no">${save.player.pendingChests}</i>` : ''}
           </button>
@@ -851,18 +831,21 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
 
         <div class="multi-row">
           ${batchBtns}
-          <button type="button" class="multi-claim notranslate" translate="no" id="quickClaimBtn" title="${escapeHtml(quickBtnTitle)}">${quickBtnLabel}</button>
         </div>
 
-        <div class="tray-wrap">
-          <button type="button" class="tray-arrow" id="trayPrev" aria-label="向左滑动卡包槽">‹</button>
-          <div class="tray-shell">
-            <div class="tray" id="tray" role="list" aria-label="我的卡包">
-              ${trayHtml}
-            </div>
-          </div>
-          <button type="button" class="tray-arrow" id="trayNext" aria-label="向右滑动卡包槽">›</button>
-        </div>
+        ${
+          ownedPacks.length > 0
+            ? `<div class="tray-wrap">
+                <button type="button" class="tray-arrow" id="trayPrev" aria-label="向左滑动卡包槽">‹</button>
+                <div class="tray-shell">
+                  <div class="tray" id="tray" role="list" aria-label="已拥有的卡包">
+                    ${trayHtml}
+                  </div>
+                </div>
+                <button type="button" class="tray-arrow" id="trayNext" aria-label="向右滑动卡包槽">›</button>
+              </div>`
+            : `<p class="tray-empty-hint">当前暂无已拥有的卡包，请前往底栏「商店」获取</p>`
+        }
       </section>
     `;
 
@@ -967,7 +950,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
           if (engine.getPackCount(pack.id) >= batchCount) {
             performOpenPack(pack, batchCount);
           } else {
-            showToast('该卡包余量不足，请用星辰购买或前往商店领取每轮补给！');
+            showToast('该卡包余量不足，请前往底栏「商店」获取卡包！');
             packRenderer?.resetTear();
             packWrap.style.setProperty('--tear', '0%');
             packWrap.style.setProperty('--shine', '0');
@@ -985,40 +968,25 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
     });
 
     mainView.querySelector('#levelChest')?.addEventListener('click', () => {
-      if (engine.getSave().player.pendingChests <= 0) {
+      const pendingCount = engine.getSave().player.pendingChests;
+      if (pendingCount <= 0) {
         showToast('每攒满 10 格经验升级，即可获赠 1 个稀有卡包宝箱！');
         return;
       }
-      const won = engine.openPendingChest();
-      if (won) {
+      const wonList = engine.openAllPendingChests();
+      if (wonList.length > 0) {
         sound.playLevelUp();
         fx.burst(window.innerWidth * 0.5, 110, 3);
-        selectedPackId = won.id;
-        showToast(`开启升级宝箱！获得「${won.name}」×1`);
+        selectedPackId = wonList[0].pack.id;
+        const totalGot = wonList.reduce((sum, w) => sum + w.qty, 0);
+        const detailText = wonList
+          .slice(0, 3)
+          .map((w) => `「${w.pack.name}」×${w.qty}`)
+          .join('、');
+        const tail = wonList.length > 3 ? ` 等共 ${totalGot} 包` : '';
+        showToast(`已开启全部 ${pendingCount} 个宝箱！获得 ${detailText}${tail}`);
         renderAll();
       }
-    });
-
-    mainView.querySelector('#quickClaimBtn')?.addEventListener('click', () => {
-      sound.playClick();
-      if (canQuickBuy) {
-        const res = engine.buyCatalogPack(pack.id, 1);
-        if (res.ok) {
-          if (res.shopLeveledUp) {
-            sound.playLevelUp();
-            showToast(`购入「${pack.name}」×1，商店升级至 Lv.${engine.getShopState().level}！`);
-          } else {
-            showToast(`消耗 ${res.cost} 星辰购入「${pack.name}」×1`);
-          }
-          renderTopBar();
-          renderHomeView();
-          renderSharedDock();
-          return;
-        }
-      }
-      activeTab = 'market';
-      mainView.scrollTop = 0;
-      renderAll();
     });
 
     mainView.querySelectorAll<HTMLElement>('[data-batch]').forEach((btn) => {
@@ -2078,7 +2046,9 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
     const nextCfg = engine.getNextShopLevelConfig(shop.level);
     const stardust = engine.getStardust();
     const refreshCost = engine.getManualRefreshCost();
-    const canClaimSupply = shop.supplyClaimedCycle < shop.cycleId;
+    const freeOffers = shop.freeOffers ?? [];
+    const opensInCycle = shop.opensInCycle ?? 0;
+    const eligibleFreeCount = freeOffers.filter((o) => !o.claimed && opensInCycle >= (o.requiredOpens ?? 0)).length;
 
     const prevExp = cfg.expRequired;
     const nextExp = nextCfg ? nextCfg.expRequired : cfg.expRequired;
@@ -2096,6 +2066,60 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
     let bodyHtml = '';
 
     if (shopSubTab === 'timed') {
+      // 0) Slow, paced conditional Free Offers (restocked every 5 minutes, Shop-only)
+      const freeOffersHtml = freeOffers
+        .map((offer) => {
+          const req = offer.requiredOpens ?? 0;
+          const lockedByCond = !offer.claimed && opensInCycle < req;
+          const btnDisabled = offer.claimed || lockedByCond;
+          if (offer.kind === 'stardust') {
+            const btnText = offer.claimed
+              ? '本轮已领'
+              : lockedByCond
+                ? `需开包 ${opensInCycle}/${req}`
+                : `免费领 +${offer.qty}✦`;
+            return `
+              <div class="offer offer-free ${offer.claimed ? 'is-soldout' : lockedByCond ? 'is-locked' : ''}">
+                <span class="offer-ribbon ${lockedByCond ? '' : 'is-free'}">${lockedByCond ? `条件 ${opensInCycle}/${req}` : '免费'}</span>
+                <div class="offer-dust-art" aria-hidden="true">
+                  <span class="dust-orb">✦</span>
+                  <b>+${offer.qty}</b>
+                </div>
+                <div class="offer-name">${escapeHtml(offer.title)}</div>
+                <div class="offer-sub">${escapeHtml(offer.subtitle)}</div>
+                <button type="button" class="claim is-free-btn" data-claim-free="${offer.id}" ${btnDisabled ? 'disabled' : ''}>
+                  ${btnText}
+                </button>
+              </div>
+            `;
+          }
+          const pack = offer.packId ? engine.getPackById(offer.packId) : undefined;
+          if (!pack) return '';
+          const theme = shelfThemeForFoil(pack.foilStyle);
+          const thumb = getPackThumbDataUrl(pack);
+          const owned = engine.getPackCount(pack.id);
+          const btnText = offer.claimed
+            ? '本轮已领'
+            : lockedByCond
+              ? `需开包 ${opensInCycle}/${req}`
+              : `免费领 ×${offer.qty}`;
+          return `
+            <div class="offer ${theme} offer-free ${offer.claimed ? 'is-soldout' : lockedByCond ? 'is-locked' : ''}">
+              <span class="offer-ribbon ${lockedByCond ? '' : 'is-free'}">${lockedByCond ? `条件 ${opensInCycle}/${req}` : '免费'}</span>
+              <button type="button" class="offer-pack" data-go-open="${pack.id}" title="点击切换至该卡包并开包">
+                <img src="${thumb}" alt="${escapeHtml(pack.name)}" />
+                <i class="offer-shine" aria-hidden="true"></i>
+              </button>
+              <div class="offer-name" title="${escapeHtml(pack.name)}">${escapeHtml(pack.name)}</div>
+              <div class="offer-sub">持有 ${owned} · ${escapeHtml(offer.subtitle)}</div>
+              <button type="button" class="claim is-free-btn" data-claim-free="${offer.id}" ${btnDisabled ? 'disabled' : ''}>
+                ${btnText}
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+
       // 1) Rotating Designated Pack Offers
       const packOffersHtml = shop.packOffers
         .map((offer) => {
@@ -2160,7 +2184,12 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
         .join('');
 
       bodyHtml = `
-        <div class="market-group">限时特惠指定卡包<span>每轮随机 6 款 · 额外折上折</span></div>
+        <div class="market-group market-group-free">
+          本轮免费领取<span>每 5 分钟刷新 · 本轮已开 ${opensInCycle} 包</span>
+          ${eligibleFreeCount > 1 ? `<button type="button" class="free-all-btn" id="claimAllFreeBtn">一键领取(${eligibleFreeCount})</button>` : ''}
+        </div>
+        <div class="market-row">${freeOffersHtml}</div>
+        <div class="market-group">限时特惠指定卡包<span>每轮随机 6 款折上折 · 点上方刷新可换新</span></div>
         <div class="market-row">${packOffersHtml}</div>
         <div class="market-group">本期精选单卡兑换<span>${shop.cardOffers.length} 槽位 · 优先刷出未收录 · 最高 ${RARITIES[cfg.maxFeaturedRarity].key}</span></div>
         <div class="shop-card-grid">${cardOffersHtml}</div>
@@ -2316,14 +2345,12 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
           </div>
 
           <div class="shop-timer-row">
-            <span class="shop-timer-text">⏱ <strong id="shopCountdown" class="notranslate" translate="no">${countdownText}</strong> 后定时刷新</span>
+            <span class="shop-timer-text">⏱ <strong id="shopCountdown" class="notranslate" translate="no">${countdownText}</strong> 后补货并换新</span>
             <div class="shop-timer-actions">
-              <button type="button" class="shop-action-btn supply ${canClaimSupply ? 'ready' : ''}" id="shopSupplyBtn" ${canClaimSupply ? '' : 'disabled'}>
-                ${canClaimSupply ? `领补给 +${cfg.supplyStardust}✦` : '本轮补给已领'}
-              </button>
-              <button type="button" class="shop-action-btn refresh" id="shopRefreshBtn">${refreshBtnText}</button>
+              <button type="button" class="shop-action-btn refresh" id="shopRefreshBtn" title="立刻更换新的限时特惠卡包与精选未收录单卡">${refreshBtnText}</button>
             </div>
           </div>
+          <p class="shop-refresh-tip">定时刷新自动补货「本轮免费福利」并换新货架；点击刷新可立刻换一批特惠指定包与精选单卡（含打折未收录 SSR/UR）。</p>
         </div>
 
         <div class="shop-tabs" role="tablist" aria-label="商店分区">
@@ -2366,17 +2393,42 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       modals.openShopLevelsModal(engine);
     });
 
-    mainView.querySelector('#shopSupplyBtn')?.addEventListener('click', () => {
-      const res = engine.claimShopSupply();
-      if (!res.ok) {
-        sound.playClick();
-        showToast(res.error);
-        return;
+    mainView.querySelectorAll<HTMLElement>('[data-claim-free]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const res = engine.claimShopFreeOffer(btn.dataset.claimFree!);
+        if (!res.ok) {
+          sound.playClick();
+          showToast(res.error);
+          return;
+        }
+        sound.playLevelUp();
+        if (res.offer.kind === 'stardust') {
+          showToast(`已免费领取 +${res.offer.qty} 星辰！`);
+        } else {
+          showToast(`已免费领取「${res.pack?.name ?? res.offer.title}」×${res.offer.qty}！`);
+        }
+        renderTopBar();
+        renderMarketView();
+        renderSharedDock();
+      });
+    });
+
+    mainView.querySelector('#claimAllFreeBtn')?.addEventListener('click', () => {
+      const curShop = engine.getShopState();
+      const curOpens = curShop.opensInCycle ?? 0;
+      const pending = (curShop.freeOffers ?? []).filter((o) => !o.claimed && curOpens >= (o.requiredOpens ?? 0));
+      if (pending.length === 0) return;
+      let packsGot = 0;
+      let dustGot = 0;
+      for (const o of pending) {
+        const res = engine.claimShopFreeOffer(o.id);
+        if (res.ok) {
+          if (res.offer.kind === 'stardust') dustGot += res.offer.qty;
+          else packsGot += res.offer.qty;
+        }
       }
       sound.playLevelUp();
-      showToast(
-        `已领取本轮补给：+${res.stardust} 星辰${res.bonusPack ? ` + 「${res.bonusPack.name}」×2` : ''}！`,
-      );
+      showToast(`已一键领取本轮免费福利：卡包 ×${packsGot}${dustGot > 0 ? ` + ${dustGot} 星辰` : ''}！`);
       renderTopBar();
       renderMarketView();
       renderSharedDock();

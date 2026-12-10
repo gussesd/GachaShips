@@ -195,6 +195,10 @@ export function parseSaveJson(
         rawShop && typeof rawShop.nextRefreshAt === 'number' && Number.isFinite(rawShop.nextRefreshAt)
           ? rawShop.nextRefreshAt
           : 0,
+      opensInCycle:
+        rawShop && typeof rawShop.opensInCycle === 'number' && Number.isFinite(rawShop.opensInCycle)
+          ? Math.max(0, Math.floor(rawShop.opensInCycle))
+          : 0,
       freeRefreshesLeft:
         rawShop && typeof rawShop.freeRefreshesLeft === 'number' && Number.isFinite(rawShop.freeRefreshesLeft)
           ? Math.max(0, Math.floor(rawShop.freeRefreshesLeft))
@@ -207,6 +211,7 @@ export function parseSaveJson(
         rawShop && typeof rawShop.supplyClaimedCycle === 'number' && Number.isFinite(rawShop.supplyClaimedCycle)
           ? Math.max(0, Math.floor(rawShop.supplyClaimedCycle))
           : 0,
+      freeOffers: Array.isArray(rawShop?.freeOffers) ? rawShop.freeOffers : [],
       packOffers: Array.isArray(rawShop?.packOffers) ? rawShop.packOffers : [],
       cardOffers: Array.isArray(rawShop?.cardOffers) ? rawShop.cardOffers : [],
     };

@@ -187,9 +187,31 @@ describe('OpenCard Naval Gacha Engine', () => {
     const t0 = 1_700_000_000_000;
     const shop = engine.getShopState(t0);
     expect(shop.level).toBe(1);
+    expect(shop.freeOffers?.length).toBe(3);
     expect(shop.packOffers.length).toBeGreaterThan(0);
     expect(shop.cardOffers.length).toBe(4);
-    expect(shop.nextRefreshAt).toBe(t0 + 30 * 60 * 1000);
+    expect(shop.nextRefreshAt).toBe(t0 + 5 * 60 * 1000);
+
+    // Claim slot-1 timed free pack offer (requiredOpens=0), verify qty=1 & cannot double-claim
+    const freeCoreOffer = shop.freeOffers!.find((o) => o.kind === 'pack' && (o.requiredOpens ?? 0) === 0)!;
+    const freeThemeOffer = shop.freeOffers!.find((o) => o.kind === 'pack' && (o.requiredOpens ?? 0) === 1)!;
+    const packsBefore = engine.getPackCount(freeCoreOffer.packId!);
+    expect(engine.claimShopFreeOffer(freeCoreOffer.id, t0).ok).toBe(true);
+    expect(engine.getPackCount(freeCoreOffer.packId!)).toBe(packsBefore + 1);
+    expect(engine.claimShopFreeOffer(freeCoreOffer.id, t0).ok).toBe(false);
+
+    // Slot-2 conditional free pack rejects before opening a pack, then unlocks after opening 1 pack
+    expect(engine.claimShopFreeOffer(freeThemeOffer.id, t0).ok).toBe(false);
+    engine.openPack(freeCoreOffer.packId!, 1);
+    expect(engine.claimShopFreeOffer(freeThemeOffer.id, t0).ok).toBe(true);
+
+    // Test openAllPendingChests claims all accumulated chests in one click
+    engine.getSave().player.pendingChests = 4;
+    const totalPacksPreChest = engine.getTotalPackCount();
+    const wonChests = engine.openAllPendingChests();
+    expect(engine.getSave().player.pendingChests).toBe(0);
+    expect(wonChests.reduce((sum, w) => sum + w.qty, 0)).toBe(4);
+    expect(engine.getTotalPackCount()).toBe(totalPacksPreChest + 4);
 
     // Claim per-cycle free supply once, reject duplicate claim in same cycle
     const dustBefore = engine.getStardust();
@@ -199,12 +221,13 @@ describe('OpenCard Naval Gacha Engine', () => {
     const sup2 = engine.claimShopSupply(t0);
     expect(sup2.ok).toBe(false);
 
-    // Timed auto-refresh triggers once nextRefreshAt passes and resets supply & cycleId
+    // Timed auto-refresh triggers once nextRefreshAt passes and restocks free offers & resets cycleId
     const prevCycle = shop.cycleId;
     const dueAt = shop.nextRefreshAt + 1;
     expect(engine.refreshShopIfDue(t0 + 10_000)).toBe(false);
     expect(engine.refreshShopIfDue(dueAt)).toBe(true);
     expect(engine.getShopState(dueAt).cycleId).toBe(prevCycle + 1);
+    expect(engine.hasUnclaimedFreeOffers(dueAt)).toBe(true);
     expect(engine.claimShopSupply(dueAt).ok).toBe(true);
 
     // Manual refresh uses free slot first, then charges stardust

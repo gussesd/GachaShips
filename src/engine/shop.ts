@@ -10,6 +10,7 @@ import type {
   PackShelf,
   RarityTier,
   ShopCardOffer,
+  ShopFreeOffer,
   ShopLevelConfig,
   ShopPackOffer,
   ShopStateV1,
@@ -54,9 +55,11 @@ export function createInitialShopState(now = Date.now(), initialExp = 0): ShopSt
     level,
     cycleId: 0,
     nextRefreshAt: now,
+    opensInCycle: 0,
     freeRefreshesLeft: cfg.freeRefreshesPerCycle,
     paidRefreshesUsed: 0,
     supplyClaimedCycle: 0,
+    freeOffers: [],
     packOffers: [],
     cardOffers: [],
   };
@@ -187,13 +190,62 @@ export function rollShopOffers(
   if (isTimedCycleReset) {
     shop.cycleId += 1;
     shop.nextRefreshAt = now + cfg.refreshMinutes * 60 * 1000;
+    shop.opensInCycle = 0;
     shop.freeRefreshesLeft = cfg.freeRefreshesPerCycle;
     shop.paidRefreshesUsed = 0;
   }
 
-  // 1) Roll 6 rotating designated-type pack offers across unlocked shelves
   const unlockedPacks = availablePacks.filter((p) => getPackShopPricing(p, shop.level).unlocked);
   const packPool = unlockedPacks.length > 0 ? unlockedPacks : [...availablePacks];
+
+  // 0) Build 3 slow, paced, conditional Free Offers every 5 minutes (only in Shop)
+  if (isTimedCycleReset || !Array.isArray(shop.freeOffers) || shop.freeOffers.length === 0) {
+    const corePack =
+      availablePacks.find((p) => p.id === 'hist:pack:all_eras') ?? packPool[0];
+    const themeCandidates = packPool.filter((p) => p.id !== corePack?.id);
+    const themePack =
+      themeCandidates.length > 0
+        ? themeCandidates[Math.min(themeCandidates.length - 1, Math.floor(rng() * themeCandidates.length))]
+        : corePack;
+
+    const freeOffers: ShopFreeOffer[] = [];
+    if (corePack) {
+      freeOffers.push({
+        id: `free_core_${shop.cycleId}`,
+        kind: 'pack',
+        title: corePack.name,
+        subtitle: '每5分钟限领 1 包',
+        packId: corePack.id,
+        qty: 1,
+        requiredOpens: 0,
+        claimed: false,
+      });
+    }
+    if (themePack) {
+      freeOffers.push({
+        id: `free_theme_${shop.cycleId}`,
+        kind: 'pack',
+        title: themePack.name,
+        subtitle: `${shelfTagLabel(themePack.shelf)} · 需本轮开包 1 次`,
+        packId: themePack.id,
+        qty: 1,
+        requiredOpens: 1,
+        claimed: false,
+      });
+    }
+    freeOffers.push({
+      id: `free_dust_${shop.cycleId}`,
+      kind: 'stardust',
+      title: '活跃星辰津贴',
+      subtitle: '需本轮开包 2 次解锁',
+      qty: cfg.supplyStardust,
+      requiredOpens: 2,
+      claimed: false,
+    });
+    shop.freeOffers = freeOffers;
+  }
+
+  // 1) Roll 6 rotating designated-type pack offers across unlocked shelves
 
   // Ensure shelf diversity: try picking up to 1 pack from distinct shelves first, then fill to 6
   const byShelf = new Map<PackShelf, PackDefinition[]>();

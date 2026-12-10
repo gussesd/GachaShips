@@ -16,6 +16,7 @@ import type {
   PackOddsPreview,
   RarityTier,
   SaveDataV1,
+  ShopFreeOffer,
   ShopLevelConfig,
   ShopStateV1,
   SynergyState,
@@ -370,6 +371,7 @@ export class GachaEngine {
     this.save.stardust = this.getStardust() + stardustEarned;
 
     const shop = this.ensureShopState();
+    shop.opensInCycle = (shop.opensInCycle ?? 0) + countToOpen;
     const { leveledUp: shopLeveledUp } = addShopExp(shop, countToOpen * PACK_OPEN_SHOP_EXP);
     const { leveledUp } = addPlayerExp(this.save, gainedExp + synExp);
 
@@ -432,6 +434,9 @@ export class GachaEngine {
     this.ensureRegistryIndexes();
     const shop = this.ensureShopState(now);
     const hasValidOffers =
+      Array.isArray(shop.freeOffers) &&
+      shop.freeOffers.length > 0 &&
+      shop.freeOffers.every((o) => o.kind !== 'pack' || (o.packId && this.packByIdCache.has(o.packId))) &&
       shop.packOffers.length > 0 &&
       shop.packOffers.every((o) => this.packByIdCache.has(o.packId)) &&
       shop.cardOffers.length > 0 &&
@@ -488,6 +493,44 @@ export class GachaEngine {
     return { ok: true, cost, usedFree, shopLeveledUp };
   }
 
+  hasUnclaimedFreeOffers(now = Date.now()): boolean {
+    const shop = this.getShopState(now);
+    const opens = shop.opensInCycle ?? 0;
+    return (shop.freeOffers ?? []).some((o) => !o.claimed && opens >= (o.requiredOpens ?? 0));
+  }
+
+  claimShopFreeOffer(
+    offerId: string,
+    now = Date.now(),
+  ): { ok: true; offer: ShopFreeOffer; pack?: PackDefinition } | { ok: false; error: string } {
+    this.refreshShopIfDue(now);
+    const shop = this.ensureShopState(now);
+    const offer = (shop.freeOffers ?? []).find((o) => o.id === offerId);
+    if (!offer) return { ok: false, error: '该免费福利已刷新，请领取最新一轮免费包！' };
+    if (offer.claimed) return { ok: false, error: '本轮已领取过该项免费福利，5 分钟刷新后再来！' };
+    const reqOpens = offer.requiredOpens ?? 0;
+    const curOpens = shop.opensInCycle ?? 0;
+    if (curOpens < reqOpens) {
+      return {
+        ok: false,
+        error: `领取条件未达成：本轮需先开启 ${reqOpens} 包（当前 ${curOpens}/${reqOpens}）`,
+      };
+    }
+
+    offer.claimed = true;
+    if (offer.kind === 'stardust') {
+      shop.supplyClaimedCycle = shop.cycleId;
+      this.save.stardust = this.getStardust() + offer.qty;
+      this.touchAndPersist();
+      return { ok: true, offer };
+    }
+    const pack = offer.packId ? this.getPackById(offer.packId) : undefined;
+    if (!pack) return { ok: false, error: '该卡包所属模块已停用' };
+    this.save.packs[pack.id] = (this.save.packs[pack.id] ?? 0) + offer.qty;
+    this.touchAndPersist();
+    return { ok: true, offer, pack };
+  }
+
   claimShopSupply(
     now = Date.now(),
   ): { ok: true; stardust: number; bonusPack: PackDefinition | null } | { ok: false; error: string } {
@@ -498,6 +541,8 @@ export class GachaEngine {
     }
     const cfg = getShopLevelConfig(shop.level);
     shop.supplyClaimedCycle = shop.cycleId;
+    const dustOffer = (shop.freeOffers ?? []).find((o) => o.kind === 'stardust');
+    if (dustOffer) dustOffer.claimed = true;
     this.save.stardust = this.getStardust() + cfg.supplyStardust;
     const bonusPack =
       this.getPackById('hist:pack:all_eras') ?? this.getAvailablePacks()[0] ?? null;
@@ -641,6 +686,30 @@ export class GachaEngine {
     this.save.packs[packId] = (this.save.packs[packId] ?? 0) + 1;
     this.touchAndPersist();
     return available.find((p) => p.id === packId) ?? null;
+  }
+
+  openAllPendingChests(): Array<{ pack: PackDefinition; qty: number }> {
+    const count = Math.max(0, Math.floor(this.save.player.pendingChests));
+    if (count <= 0) return [];
+    const available = this.getAvailablePacks();
+    const packMap = new Map(available.map((p) => [p.id, p]));
+    const ids = new Set(packMap.keys());
+    const tally = new Map<string, number>();
+
+    for (let i = 0; i < count; i++) {
+      const packId = rollChestPackId(ids, this.rng);
+      this.save.packs[packId] = (this.save.packs[packId] ?? 0) + 1;
+      tally.set(packId, (tally.get(packId) ?? 0) + 1);
+    }
+    this.save.player.pendingChests = 0;
+    this.touchAndPersist();
+
+    const won: Array<{ pack: PackDefinition; qty: number }> = [];
+    for (const [pid, qty] of tally.entries()) {
+      const pack = packMap.get(pid);
+      if (pack) won.push({ pack, qty });
+    }
+    return won;
   }
 
   toggleFavorite(cardId: string): boolean {

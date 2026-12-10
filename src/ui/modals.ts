@@ -90,9 +90,10 @@ export class ModalHost {
       '商店等级与星辰说明',
       `
         <div class="modal-paper-card" style="margin-bottom:10px;">
-          <h3>星辰获取与商店经验</h3>
-          <p>重复抽到已收录卡牌自动转化星辰：<strong>${dupLine}</strong>；激活羁绊额外奖 <strong>+15 星辰</strong>；每轮定时刷新可在商店免费领一次补给。</p>
-          <p style="margin-top:4px;">在商店消费 <strong>1 星辰 = +1 商店经验</strong>，每次开包也会累加 <strong>+3 商店经验</strong>；商店升级自动获赠免费刷新次数。</p>
+          <h3>免费获取卡包 & 商店刷新说明</h3>
+          <p><strong>1. 免费领包规则（仅商店内）</strong>：每 <strong>5 分钟</strong>刷新一轮免费货架，按阶梯缓慢领取：① <strong>免费综合包 ×1</strong>（直接限领 1 包）；② <strong>免费主题包 ×1</strong>（需本轮先开包 ≥1 次）；③ <strong>活跃星辰津贴</strong>（需本轮开包 ≥2 次）。</p>
+          <p style="margin-top:4px;"><strong>2. 定时刷新 vs 手动刷新</strong>：每 5 分钟倒计时归零自动补货免费货架并换新；点击「刷新」可立刻更换新的折上折指定卡包与精选未收录单卡（方便蹲打折 SSR/UR）。</p>
+          <p style="margin-top:4px;"><strong>3. 星辰与升级</strong>：重复卡自动转化星辰（<strong>${dupLine}</strong>），激活羁绊 +15 星辰；商店消费 1 星辰 = +1 经验，开 1 包 = +3 经验；点击主页宝箱可一键领取全部累计宝箱卡包。</p>
         </div>
         <div class="shop-lv-list">${rows}</div>
       `,

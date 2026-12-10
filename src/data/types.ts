@@ -267,14 +267,27 @@ export interface ShopLevelConfig {
   unlockSummary: string;
 }
 
+export interface ShopFreeOffer {
+  id: string;
+  kind: 'pack' | 'stardust';
+  title: string;
+  subtitle: string;
+  packId?: string;
+  qty: number;
+  requiredOpens?: number;
+  claimed: boolean;
+}
+
 export interface ShopStateV1 {
   exp: number;
   level: number;
   cycleId: number;
   nextRefreshAt: number;
+  opensInCycle?: number;
   freeRefreshesLeft: number;
   paidRefreshesUsed: number;
   supplyClaimedCycle: number;
+  freeOffers?: ShopFreeOffer[];
   packOffers: ShopPackOffer[];
   cardOffers: ShopCardOffer[];
 }
