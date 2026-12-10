@@ -3343,77 +3343,411 @@ h1 .number {
 @keyframes beam-core-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.6); } }
 @keyframes beam-flow { from { transform: translateY(-50%); } to { transform: translateY(0); } }
 
-/* UR Black Cut-In with Manga Speed Lines & Historic Quote */
+/* UR Cinema Cut-In with Thematic Backlit Silhouettes, Speed Lines & Historic Quote */
 .ur-cutin {
   position: fixed;
   inset: 0;
   z-index: 36;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vh, 20px);
+  padding: clamp(56px, 9vh, 92px) 16px clamp(44px, 7vh, 72px);
   pointer-events: none;
   visibility: hidden;
   opacity: 0;
   overflow: hidden;
-  background: #07061a;
+  background: radial-gradient(circle at 50% 56%, #1b1342 0%, #0b0924 54%, #050412 100%);
+}
+
+/* Cinema letterbox top & bottom frames with gilded hairline */
+.ur-cutin::before,
+.ur-cutin::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: clamp(28px, 6.2vh, 62px);
+  background: #03030c;
+  z-index: 6;
+  transition: transform .36s cubic-bezier(.22, .85, .32, 1);
+}
+
+.ur-cutin::before {
+  top: 0;
+  border-bottom: 1px solid rgba(255, 224, 146, .34);
+  transform: translateY(-100%);
+}
+
+.ur-cutin::after {
+  bottom: 0;
+  border-top: 1px solid rgba(255, 224, 146, .34);
+  transform: translateY(100%);
 }
 
 .ur-cutin.go {
   visibility: visible;
   opacity: 1;
-  transition: opacity .12s ease-out;
+  transition: opacity .16s ease-out;
 }
 
+.ur-cutin.go::before,
+.ur-cutin.go::after {
+  transform: translateY(0);
+}
+
+.ur-cutin.hush::before {
+  transform: translateY(14%);
+}
+
+.ur-cutin.hush::after {
+  transform: translateY(-14%);
+}
+
+/* Ambient radial prism aura behind silhouette */
+.ur-cutin-aura {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: min(120vw, 900px);
+  height: min(82vh, 620px);
+  transform: translate(-50%, -50%) scale(.72);
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(255, 224, 138, .30), rgba(145, 118, 255, .18) 46%, rgba(86, 214, 255, .08) 70%, transparent 100%);
+  filter: blur(20px);
+  opacity: 0;
+  z-index: 1;
+}
+
+.ur-cutin.go .ur-cutin-aura {
+  animation: cutin-aura .7s cubic-bezier(.2, .8, .3, 1) forwards;
+}
+
+.ur-cutin[data-theme="battle"] .ur-cutin-aura {
+  background:
+    radial-gradient(closest-side, rgba(255, 198, 120, .36), rgba(255, 112, 178, .22) 48%, rgba(110, 180, 255, .10) 74%, transparent 100%);
+}
+
+/* Prismatic manga speed lines */
 .ur-cutin i {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: 52%;
   width: 260vmax;
   height: 260vmax;
   margin: -130vmax;
   opacity: 0;
+  z-index: 2;
   background:
-    repeating-conic-gradient(from 0deg, transparent 0deg 2.1deg, #ffffffd9 2.3deg 2.6deg, transparent 2.9deg 4.4deg),
-    repeating-conic-gradient(from 1.3deg, transparent 0deg 5.2deg, #ffffffd9 5.4deg 5.65deg, transparent 5.9deg 7.9deg);
-  -webkit-mask: radial-gradient(closest-side, transparent 9%, #0006 14%, #000 30%);
-  mask: radial-gradient(closest-side, transparent 9%, #0006 14%, #000 30%);
+    repeating-conic-gradient(from 0deg, transparent 0deg 2.2deg, rgba(255, 240, 200, .78) 2.4deg 2.65deg, transparent 2.95deg 4.6deg),
+    repeating-conic-gradient(from 1.3deg, transparent 0deg 5.4deg, rgba(164, 224, 255, .68) 5.6deg 5.82deg, transparent 6.1deg 8.2deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 14%, #0004 22%, #000c 42%);
+  mask: radial-gradient(closest-side, transparent 14%, #0004 22%, #000c 42%);
 }
 
 .ur-cutin.go i {
-  animation: cutin-lines .45s cubic-bezier(.2, .8, .3, 1) both, cutin-shake .1s steps(2) infinite;
+  animation: cutin-lines .45s cubic-bezier(.2, .8, .3, 1) both, cutin-shake .12s steps(2) infinite;
 }
 
 .ur-cutin.hush i {
   animation: none;
   opacity: 0;
+  transition: opacity .12s ease-out;
 }
 
-.ur-cutin p {
+/* Copy block (Kicker seal + quote + gilded divider) sits cleanly above silhouette */
+.ur-cutin-copy {
   position: relative;
-  max-width: min(84vw, 580px);
-  margin: 0;
-  padding: 0 12px;
-  color: #ffffff;
-  font-size: clamp(20px, min(6vw, 6.2vh), 38px);
-  font-weight: 800;
-  line-height: 1.48;
-  letter-spacing: .06em;
-  text-align: center;
-  text-shadow: 0 0 20px #ff8fc8, 0 2px 0 #000000b3;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: min(88vw, 660px);
+  order: 1;
+}
+
+.ur-cutin-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 226, 152, .45);
+  background: rgba(16, 12, 40, .68);
+  color: #ffe8a8;
+  font-size: clamp(11px, 2.6vw, 13px);
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-indent: .24em;
+  text-transform: uppercase;
+  box-shadow: 0 0 18px rgba(255, 210, 120, .28);
   opacity: 0;
 }
 
-.ur-cutin.go p {
-  animation: cutin-line .4s .1s cubic-bezier(.2, .9, .3, 1) both;
+.ur-cutin.go .ur-cutin-kicker {
+  animation: cutin-kicker .38s .04s cubic-bezier(.2, .9, .3, 1) both;
 }
 
-.ur-cutin.hush p {
-  animation: cutin-hold .15s ease-out both;
+.ur-cutin-copy p {
+  position: relative;
+  margin: 0;
+  padding: 0 12px;
+  color: #ffffff;
+  font-size: clamp(19px, min(5.4vw, 5.2vh), 34px);
+  font-weight: 800;
+  line-height: 1.44;
+  letter-spacing: .06em;
+  text-align: center;
+  text-shadow: 0 0 22px rgba(255, 198, 132, .85), 0 0 42px rgba(255, 132, 206, .55), 0 2px 0 #000000cc;
+  opacity: 0;
 }
 
+.ur-cutin.go .ur-cutin-copy p {
+  animation: cutin-line .44s .1s cubic-bezier(.2, .9, .3, 1) both;
+}
+
+.ur-cutin-rule {
+  display: block;
+  width: min(62vw, 340px);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #ffe8a8 25%, #ffffff 50%, #9ee9ff 75%, transparent);
+  box-shadow: 0 0 12px rgba(255, 232, 168, .72);
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.ur-cutin.go .ur-cutin-rule {
+  animation: cutin-rule .55s .14s cubic-bezier(.2, .85, .3, 1) forwards;
+}
+
+/* Thematic backlit silhouette stage directly below the quote */
+.ur-cutin-stage {
+  position: relative;
+  z-index: 3;
+  order: 2;
+  width: min(94vw, 760px);
+  height: clamp(150px, 34vh, 290px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: clamp(-8px, -1.2vh, 0px);
+  filter: drop-shadow(0 0 16px rgba(255, 214, 128, .58)) drop-shadow(0 0 38px rgba(138, 174, 255, .34));
+  opacity: 0;
+}
+
+.ur-cutin[data-theme="figure"] .ur-cutin-stage,
+.ur-cutin[data-theme="battle"] .ur-cutin-stage {
+  width: min(86vw, 520px);
+  height: clamp(185px, 41vh, 330px);
+}
+
+.ur-cutin.go .ur-cutin-stage {
+  opacity: 1;
+  transition: opacity .22s ease-out;
+}
+
+.ur-sil-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Ship: glides majestically across the horizon beneath the text */
+.ur-cutin.go .ur-ship-vessel {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  animation: cutin-ship-glide 1.85s cubic-bezier(.22, .62, .32, 1) both;
+}
+
+.ur-cutin.go .ur-ship-beam {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: cutin-beam-sweep 1.7s ease-in-out both;
+}
+
+.ur-cutin.go .ur-ship-jets {
+  animation: cutin-jets-streak 1.65s cubic-bezier(.16, .75, .28, 1) both;
+}
+
+.ur-cutin.go .ur-sonar-rings circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cutin-sonar-pulse 1.5s ease-out infinite;
+}
+
+.ur-cutin.go .ur-sonar-rings circle:nth-child(2) {
+  animation-delay: .28s;
+}
+
+.ur-cutin.go .ur-sonar-rings circle:nth-child(3) {
+  animation-delay: .56s;
+}
+
+/* Figure: backlit hero silhouette rises with golden astrolabe halo & fluttering cape */
+.ur-cutin.go .ur-fig-hero {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: cutin-fig-rise 1.6s cubic-bezier(.18, .85, .3, 1) both;
+}
+
+.ur-cutin.go .ur-fig-halo {
+  transform-box: view-box;
+  transform-origin: 300px 178px;
+  animation: cutin-halo-spin 2.2s cubic-bezier(.2, .6, .3, 1) both;
+}
+
+.ur-cutin.go .ur-fig-cape-flutter {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: cutin-cape-sway 1.4s ease-in-out infinite alternate;
+}
+
+/* Battle: twin naval sabers slash in from both flanks and clash into a blazing X */
+.ur-cutin.go .ur-saber-left {
+  transform-box: view-box;
+  transform-origin: 320px 182px;
+  animation: cutin-saber-left .28s cubic-bezier(.14, .96, .26, 1.08) both;
+}
+
+.ur-cutin.go .ur-saber-right {
+  transform-box: view-box;
+  transform-origin: 320px 182px;
+  animation: cutin-saber-right .28s cubic-bezier(.14, .96, .26, 1.08) both;
+}
+
+.ur-cutin.go .ur-clash-spark {
+  transform-box: view-box;
+  transform-origin: 320px 182px;
+  opacity: 0;
+  animation: cutin-clash-spark .95s .2s cubic-bezier(.16, .9, .24, 1) both;
+}
+
+.ur-cutin.go .ur-clash-ring {
+  transform-box: view-box;
+  transform-origin: 320px 182px;
+  opacity: 0;
+  animation: cutin-clash-ring .85s .22s cubic-bezier(.18, .82, .28, 1) both;
+}
+
+.ur-cutin.go .ur-clash-ring-2 {
+  animation-delay: .3s;
+}
+
+.ur-cutin.go .ur-battle-crest {
+  transform-box: view-box;
+  transform-origin: 320px 182px;
+  animation: cutin-crest-spin 1.9s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+/* Equipment: swept-wing jets streak or heavy turret locks with HUD crosshairs */
+.ur-cutin.go .ur-equip-flight {
+  animation: cutin-equip-flight 1.7s cubic-bezier(.16, .74, .28, 1) both;
+}
+
+.ur-cutin.go .ur-equip-turret {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  animation: cutin-fig-rise 1.45s cubic-bezier(.18, .85, .3, 1) both;
+}
+
+.ur-cutin.go .ur-equip-hud {
+  transform-box: view-box;
+  transform-origin: 440px 158px;
+  animation: cutin-hud-lock 1.4s cubic-bezier(.18, .84, .28, 1) both;
+}
+
+/* Hush freeze-breath right before the UR drop explosion */
+.ur-cutin.hush .ur-cutin-copy {
+  animation: cutin-hold .22s ease-out forwards;
+}
+
+.ur-cutin.hush .ur-cutin-stage {
+  animation: cutin-stage-hush .22s ease-out forwards;
+}
+
+@keyframes cutin-aura {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
 @keyframes cutin-lines { from { opacity: 0; transform: scale(1.5); } to { opacity: 1; transform: scale(1); } }
-@keyframes cutin-shake { from { transform: rotate(0deg); } to { transform: rotate(1.6deg); } }
+@keyframes cutin-shake { from { transform: rotate(0deg); } to { transform: rotate(1.4deg); } }
+@keyframes cutin-kicker { from { opacity: 0; transform: translateY(-10px) scale(.92); } to { opacity: 1; transform: none; } }
 @keyframes cutin-line { from { opacity: 0; transform: translateY(14px) scale(.92); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes cutin-hold { from { opacity: 1; transform: scale(1); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes cutin-rule { from { opacity: 0; transform: scaleX(0); } to { opacity: .95; transform: scaleX(1); } }
+@keyframes cutin-hold { from { opacity: 1; transform: scale(1); } to { opacity: 1; transform: scale(1.06); filter: brightness(1.18); } }
+@keyframes cutin-stage-hush { from { transform: scale(1); } to { transform: scale(1.07); filter: drop-shadow(0 0 26px rgba(255, 240, 190, .95)) brightness(1.35); } }
+
+@keyframes cutin-ship-glide {
+  0% { opacity: 0; transform: translateX(-28%) translateY(8px) scale(.94); }
+  14% { opacity: 1; }
+  54% { transform: translateX(1%) translateY(-3px) rotate(-.6deg) scale(1.01); }
+  100% { opacity: 1; transform: translateX(22%) translateY(2px) rotate(.45deg) scale(1.04); }
+}
+@keyframes cutin-beam-sweep {
+  0% { opacity: .35; transform: rotate(-6deg); }
+  50% { opacity: .9; transform: rotate(4deg); }
+  100% { opacity: .55; transform: rotate(-2deg); }
+}
+@keyframes cutin-jets-streak {
+  0% { opacity: 0; transform: translate(-72px, 34px) scale(.92); }
+  18% { opacity: 1; }
+  100% { opacity: 1; transform: translate(56px, -24px) scale(1.05); }
+}
+@keyframes cutin-sonar-pulse {
+  0% { transform: scale(.55); opacity: .75; }
+  100% { transform: scale(1.32); opacity: 0; }
+}
+@keyframes cutin-fig-rise {
+  0% { opacity: 0; transform: translateY(38px) scale(.9); filter: blur(5px); }
+  26% { opacity: 1; filter: none; }
+  100% { opacity: 1; transform: translateY(-2px) scale(1.04); }
+}
+@keyframes cutin-halo-spin {
+  from { opacity: 0; transform: scale(.78) rotate(-18deg); }
+  30% { opacity: 1; }
+  to { opacity: 1; transform: scale(1.05) rotate(32deg); }
+}
+@keyframes cutin-cape-sway {
+  from { transform: skewX(0deg) scaleX(1); }
+  to { transform: skewX(-4deg) scaleX(1.04); }
+}
+@keyframes cutin-saber-left {
+  0% { opacity: 0; transform: translate(-180px, 120px) rotate(-24deg) scale(.84); }
+  75% { opacity: 1; transform: translate(8px, -6px) rotate(3deg) scale(1.02); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes cutin-saber-right {
+  0% { opacity: 0; transform: translate(180px, 120px) rotate(24deg) scale(.84); }
+  75% { opacity: 1; transform: translate(-8px, -6px) rotate(-3deg) scale(1.02); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes cutin-clash-spark {
+  0% { opacity: 0; transform: scale(.15) rotate(-18deg); }
+  18% { opacity: 1; transform: scale(1.26) rotate(6deg); }
+  55% { opacity: .92; transform: scale(.96) rotate(12deg); }
+  100% { opacity: .72; transform: scale(1.04) rotate(16deg); }
+}
+@keyframes cutin-clash-ring {
+  0% { opacity: .95; transform: scale(.25); }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+@keyframes cutin-crest-spin {
+  from { opacity: 0; transform: scale(.72) rotate(-22deg); }
+  30% { opacity: 1; }
+  to { opacity: 1; transform: scale(1.06) rotate(20deg); }
+}
+@keyframes cutin-equip-flight {
+  0% { opacity: 0; transform: translate(-115px, 48px) scale(.92); }
+  18% { opacity: 1; }
+  100% { opacity: 1; transform: translate(82px, -32px) scale(1.06); }
+}
+@keyframes cutin-hud-lock {
+  0% { opacity: 0; transform: scale(1.38) rotate(-36deg); }
+  35% { opacity: 1; transform: scale(.98) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1.02) rotate(16deg); }
+}
 
 /* SSR & UR Multi-Pull Center Spotlight Card */
 .ten-feature {

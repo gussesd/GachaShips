@@ -44,12 +44,13 @@
 | `src/engine/progression.ts` | 经验升级、升级宝箱、羁绊判定与 12 条奖杯计算 | 否 | `src/data/index.ts`, `src/engine/probability.ts` | `src/engine/index.ts` | — |
 | `src/engine/storage.ts` | `localStorage` 存档读写、JSON 校验导入导出与 `OC1` 分享码编解码 | 否 | `src/data/index.ts` | `src/engine/index.ts` | — |
 | `src/engine/gachaEngine.ts` | 抽卡核心类 `GachaEngine` 状态编排 | 否 | `src/data/index.ts`, `src/modules/index.ts`, `src/engine/*` | `src/engine/index.ts` | — |
-| `src/render/index.ts` | 表现引擎域总接口，导出 3D 撕包、卡包缩略图、双模卡面、雷达、粒子演出 (`FxOverlay`/`FX_PALETTES`)、分享图与音效 | 是 | `src/data/index.ts`, `src/render/*` | `src/ui/index.ts` | 纯表现无状态 |
+| `src/render/index.ts` | 表现引擎域总接口，导出 3D 撕包、卡包缩略图、双模卡面、雷达、粒子演出 (`FxOverlay`/`FX_PALETTES`)、UR 主题剪影过场 (`buildUrCutinView`)、分享图与音效 | 是 | `src/data/index.ts`, `src/render/*` | `src/ui/index.ts` | 纯表现无状态 |
 | `src/render/pack3d.ts` | WebGL 3D 金属箔撕包着色器、Canvas 封面、缩略图缓存与 2D 降级 | 否 | `src/data/index.ts` | `src/render/index.ts` | — |
 | `src/render/cardArt.ts` | 原图优先 / 海军剪影双模卡面视口 HTML 生成（大卡 / 图鉴缩略 / 连开 5 列展板三规格） | 否 | `src/data/index.ts` | `src/render/index.ts` | — |
 | `src/render/radarSvg.ts` | 暖纸深墨 6 维性能雷达图 SVG 与分级标注生成器 | 否 | `src/data/index.ts` | `src/render/index.ts` | — |
 | `src/render/particles.ts` | 全屏 Canvas 揭晓粒子叠加层（极光流带、棱镜碎片、落樱/金瓣、上升气泡、冲击波与常驻漂浮钩子） | 否 | `src/data/index.ts` | `src/render/index.ts` | — |
-| `src/render/audio.ts` | Web Audio API 撕包、翻牌、SSR 铺垫、UR 三段心跳蓄力/重低音坠落/全息扫光与舰钟和弦合成音效 | 否 | `src/data/index.ts` | `src/render/index.ts` | — |
+| `src/render/audio.ts` | Web Audio API 撕包、翻牌、SSR 铺垫、UR 三段心跳蓄力/品类专属过场音效（汽笛/交锋/弦乐/雷达）/重低音坠落与舰钟和弦合成音效 | 否 | `src/data/index.ts` | `src/render/index.ts` | — |
+| `src/render/urCutin.ts` | UR 黑屏语录过场的品类专属逆光剪影舞台生成器（舰船巡航/人物浮现/双剑交锋/装备火控） | 否 | `src/data/index.ts` | `src/render/index.ts` | 零外部图加载延迟 |
 | `src/render/shareCanvas.ts` | 同域名 600×840 分享卡 PNG 合成与 12×12 码绘制 | 否 | `src/data/index.ts` | `src/render/index.ts` | 零跨域污染 |
 | `src/ui/index.ts` | 界面域总接口，复刻 `100bcards` 单列布局、PC 兼容卡包槽、SR/SSR/UR 分级开包演出、连开 5 列翻牌展板、市场、图鉴与奖杯 | 是 | `src/data/index.ts`, `src/engine/index.ts`, `src/render/index.ts`, `src/ui/*` | `src/app/main.ts`, `src/editor/main.ts` | — |
 | `src/ui/cardDetail.ts` | 实体 1:2 印刷卡面（纸边/麻布/金属/SSR星芒/UR全息锡箔溶解与流光）与 3D 倾斜交互 | 否 | `src/data/index.ts`, `src/render/index.ts` | `src/ui/index.ts` | — |

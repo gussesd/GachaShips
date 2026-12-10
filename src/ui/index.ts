@@ -21,6 +21,8 @@ import {
   FxOverlay,
   PackStageRenderer,
   SoundEngine,
+  buildUrCutinView,
+  formatUrCutinCopyHtml,
   getPackThumbDataUrl,
   renderCardMediaHtml,
 } from '../render/index.ts';
@@ -147,7 +149,8 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
   const tenBeamEl = document.getElementById('tenBeam');
   const tenFeatureEl = document.getElementById('tenFeature');
   const urCutinEl = document.getElementById('urCutin');
-  const urCutinLine = urCutinEl?.querySelector('p') ?? null;
+  const urCutinStage = urCutinEl?.querySelector<HTMLElement>('.ur-cutin-stage') ?? null;
+  const urCutinCopy = urCutinEl?.querySelector<HTMLElement>('.ur-cutin-copy') ?? null;
   const urSplashEl = document.getElementById('urSplash');
 
   root.innerHTML = `
@@ -284,7 +287,10 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
   }
 
   function hideCutin(): void {
-    urCutinEl?.classList.remove('go', 'hush');
+    if (!urCutinEl) return;
+    urCutinEl.classList.remove('go', 'hush');
+    urCutinEl.removeAttribute('data-theme');
+    urCutinEl.removeAttribute('data-variant');
   }
 
   function clearFeatureOverlay(): void {
@@ -331,16 +337,19 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
   }
 
   function scheduleUrCutin(card: NavalCard, snapIndex: number, startMs = 0): void {
-    const snap = card.snapshots[snapIndex] ?? card.snapshots[0];
-    const quote = snap?.quote ? `「${snap.quote}」` : card.name;
-    scheduleCeremony(startMs + 650, () => {
-      if (!urCutinEl || !urCutinLine) return;
-      urCutinLine.textContent = quote;
-      urCutinEl.classList.remove('hush');
+    const view = buildUrCutinView(card, snapIndex);
+    scheduleCeremony(startMs + 380, () => {
+      if (!urCutinEl || !urCutinStage || !urCutinCopy) return;
+      urCutinEl.dataset.theme = view.theme;
+      urCutinEl.dataset.variant = view.subVariant;
+      urCutinStage.innerHTML = view.stageHtml;
+      urCutinCopy.innerHTML = formatUrCutinCopyHtml(view);
+      urCutinEl.classList.remove('hush', 'go');
       void urCutinEl.offsetWidth;
       urCutinEl.classList.add('go');
+      sound.playUrCutinAccent(card.category);
     });
-    scheduleCeremony(startMs + 1750, () => {
+    scheduleCeremony(startMs + 2000, () => {
       urCutinEl?.classList.add('hush');
     });
   }
@@ -484,7 +493,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
     [0, 620, 1200, 1620].forEach((d, i) => scheduleCeremony(d + 280, () => pulse(i, 0.34 + i * 0.1)));
     scheduleUrCutin(card, snapIndex, 0);
 
-    scheduleCeremony(1950, () => {
+    scheduleCeremony(2220, () => {
       hideCutin();
       sound.playUrDrop();
       fireSplash('UR', 'ur');
@@ -502,12 +511,12 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       });
     });
 
-    scheduleCeremony(3200, () => {
+    scheduleCeremony(3470, () => {
       cardEl?.classList.add('foil');
       present();
     });
 
-    scheduleCeremony(4100, () => {
+    scheduleCeremony(4370, () => {
       sound.playUrShimmer();
       cardEl?.classList.add('dissolve');
       const rect = cardEl?.getBoundingClientRect();
@@ -535,7 +544,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       }
     });
 
-    scheduleCeremony(5350, () => {
+    scheduleCeremony(5620, () => {
       cardEl?.classList.remove('foil', 'dissolve');
       sound.playReveal(4);
       fx.ripples(cx, cy, FX_PALETTES.holo, 6, big * 1.05, 2.3, 0.2);
@@ -1413,7 +1422,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
         scheduleCeremony(d + 280, () => fx.ripples(cx, cy, [FX_PALETTES.holo[k % 6]], 1, big * (0.34 + k * 0.1), 0.9, 0)),
       );
       scheduleUrCutin(it.card, it.snapshotIndex, 0);
-      scheduleCeremony(1950, () => {
+      scheduleCeremony(2220, () => {
         hideCutin();
         sound.playUrDrop();
         fireFlash(4);
@@ -1434,7 +1443,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
         fx.petalRain(36);
         scheduleCeremony(650, () => fx.petalRain(18));
       });
-      landAfter(3700);
+      landAfter(3950);
     };
 
     const skipBatchCeremony = () => {

@@ -16,7 +16,7 @@
 | `data` | `src/data/index.ts` | 否 | 领域类型定义、时代/阵营/品类常量、剪影清单、`resolveAssetUrl` | 纯只读契约层，无业务逻辑 |
 | `modules` | `src/modules/index.ts` | 否 | `ModuleRegistry`、按配置与构建开关聚合 `history-core`、`legend-voyage`、`media-cinema` 与四大游戏模块 | 隔离史实、传奇、影史与游戏模块 |
 | `engine` | `src/engine/index.ts` | 否 | `GachaEngine`、抽卡概率与三层保底、评分、羁绊/奖杯、星辰商店与定时刷新/兑换、存档读写与分享码 | 核心状态唯一来源，严禁依赖 DOM |
-| `render` | `src/render/index.ts` | 否 | `PackStageRenderer` (WebGL 3D 撕包)、`getPackThumbDataUrl`、双模卡面、`renderRadarSvg`、`FxOverlay`、`FX_PALETTES`、`SoundEngine`、`renderShareCardCanvas` | 纯表现层，禁止篡改业务状态 |
+| `render` | `src/render/index.ts` | 否 | `PackStageRenderer` (WebGL 3D 撕包)、`getPackThumbDataUrl`、双模卡面、`renderRadarSvg`、`FxOverlay`、`FX_PALETTES`、`buildUrCutinView` / `formatUrCutinCopyHtml`（UR 剪影过场）、`SoundEngine`、`renderShareCardCanvas` | 纯表现层，禁止篡改业务状态 |
 | `ui` | `src/ui/index.ts` | 否 | `mountAppUI`、`renderFullCardHtml`、`bindCardTilt`（开包台/市场/图鉴/奖杯/弹窗） | 仅读取 `engine` 状态并派发意图 |
 | `app` | `src/app/main.ts` | — | 主应用启动装配与依赖注入 | 组合根 |
 | `editor` | `src/editor/main.ts` | — | 本地可视化配卡预览器（`/editor.html`） | 仅调用各域总接口 |

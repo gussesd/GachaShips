@@ -1,4 +1,4 @@
-import type { RarityTier } from '../data/index.ts';
+import type { CardCategory, RarityTier } from '../data/index.ts';
 
 export class SoundEngine {
   private ctx: AudioContext | null = null;
@@ -119,6 +119,61 @@ export class SoundEngine {
         this.tone(ctx, 'triangle', f, f * 1.02, now + offset, 0.55, 0.036, 0.12);
       });
     }
+  }
+
+  playUrCutinAccent(category: CardCategory): void {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    if (category === 'battle') {
+      // Timed +0.22s to exact saber crossing impact: bright steel clang + metallic harmonic shimmer
+      const hit = now + 0.22;
+      const dur = 0.22;
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) {
+        ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ch.length * 0.25));
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(3600, hit);
+      bp.Q.value = 3.2;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.14, hit);
+      g.gain.exponentialRampToValueAtTime(0.0008, hit + dur);
+      noise.connect(bp).connect(g).connect(ctx.destination);
+      noise.start(hit);
+
+      this.tone(ctx, 'triangle', 1780, 1690, hit, 0.52, 0.065, 0.004);
+      this.tone(ctx, 'sine', 2680, 2610, hit + 0.008, 0.44, 0.048, 0.004);
+      this.tone(ctx, 'sine', 4180, 3980, hit + 0.014, 0.3, 0.03, 0.004);
+      return;
+    }
+
+    if (category === 'ship') {
+      // Distant majestic ship horn harmonic fifth as the hull glides beneath the quote
+      const t = now + 0.08;
+      this.tone(ctx, 'triangle', 110, 108.5, t, 1.15, 0.075, 0.24);
+      this.tone(ctx, 'sine', 164.81, 163, t + 0.04, 1.08, 0.055, 0.26);
+      this.tone(ctx, 'sine', 220, 218, t + 0.08, 0.95, 0.032, 0.24);
+      return;
+    }
+
+    if (category === 'figure') {
+      // Solemn backlit heroic fifth swell
+      const t = now + 0.06;
+      [293.66, 440, 587.33].forEach((f, idx) => {
+        this.tone(ctx, 'sine', f * 0.985, f, t + idx * 0.05, 0.92, 0.036, 0.22);
+      });
+      return;
+    }
+
+    // Equipment: sleek radar/turbine sweep
+    this.tone(ctx, 'sine', 460, 1420, now + 0.05, 0.62, 0.048, 0.12);
+    this.tone(ctx, 'triangle', 920, 1840, now + 0.14, 0.46, 0.03, 0.1);
   }
 
   playUrDrop(): void {
