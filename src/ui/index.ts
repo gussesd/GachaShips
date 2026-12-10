@@ -1650,7 +1650,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       return;
     }
 
-    const { card, snapIndex, score, isNew, triggeredPity, stardustRefund } = singleDetail;
+    const { card, snapIndex, score, isNew, triggeredPity } = singleDetail;
     const grade = RARITIES[card.rarity].key;
     const entry = engine.getSave().collection[card.id];
     const linked = card.linkedCardId ? engine.getCardById(card.linkedCardId) : undefined;
@@ -1700,14 +1700,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
             .join('')}</span>`
         : '';
 
-    const deckPack = deck ? engine.getPackById(deck.packId) : undefined;
-    const canOpenAnotherSingle = Boolean(deckPack && engine.getPackCount(deckPack.id) >= 1);
-    const primaryLabel =
-      deck && remainingInDeck > 0
-        ? '下一张'
-        : canOpenAnotherSingle
-          ? '再来一包'
-          : '返回开包';
+    const primaryLabel = deck && remainingInDeck > 0 ? '下一张' : '返回开包';
 
     const backLabel =
       returnTabAfterDetail === 'reveal' && revealBatch
@@ -1719,6 +1712,29 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
             : returnTabAfterDetail === 'market'
               ? '返回商店'
               : '返回开包';
+
+    const shareRowHtml =
+      returnTabAfterDetail === 'home'
+        ? deck && deckTotal > 1 && remainingInDeck === 0
+          ? `<div class="share-row">
+               <button type="button" class="share-button" id="deckSummaryBtn"><span>本包汇总 (${deckTotal}张)</span></button>
+             </div>`
+          : ''
+        : `<div class="share-row">
+            <button type="button" class="share-button" data-action="inspect-specs">
+              ${icon('specs')}<span>档案参数</span>
+            </button>
+            ${
+              linked
+                ? `<button type="button" class="share-button linked" data-action="jump-linked" data-card-id="${linked.id}">对照：${escapeHtml(linked.name)} ↔</button>`
+                : ''
+            }
+            ${
+              entry
+                ? `<button type="button" class="share-button" data-action="open-share">${icon('share')}<span>分享卡片</span></button>`
+                : ''
+            }
+          </div>`;
 
     mainView.innerHTML = `
       <section class="result ${holdForBuild ? 'ceremony-hold' : ''}" id="resultView" aria-label="海战档案卡">
@@ -1738,27 +1754,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
           ${cardHtml}
         </div>
 
-        <div class="share-row">
-          ${!isNew && stardustRefund && stardustRefund > 0
-        ? `<span class="share-button dust-gain notranslate" translate="no">重复转化 +${stardustRefund} ✦ 星辰</span>`
-        : ''
-      }
-          <button type="button" class="share-button" data-action="inspect-specs">
-            ${icon('specs')}<span>档案参数</span>
-          </button>
-          ${linked
-        ? `<button type="button" class="share-button linked" data-action="jump-linked" data-card-id="${linked.id}">对照：${escapeHtml(linked.name)} ↔</button>`
-        : ''
-      }
-          ${entry
-        ? `<button type="button" class="share-button" data-action="open-share">${icon('share')}<span>分享卡片</span></button>`
-        : ''
-      }
-          ${deck && deckTotal > 1 && remainingInDeck === 0
-        ? `<button type="button" class="share-button" id="deckSummaryBtn"><span>本包汇总 (${deckTotal}张)</span></button>`
-        : ''
-      }
-        </div>
+        ${shareRowHtml}
 
         ${returnTabAfterDetail === 'home'
         ? `<div class="cta-row">
@@ -1876,11 +1872,6 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
         return;
       }
       sound.playClick();
-      if (deckPack && canOpenAnotherSingle) {
-        clearCeremony();
-        performOpenPack(deckPack, 1);
-        return;
-      }
       clearCeremony();
       revealBatch = null;
       revealDeck = null;
