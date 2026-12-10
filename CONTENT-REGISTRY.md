@@ -33,6 +33,7 @@
 | --- | --- | --- | --- | --- |
 | `public/catalog/manifest.json` & `public/catalog/shards/*.json` | 百万级分片扩展档案（14 个紧凑元组分片，**33,756 张**全船舶/海战有图档案，总分片仅 ~6.3 MB） | `history-core` | `src/modules/index.ts` (`loadExternalCatalogShards`) | Wikimedia Commons + 多语种 Wikipedia | 按需后台流式水合，不打入首屏 JS |
 | `public/assets/silhouettes/*.svg` | 28 个海军识别手册剪影 | 矢量 `672×352` | `src/data/index.ts` (`resolveSilhouetteUrl`) | 兼任剪影模式与外图失效兜底 |
+| `public/favicon.png`, `public/favicon-32.png` & `public/apple-touch-icon.png` | 网页标签页与主屏徽标（黄金三桅帆船 × 航海罗盘珐琅徽标） | 32×32 / 64×64 透明圆角 PNG + 180×180 主屏 PNG | `index.html`, `editor.html` | 适配 PC 浏览器浅/深色页签与移动端桌面图标 |
 | `public/assets/cards/history/**/*.webp` | 1,239 张核心史实同域名原图（仅图纸 `H-44` 保留蓝图剪影） | `672×352` WebP (≤50 KB) | `src/data/index.ts` (`resolveAssetUrl`) | 均含 PD/CC0/CC-BY/CC-BY-SA 溯源 |
 | `public/assets/cards/wows/ship/*.webp` | 809 张同域名 WoWS 透明底船图（809/809） | `672×352` WebP (≤50 KB) | `src/data/index.ts` (`resolveAssetUrl`) | 免 Key 从 WoWS Wiki 13 系别同步压缩 |
 | `public/assets/cards/azurlane/ship/*.webp` | 613 张碧蓝航线全角色立绘（9.19 MB，均 15.3 KB） | `672×352` WebP (≤34 KB) | `src/data/index.ts` (`resolveAssetUrl`) | 透明边缘裁剪 + 蓝海虚化氛围装裱，零裁头 |
