@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T09:35:28.688Z",
+  "generatedAt": "2026-12-10T07:20:26.181Z",
   "totalExternalCards": 33756,
   "localWebpBudgetMB": 600,
-  "localWebpCount": 4602,
-  "remoteCdnCount": 29154,
+  "localWebpCount": 22904,
+  "remoteCdnCount": 10852,
   "shards": [
     {
       "id": "history-000",

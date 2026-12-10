@@ -8,6 +8,7 @@ export interface UrCutinView {
   subVariant: string;
   kicker: string;
   quote: string;
+  isLongQuote: boolean;
   stageHtml: string;
 }
 
@@ -669,9 +670,76 @@ function renderEquipmentSvg(variant: 'aircraft' | 'ordnance'): string {
     </svg>`;
 }
 
+function visualUnits(text: string): number {
+  let units = 0;
+  for (const ch of text) {
+    units += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1 : 0.54;
+  }
+  return units;
+}
+
+/**
+ * Compact encyclopedic / overly long quotes into a punchy 1-2 line cinema cut-in subtitle
+ * without altering the underlying card archive data.
+ */
+export function compactCutinQuote(raw: string, fallbackName: string): { quote: string; isLong: boolean } {
+  let text = (raw || '').trim();
+  if (!text) return { quote: fallbackName, isLong: visualUnits(fallbackName) > 16 };
+
+  // Strip Wikipedia citation markers & lengthy foreign-language / lifespan parentheticals
+  text = text
+    .replace(/\[[^\]]{1,8}\]/g, '')
+    .replace(/（[^）]{6,}）/g, '')
+    .replace(/\([^)]{12,}\)/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/[，、,;；]+\s*([，。！？；,.!?])/g, '$1')
+    .replace(/^[，。、,;；:\s]+/, '')
+    .trim();
+
+  if (!text) text = fallbackName;
+
+  const MAX_UNITS = 26; // ~24-26 Chinese chars or ~48 English chars -> strictly 1-2 clean lines on mobile & desktop
+  if (visualUnits(text) > MAX_UNITS) {
+    // 1) Prefer first complete sentence/clause ending in 。/；/！/？/. if informative enough
+    const firstSentence = text.match(/^(.+?)(?:[。；！？]|(?:\.\s))/);
+    if (firstSentence && visualUnits(firstSentence[1]) >= 8 && visualUnits(firstSentence[1]) <= MAX_UNITS + 2) {
+      text = firstSentence[1].trim();
+    } else {
+      // 2) Truncate gracefully at a natural punctuation or word boundary within MAX_UNITS
+      let acc = '';
+      let units = 0;
+      let lastBreakIdx = -1;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const u = /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1 : 0.54;
+        if (units + u > MAX_UNITS - 1) break;
+        acc += ch;
+        units += u;
+        if (/[，、,；;—\s]/.test(ch) && units >= 10) {
+          lastBreakIdx = acc.length - 1;
+        }
+      }
+      const sliced = (lastBreakIdx > 0 ? acc.slice(0, lastBreakIdx) : acc)
+        .replace(/\b(?:with|at|of|the|a|an|in|on|to|by|and|for|from|as|into|during|between|after|before)\s*$/i, '')
+        .replace(/[，、,;；—:\s]+$/, '')
+        .trim();
+      text = sliced ? `${sliced}…` : fallbackName;
+    }
+  }
+
+  // Strip outer quotes if already wrapped so we don't double-wrap 「「...」」
+  text = text.replace(/^[「『"“]+|[」』"”]+$/g, '').trim() || fallbackName;
+  const wrapped = `「${text}」`;
+  return { quote: wrapped, isLong: visualUnits(text) > 16 };
+}
+
 export function buildUrCutinView(card: NavalCard, snapIndex: number): UrCutinView {
   const snap = card.snapshots[snapIndex] ?? card.snapshots[0];
-  const quote = snap?.quote ? `「${snap.quote}」` : card.name;
+  const compacted = snap?.quote
+    ? compactCutinQuote(snap.quote, card.name)
+    : { quote: card.name, isLong: visualUnits(card.name) > 16 };
+  const quote = compacted.quote;
+  const isLongQuote = compacted.isLong;
   const yearLabel = snap ? formatYear(snap.year) : '';
   const seal = card.moduleId === 'media-cinema' ? '银幕传奇' : CATEGORY_SEAL[card.category];
   const kicker = yearLabel ? `UR · ${yearLabel} · ${seal}` : `UR · ${seal}`;
@@ -683,6 +751,7 @@ export function buildUrCutinView(card: NavalCard, snapIndex: number): UrCutinVie
       subVariant,
       kicker,
       quote,
+      isLongQuote,
       stageHtml: renderShipSvg(subVariant),
     };
   }
@@ -694,6 +763,7 @@ export function buildUrCutinView(card: NavalCard, snapIndex: number): UrCutinVie
       subVariant,
       kicker,
       quote,
+      isLongQuote,
       stageHtml: renderFigureSvg(subVariant),
     };
   }
@@ -705,6 +775,7 @@ export function buildUrCutinView(card: NavalCard, snapIndex: number): UrCutinVie
       subVariant: isCinema ? 'cinema' : 'clash',
       kicker,
       quote,
+      isLongQuote,
       stageHtml: renderBattleSvg(isCinema),
     };
   }
@@ -715,10 +786,12 @@ export function buildUrCutinView(card: NavalCard, snapIndex: number): UrCutinVie
     subVariant,
     kicker,
     quote,
+    isLongQuote,
     stageHtml: renderEquipmentSvg(subVariant),
   };
 }
 
 export function formatUrCutinCopyHtml(view: UrCutinView): string {
-  return `<span class="ur-cutin-kicker">✦ ${escapeHtml(view.kicker)} ✦</span><p>${escapeHtml(view.quote)}</p><span class="ur-cutin-rule" aria-hidden="true"></span>`;
+  const cls = view.isLongQuote ? ' class="compact"' : '';
+  return `<span class="ur-cutin-kicker">✦ ${escapeHtml(view.kicker)} ✦</span><p${cls}>${escapeHtml(view.quote)}</p><span class="ur-cutin-rule" aria-hidden="true"></span>`;
 }

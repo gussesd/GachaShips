@@ -3461,6 +3461,7 @@ h1 .number {
 .ur-cutin-copy {
   position: relative;
   z-index: 4;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3497,11 +3498,22 @@ h1 .number {
   color: #ffffff;
   font-size: clamp(19px, min(5.4vw, 5.2vh), 34px);
   font-weight: 800;
-  line-height: 1.44;
+  line-height: 1.4;
   letter-spacing: .06em;
   text-align: center;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   text-shadow: 0 0 22px rgba(255, 198, 132, .85), 0 0 42px rgba(255, 132, 206, .55), 0 2px 0 #000000cc;
   opacity: 0;
+}
+
+.ur-cutin-copy p.compact {
+  font-size: clamp(16px, min(4.3vw, 4vh), 26px);
+  line-height: 1.42;
+  letter-spacing: .04em;
 }
 
 .ur-cutin.go .ur-cutin-copy p {
@@ -3527,8 +3539,10 @@ h1 .number {
   position: relative;
   z-index: 3;
   order: 2;
+  flex: 0 1 auto;
   width: min(94vw, 760px);
-  height: clamp(150px, 34vh, 290px);
+  height: clamp(140px, 34vh, 290px);
+  min-height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3540,7 +3554,7 @@ h1 .number {
 .ur-cutin[data-theme="figure"] .ur-cutin-stage,
 .ur-cutin[data-theme="battle"] .ur-cutin-stage {
   width: min(86vw, 520px);
-  height: clamp(185px, 41vh, 330px);
+  height: clamp(170px, 40vh, 320px);
 }
 
 .ur-cutin.go .ur-cutin-stage {
