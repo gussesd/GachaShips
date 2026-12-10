@@ -1,11 +1,13 @@
 import {
   CATEGORIES,
+  DUPLICATE_STARDUST,
   EQUIP_TYPE_LABELS,
   ERAS,
   FACTIONS,
   FATE_LABELS,
   FIGURE_ROLE_LABELS,
   RARITIES,
+  SHOP_LEVELS,
   formatYearSpan,
 } from '../data/index.ts';
 import type { NavalCard, TraitDefinition } from '../data/index.ts';
@@ -61,6 +63,40 @@ export class ModalHost {
       if (e.target === e.currentTarget) this.close();
     });
     return this.root.querySelector('.dialog-body')!;
+  }
+
+  openShopLevelsModal(engine: GachaEngine): void {
+    const shop = engine.getShopState();
+    const dupLine = RARITIES.map((r, i) => `${r.key} +${DUPLICATE_STARDUST[i]}`).join(' · ');
+    const rows = SHOP_LEVELS.map((cfg) => {
+      const current = cfg.level === shop.level;
+      const unlocked = cfg.level <= shop.level;
+      const discText = cfg.discountPct > 0 ? `${(100 - cfg.discountPct) / 10}折` : '原价';
+      const maxR = RARITIES[cfg.maxFeaturedRarity].key;
+      const maxDirect = RARITIES[cfg.maxDirectExchangeRarity].key;
+      return `
+        <div class="shop-lv-row ${current ? 'is-cur' : unlocked ? 'is-done' : 'is-lock'}">
+          <div class="shop-lv-head">
+            <b>Lv.${cfg.level}</b>
+            <span>门槛 ${cfg.expRequired} 经验</span>
+            <em class="shop-lv-tags">${discText} · ${cfg.refreshMinutes}分刷新 · 精选${cfg.featuredCardSlots}槽(最高${maxR}) · 直兑最高${maxDirect}</em>
+          </div>
+          <p>${escapeHtml(cfg.unlockSummary)}</p>
+        </div>
+      `;
+    }).join('');
+
+    this.openBox(
+      '商店等级与星辰说明',
+      `
+        <div class="modal-paper-card" style="margin-bottom:10px;">
+          <h3>星辰获取与商店经验</h3>
+          <p>重复抽到已收录卡牌自动转化星辰：<strong>${dupLine}</strong>；激活羁绊额外奖 <strong>+15 星辰</strong>；每轮定时刷新可在商店免费领一次补给。</p>
+          <p style="margin-top:4px;">在商店消费 <strong>1 星辰 = +1 商店经验</strong>，每次开包也会累加 <strong>+3 商店经验</strong>；商店升级自动获赠免费刷新次数。</p>
+        </div>
+        <div class="shop-lv-list">${rows}</div>
+      `,
+    );
   }
 
   openOddsModal(engine: GachaEngine, packId: string): void {

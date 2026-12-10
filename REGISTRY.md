@@ -36,7 +36,8 @@
 | `src/modules/legendVoyage.ts` | 聚合 `content/legend-voyage/` 神话名船、海盗与大航海家模块 JSON 数据（214 卡 / 3 包） | 否 | `@content/legend-voyage/*`, `src/data/index.ts` | `src/modules/index.ts` | 独立分包 `catalog-legend` |
 | `src/modules/mediaCinema.ts` | 聚合 `content/media-cinema/` 航海与海战经典电影模块 JSON 数据（180 卡 / 4 包） | 否 | `@content/media-cinema/*`, `src/data/index.ts` | `src/modules/index.ts` | 独立分包 `catalog-cinema` |
 | `src/modules/registry.ts` | 可插拔模块注册表、`Map` O(1) 卡片检索、版本化缓存、`WeakMap` 搜索索引与动态分片追加 | 否 | `src/data/index.ts` | `src/modules/index.ts` | 支持 10万–100万级图鉴 |
-| `src/engine/index.ts` | 引擎域总接口，封装抽卡、评分、保底、羁绊、奖杯与 IndexedDB/localStorage 双层存档 | 是 | `src/data/index.ts`, `src/modules/index.ts`, `src/engine/*` | `src/app/main.ts`, `src/ui/index.ts`, `src/editor/main.ts` | 纯逻辑零 DOM |
+| `src/engine/index.ts` | 引擎域总接口，封装抽卡、评分、保底、羁绊、奖杯、星辰商店经济与 IndexedDB/localStorage 双层存档 | 是 | `src/data/index.ts`, `src/modules/index.ts`, `src/engine/*` | `src/app/main.ts`, `src/ui/index.ts`, `src/editor/main.ts` | 纯逻辑零 DOM |
+| `src/engine/shop.ts` | 商店 Lv.1–10 等级成长、定时轮换、免费/星辰刷新、指定卡包与定向单卡兑换纯逻辑 | 否 | `src/data/index.ts`, `src/engine/probability.ts` | `src/engine/gachaEngine.ts`, `src/engine/storage.ts`, `src/engine/index.ts` | 零 DOM，O(1) 稀有度桶抽样 |
 | `src/engine/idbStorage.ts` | 零依赖原生 `IndexedDB` 大容量存档持久化层 | 否 | 无 | `src/engine/storage.ts` | 突破 5MB 限制，支持百万收藏 |
 | `src/engine/scoring.ts` | 卡牌 0–200 综合评分计算 | 否 | `src/data/index.ts` | `src/engine/index.ts` | — |
 | `src/engine/probability.ts` | 等级成长概率插值、三层保底、防重复倾斜与卡包过滤 | 否 | `src/data/index.ts` | `src/engine/index.ts`, `scripts/validate-content.ts` | — |

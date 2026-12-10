@@ -1,4 +1,10 @@
-import { RARITIES } from '../data/index.ts';
+import {
+  DUPLICATE_STARDUST,
+  INITIAL_STARDUST,
+  PACK_OPEN_SHOP_EXP,
+  RARITIES,
+  SYNERGY_STARDUST_BONUS,
+} from '../data/index.ts';
 import type {
   CardCategory,
   CollectionFilter,
@@ -10,6 +16,8 @@ import type {
   PackOddsPreview,
   RarityTier,
   SaveDataV1,
+  ShopLevelConfig,
+  ShopStateV1,
   SynergyState,
   TraitDefinition,
   TrophyState,
@@ -33,6 +41,16 @@ import {
 } from './progression.ts';
 import { computeCardScore } from './scoring.ts';
 import {
+  addShopExp,
+  createInitialShopState,
+  getDirectCardPricing,
+  getManualRefreshCost,
+  getNextShopLevelConfig,
+  getPackShopPricing,
+  getShopLevelConfig,
+  rollShopOffers,
+} from './shop.ts';
+import {
   createInitialSave,
   decodeShareCard,
   encodeShareCard,
@@ -47,6 +65,8 @@ export interface OpenPackOutcome {
   items: DrawResultItem[];
   leveledUp: number;
   newlyUnlockedSynergies: SynergyState[];
+  stardustEarned: number;
+  shopLeveledUp: boolean;
 }
 
 export class GachaEngine {
@@ -60,6 +80,7 @@ export class GachaEngine {
   private packByIdCache = new Map<string, PackDefinition>();
   private packPoolCache = new Map<string, NavalCard[]>();
   private packBucketsCache = new Map<string, NavalCard[][]>();
+  private activeCardsByRarityCache: NavalCard[][] = [[], [], [], [], []];
   private baseStatsCache: {
     totalCards: number;
     byCategory: Record<CardCategory, number>;
@@ -75,6 +96,12 @@ export class GachaEngine {
     this.rng = rng;
     const defaultIds = registry.getEnabledModuleIds();
     this.save = initialSave ? structuredClone(initialSave) : loadSaveFromLocalStorage(defaultIds);
+    if (typeof this.save.stardust !== 'number' || !Number.isFinite(this.save.stardust)) {
+      this.save.stardust = INITIAL_STARDUST;
+    }
+    if (!this.save.shop) {
+      this.save.shop = createInitialShopState(Date.now(), this.save.player.totalPacks * PACK_OPEN_SHOP_EXP);
+    }
     this.registry.setEnabledModules(this.save.settings.enabledModules);
     this.save.settings.enabledModules = this.registry.getEnabledModuleIds();
   }
@@ -90,6 +117,7 @@ export class GachaEngine {
     this.lastFilterResult = [];
 
     const activeCards = this.registry.getCards(false);
+    this.activeCardsByRarityCache = buildRarityBuckets(activeCards);
     const enabledPacks = this.registry.getPacks(false);
     const available: PackDefinition[] = [];
     for (const pack of enabledPacks) {
@@ -289,6 +317,7 @@ export class GachaEngine {
     const totalCards = countToOpen * pack.cardsPerPack;
     const items: DrawResultItem[] = [];
     let gainedExp = 0;
+    let stardustEarned = 0;
 
     for (let i = 0; i < totalCards; i++) {
       const { tier, triggeredPity } = rollTierWithPity(baseWeights, this.save.pity, this.rng);
@@ -311,8 +340,11 @@ export class GachaEngine {
       this.save.pity.sinceUR = actualTier >= 4 ? 0 : this.save.pity.sinceUR + 1;
       this.save.player.totalDraws += 1;
 
+      let stardustRefund = 0;
       if (existing) {
         existing.count += 1;
+        stardustRefund = DUPLICATE_STARDUST[actualTier] ?? 1;
+        stardustEarned += stardustRefund;
         if (score >= existing.bestScore) {
           existing.bestScore = score;
           existing.bestSnapshotIdx = snapshotIndex;
@@ -329,15 +361,275 @@ export class GachaEngine {
       }
 
       gainedExp += getRarityExpGain(actualTier);
-      items.push({ card, snapshotIndex, score, isNew, triggeredPity });
+      items.push({ card, snapshotIndex, score, isNew, triggeredPity, stardustRefund });
     }
 
     const { newlyUnlocked } = this.syncSynergies();
     const synExp = newlyUnlocked.reduce((sum, s) => sum + s.definition.rewardExp, 0);
+    stardustEarned += newlyUnlocked.length * SYNERGY_STARDUST_BONUS;
+    this.save.stardust = this.getStardust() + stardustEarned;
+
+    const shop = this.ensureShopState();
+    const { leveledUp: shopLeveledUp } = addShopExp(shop, countToOpen * PACK_OPEN_SHOP_EXP);
     const { leveledUp } = addPlayerExp(this.save, gainedExp + synExp);
 
     this.touchAndPersist();
-    return { items, leveledUp, newlyUnlockedSynergies: newlyUnlocked };
+    return { items, leveledUp, newlyUnlockedSynergies: newlyUnlocked, stardustEarned, shopLeveledUp };
+  }
+
+  // ---------- Shop & Stardust Economy ----------
+
+  getStardust(): number {
+    return Math.max(0, Math.floor(this.save.stardust ?? INITIAL_STARDUST));
+  }
+
+  private ensureShopState(now = Date.now()): ShopStateV1 {
+    if (!this.save.shop) {
+      this.save.shop = createInitialShopState(now, this.save.player.totalPacks * PACK_OPEN_SHOP_EXP);
+    }
+    return this.save.shop;
+  }
+
+  getShopLevelConfig(level?: number): ShopLevelConfig {
+    const lv = level ?? this.ensureShopState().level;
+    return getShopLevelConfig(lv);
+  }
+
+  getNextShopLevelConfig(level?: number): ShopLevelConfig | null {
+    const lv = level ?? this.ensureShopState().level;
+    return getNextShopLevelConfig(lv);
+  }
+
+  getManualRefreshCost(now = Date.now()): number {
+    this.refreshShopIfDue(now);
+    return getManualRefreshCost(this.ensureShopState(now));
+  }
+
+  getPackShopPrice(pack: PackDefinition): {
+    price: number;
+    basePrice: number;
+    unlockLevel: number;
+    unlocked: boolean;
+  } {
+    return getPackShopPricing(pack, this.ensureShopState().level);
+  }
+
+  getDirectCardPrice(card: NavalCard): {
+    price: number;
+    basePrice: number;
+    unlockLevel: number;
+    unlocked: boolean;
+  } {
+    return getDirectCardPricing(card, this.ensureShopState().level);
+  }
+
+  getShopState(now = Date.now()): ShopStateV1 {
+    this.refreshShopIfDue(now);
+    return this.ensureShopState(now);
+  }
+
+  refreshShopIfDue(now = Date.now()): boolean {
+    this.ensureRegistryIndexes();
+    const shop = this.ensureShopState(now);
+    const hasValidOffers =
+      shop.packOffers.length > 0 &&
+      shop.packOffers.every((o) => this.packByIdCache.has(o.packId)) &&
+      shop.cardOffers.length > 0 &&
+      shop.cardOffers.every((o) => Boolean(this.registry.findCardById(o.cardId)));
+
+    if (!hasValidOffers || shop.cycleId === 0 || now >= shop.nextRefreshAt) {
+      rollShopOffers(
+        shop,
+        this.availablePacksCache,
+        this.activeCardsByRarityCache,
+        this.save.collection,
+        now,
+        this.rng,
+        true,
+      );
+      this.touchAndPersist();
+      return true;
+    }
+    return false;
+  }
+
+  manualRefreshShop(
+    now = Date.now(),
+  ): { ok: true; cost: number; usedFree: boolean; shopLeveledUp: boolean } | { ok: false; error: string } {
+    this.ensureRegistryIndexes();
+    this.refreshShopIfDue(now);
+    const shop = this.ensureShopState(now);
+    const usedFree = shop.freeRefreshesLeft > 0;
+    const cost = getManualRefreshCost(shop);
+
+    if (!usedFree && this.getStardust() < cost) {
+      return { ok: false, error: `星辰不足（刷新需要 ${cost} 星辰）` };
+    }
+
+    let shopLeveledUp = false;
+    if (usedFree) {
+      shop.freeRefreshesLeft = Math.max(0, shop.freeRefreshesLeft - 1);
+    } else {
+      this.save.stardust = this.getStardust() - cost;
+      shop.paidRefreshesUsed += 1;
+      shopLeveledUp = addShopExp(shop, cost).leveledUp;
+    }
+
+    rollShopOffers(
+      shop,
+      this.availablePacksCache,
+      this.activeCardsByRarityCache,
+      this.save.collection,
+      now,
+      this.rng,
+      false,
+    );
+    this.touchAndPersist();
+    return { ok: true, cost, usedFree, shopLeveledUp };
+  }
+
+  claimShopSupply(
+    now = Date.now(),
+  ): { ok: true; stardust: number; bonusPack: PackDefinition | null } | { ok: false; error: string } {
+    this.refreshShopIfDue(now);
+    const shop = this.ensureShopState(now);
+    if (shop.supplyClaimedCycle >= shop.cycleId) {
+      return { ok: false, error: '本轮补给已领取，等待商店下次定时刷新后再领！' };
+    }
+    const cfg = getShopLevelConfig(shop.level);
+    shop.supplyClaimedCycle = shop.cycleId;
+    this.save.stardust = this.getStardust() + cfg.supplyStardust;
+    const bonusPack =
+      this.getPackById('hist:pack:all_eras') ?? this.getAvailablePacks()[0] ?? null;
+    if (bonusPack) {
+      this.save.packs[bonusPack.id] = (this.save.packs[bonusPack.id] ?? 0) + 2;
+    }
+    this.touchAndPersist();
+    return { ok: true, stardust: cfg.supplyStardust, bonusPack };
+  }
+
+  buyShopPackOffer(
+    offerId: string,
+    now = Date.now(),
+  ): { ok: true; pack: PackDefinition; qty: number; cost: number; shopLeveledUp: boolean } | { ok: false; error: string } {
+    this.refreshShopIfDue(now);
+    const shop = this.ensureShopState(now);
+    const offer = shop.packOffers.find((o) => o.id === offerId);
+    if (!offer) return { ok: false, error: '该限时卡包已下架，请刷新商店' };
+    if (offer.stock <= 0) return { ok: false, error: '本轮该卡包已售罄，等待刷新或手动刷新' };
+    const pack = this.getPackById(offer.packId);
+    if (!pack) return { ok: false, error: '该卡包所属模块已停用' };
+    if (this.getStardust() < offer.price) {
+      return { ok: false, error: `星辰不足（需要 ${offer.price}，当前 ${this.getStardust()}）` };
+    }
+
+    this.save.stardust = this.getStardust() - offer.price;
+    offer.stock -= 1;
+    this.save.packs[pack.id] = (this.save.packs[pack.id] ?? 0) + offer.bundleQty;
+    const { leveledUp: shopLeveledUp } = addShopExp(shop, offer.price);
+    this.touchAndPersist();
+    return { ok: true, pack, qty: offer.bundleQty, cost: offer.price, shopLeveledUp };
+  }
+
+  buyCatalogPack(
+    packId: string,
+    qty = 1,
+  ): { ok: true; pack: PackDefinition; qty: number; cost: number; shopLeveledUp: boolean } | { ok: false; error: string } {
+    const pack = this.getPackById(packId);
+    if (!pack) return { ok: false, error: '未找到该卡包或所属模块已停用' };
+    const count = Math.max(1, Math.min(10, Math.floor(qty)));
+    const shop = this.ensureShopState();
+    const pricing = getPackShopPricing(pack, shop.level);
+    if (!pricing.unlocked) {
+      return { ok: false, error: `需要商店达到 Lv.${pricing.unlockLevel} 解锁该类卡包` };
+    }
+    const cost = count >= 3 ? Math.max(1, Math.round(pricing.price * count * 0.92)) : pricing.price * count;
+    if (this.getStardust() < cost) {
+      return { ok: false, error: `星辰不足（需要 ${cost}，当前 ${this.getStardust()}）` };
+    }
+
+    this.save.stardust = this.getStardust() - cost;
+    this.save.packs[pack.id] = (this.save.packs[pack.id] ?? 0) + count;
+    const { leveledUp: shopLeveledUp } = addShopExp(shop, cost);
+    this.touchAndPersist();
+    return { ok: true, pack, qty: count, cost, shopLeveledUp };
+  }
+
+  private grantExchangedCard(card: NavalCard): { isNew: boolean; score: number; leveledUp: number; newlyUnlocked: SynergyState[] } {
+    const score = computeCardScore(card, this.getTraitMap(), 0);
+    const existing = this.save.collection[card.id];
+    const isNew = !existing;
+    if (existing) {
+      existing.count += 1;
+      if (score >= existing.bestScore) {
+        existing.bestScore = score;
+        existing.bestSnapshotIdx = 0;
+      }
+    } else {
+      this.save.collection[card.id] = {
+        cardId: card.id,
+        bestScore: score,
+        bestSnapshotIdx: 0,
+        count: 1,
+        firstObtainedAt: Date.now(),
+        favorite: false,
+      };
+    }
+    const { newlyUnlocked } = this.syncSynergies();
+    const synExp = newlyUnlocked.reduce((sum, s) => sum + s.definition.rewardExp, 0);
+    const { leveledUp } = addPlayerExp(this.save, getRarityExpGain(card.rarity) + synExp);
+    if (newlyUnlocked.length > 0) {
+      this.save.stardust = this.getStardust() + newlyUnlocked.length * SYNERGY_STARDUST_BONUS;
+    }
+    return { isNew, score, leveledUp, newlyUnlocked };
+  }
+
+  exchangeShopCardOffer(
+    offerId: string,
+    now = Date.now(),
+  ):
+    | { ok: true; card: NavalCard; cost: number; isNew: boolean; score: number; shopLeveledUp: boolean }
+    | { ok: false; error: string } {
+    this.refreshShopIfDue(now);
+    const shop = this.ensureShopState(now);
+    const offer = shop.cardOffers.find((o) => o.id === offerId);
+    if (!offer) return { ok: false, error: '该精选卡牌已轮换下架，请刷新商店' };
+    if (offer.sold) return { ok: false, error: '本轮已兑换过该精选卡' };
+    const card = this.registry.findCardById(offer.cardId);
+    if (!card) return { ok: false, error: '未找到该卡牌档案' };
+    if (this.getStardust() < offer.price) {
+      return { ok: false, error: `星辰不足（需要 ${offer.price}，当前 ${this.getStardust()}）` };
+    }
+
+    this.save.stardust = this.getStardust() - offer.price;
+    offer.sold = true;
+    const { isNew, score } = this.grantExchangedCard(card);
+    const { leveledUp: shopLeveledUp } = addShopExp(shop, offer.price);
+    this.touchAndPersist();
+    return { ok: true, card, cost: offer.price, isNew, score, shopLeveledUp };
+  }
+
+  exchangeDirectCard(
+    cardId: string,
+  ):
+    | { ok: true; card: NavalCard; cost: number; isNew: boolean; score: number; shopLeveledUp: boolean }
+    | { ok: false; error: string } {
+    const card = this.registry.findCardById(cardId);
+    if (!card) return { ok: false, error: '未找到该卡牌档案' };
+    const shop = this.ensureShopState();
+    const pricing = getDirectCardPricing(card, shop.level);
+    if (!pricing.unlocked) {
+      return { ok: false, error: `定向兑换 ${RARITIES[card.rarity].key} 卡牌需要商店 Lv.${pricing.unlockLevel}` };
+    }
+    if (this.getStardust() < pricing.price) {
+      return { ok: false, error: `星辰不足（需要 ${pricing.price}，当前 ${this.getStardust()}）` };
+    }
+
+    this.save.stardust = this.getStardust() - pricing.price;
+    const { isNew, score } = this.grantExchangedCard(card);
+    const { leveledUp: shopLeveledUp } = addShopExp(shop, pricing.price);
+    this.touchAndPersist();
+    return { ok: true, card, cost: pricing.price, isNew, score, shopLeveledUp };
   }
 
   openPendingChest(): PackDefinition | null {

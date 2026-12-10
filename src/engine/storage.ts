@@ -1,9 +1,11 @@
-import type { NavalCard, SaveDataV1 } from '../data/index.ts';
+import { INITIAL_STARDUST, PACK_OPEN_SHOP_EXP } from '../data/index.ts';
+import type { NavalCard, SaveDataV1, ShopStateV1 } from '../data/index.ts';
 import {
   isIndexedDBSupported,
   readSaveFromIndexedDB,
   writeSaveToIndexedDB,
 } from './idbStorage.ts';
+import { computeShopLevel, createInitialShopState } from './shop.ts';
 
 export const SAVE_STORAGE_KEY = 'opencard-naval-v1';
 const LOCAL_STORAGE_MAX_BYTES = 3_500_000; // Leave headroom under 5MB browser quota; IndexedDB stores 100k–1M+ cards
@@ -43,6 +45,8 @@ export function createInitialSave(enabledModules: string[] = DEFAULT_BUILTIN_MOD
       streakDays: 1,
       lastOpenDate: '',
     },
+    stardust: INITIAL_STARDUST,
+    shop: createInitialShopState(Date.now(), 0),
     pity: {
       sinceSR: 0,
       sinceSSR: 0,
@@ -167,6 +171,46 @@ export function parseSaveJson(
       }
     }
     const nextKnown = Array.from(new Set([...prevKnown, ...fallbackModules, ...mergedEnabled]));
+    const totalPacks = Math.max(0, Number(obj.player?.totalPacks ?? 0));
+    const stardust =
+      typeof obj.stardust === 'number' && Number.isFinite(obj.stardust)
+        ? Math.max(0, Math.floor(obj.stardust))
+        : INITIAL_STARDUST;
+
+    const rawShop = obj.shop as Partial<ShopStateV1> | undefined;
+    const defaultShop = createInitialShopState(Date.now(), totalPacks * PACK_OPEN_SHOP_EXP);
+    const shopExp =
+      rawShop && typeof rawShop.exp === 'number' && Number.isFinite(rawShop.exp)
+        ? Math.max(0, Math.floor(rawShop.exp))
+        : defaultShop.exp;
+    const shopLevel = computeShopLevel(shopExp);
+    const shop: ShopStateV1 = {
+      exp: shopExp,
+      level: shopLevel,
+      cycleId:
+        rawShop && typeof rawShop.cycleId === 'number' && Number.isFinite(rawShop.cycleId)
+          ? Math.max(0, Math.floor(rawShop.cycleId))
+          : 0,
+      nextRefreshAt:
+        rawShop && typeof rawShop.nextRefreshAt === 'number' && Number.isFinite(rawShop.nextRefreshAt)
+          ? rawShop.nextRefreshAt
+          : 0,
+      freeRefreshesLeft:
+        rawShop && typeof rawShop.freeRefreshesLeft === 'number' && Number.isFinite(rawShop.freeRefreshesLeft)
+          ? Math.max(0, Math.floor(rawShop.freeRefreshesLeft))
+          : defaultShop.freeRefreshesLeft,
+      paidRefreshesUsed:
+        rawShop && typeof rawShop.paidRefreshesUsed === 'number' && Number.isFinite(rawShop.paidRefreshesUsed)
+          ? Math.max(0, Math.floor(rawShop.paidRefreshesUsed))
+          : 0,
+      supplyClaimedCycle:
+        rawShop && typeof rawShop.supplyClaimedCycle === 'number' && Number.isFinite(rawShop.supplyClaimedCycle)
+          ? Math.max(0, Math.floor(rawShop.supplyClaimedCycle))
+          : 0,
+      packOffers: Array.isArray(rawShop?.packOffers) ? rawShop.packOffers : [],
+      cardOffers: Array.isArray(rawShop?.cardOffers) ? rawShop.cardOffers : [],
+    };
+
     const merged: SaveDataV1 = {
       schemaVersion: 1,
       updatedAt: typeof obj.updatedAt === 'number' ? obj.updatedAt : Date.now(),
@@ -182,10 +226,12 @@ export function parseSaveJson(
         expCells: Math.max(0, Math.min(9, Number(obj.player?.expCells ?? 0))),
         pendingChests: Math.max(0, Number(obj.player?.pendingChests ?? 0)),
         totalDraws: Math.max(0, Number(obj.player?.totalDraws ?? 0)),
-        totalPacks: Math.max(0, Number(obj.player?.totalPacks ?? 0)),
+        totalPacks,
         streakDays: Math.max(0, Number(obj.player?.streakDays ?? 1)),
         lastOpenDate: typeof obj.player?.lastOpenDate === 'string' ? obj.player.lastOpenDate : '',
       },
+      stardust,
+      shop,
       pity: {
         sinceSR: Math.max(0, Number(obj.pity?.sinceSR ?? 0)),
         sinceSSR: Math.max(0, Number(obj.pity?.sinceSSR ?? 0)),

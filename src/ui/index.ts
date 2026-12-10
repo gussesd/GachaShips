@@ -183,6 +183,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
     items: DrawResultItem[];
     totalNew: number;
     leveledUp: number;
+    stardustEarned: number;
     bestTier: RarityTier;
     up: boolean[];
     phase: BatchPhase;
@@ -190,7 +191,18 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
     waiting: number;
   }
 
+  interface SinglePackDeck {
+    packId: string;
+    packName: string;
+    items: DrawResultItem[];
+    index: number;
+    totalNew: number;
+    leveledUp: number;
+    stardustEarned: number;
+  }
+
   let revealBatch: BatchSession | null = null;
+  let revealDeck: SinglePackDeck | null = null;
   let revealAnimate = false;
   let singleCeremonyLive: { tier: RarityTier } | null = null;
   let activeBatchTapHandler: ((target: EventTarget | null) => boolean) | null = null;
@@ -201,8 +213,35 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
     score: number;
     isNew?: boolean;
     triggeredPity?: 'none' | 'SR' | 'SSR' | 'UR';
+    stardustRefund?: number;
   } | null = null;
   let returnTabAfterDetail: TabView = 'home';
+
+  type ShopSubTab = 'timed' | 'packs' | 'cards';
+  type ShopPackFilter = 'all' | 'core' | 'faction' | 'legend' | 'cinema' | 'game';
+  let shopSubTab: ShopSubTab = 'timed';
+  let shopPackFilter: ShopPackFilter = 'all';
+  let shopDirectPage = 0;
+  let shopDirectSearch = '';
+  let shopDirectModule = 'all';
+  let shopDirectCategory: CollectionFilter['category'] = 'all';
+  let shopDirectRarity: CollectionFilter['rarity'] = 'all';
+  let shopDirectUnownedOnly = true;
+  let shopCountdownTimer: number | null = null;
+
+  function stopShopTimer(): void {
+    if (shopCountdownTimer !== null) {
+      window.clearInterval(shopCountdownTimer);
+      shopCountdownTimer = null;
+    }
+  }
+
+  function formatCountdown(ms: number): string {
+    const totalSec = Math.max(0, Math.ceil(ms / 1000));
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
 
   const binderFilter: CollectionFilter = {
     moduleId: 'all',
@@ -539,13 +578,28 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
 
   function renderTopBar(): void {
     const soundOn = engine.getSave().settings.soundEnabled;
+    const dust = engine.getStardust();
     topBar.innerHTML = `
       <div class="tools">
+        <button type="button" class="stardust-pill notranslate" translate="no" id="stardustPill" title="当前星辰余额 · 点击进入商店">
+          <i>✦</i><b>${dust.toLocaleString()}</b><span>星辰</span>
+        </button>
         <button type="button" class="icon-button" id="soundButton" aria-label="${soundOn ? '关闭音效' : '开启音效'}" title="${soundOn ? '关闭音效' : '开启音效'}">
           ${icon(soundOn ? 'sound' : 'mute')}
         </button>
       </div>
     `;
+    topBar.querySelector('#stardustPill')?.addEventListener('click', () => {
+      if (activeTab === 'reveal' && singleCeremonyLive) return;
+      sound.playClick();
+      clearCeremony();
+      revealDeck = null;
+      revealBatch = null;
+      singleDetail = null;
+      activeTab = 'market';
+      mainView.scrollTop = 0;
+      renderAll();
+    });
     topBar.querySelector('#soundButton')?.addEventListener('click', () => {
       const next = !engine.getSave().settings.soundEnabled;
       engine.setSoundEnabled(next);
@@ -562,6 +616,8 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
 
     const stats = engine.getCollectionStats();
     const vis = engine.getVisualMode();
+    const shopState = engine.getShopState();
+    const hasSupply = shopState.supplyClaimedCycle < shopState.cycleId;
 
     sharedDock.innerHTML = `
       <nav class="home-entries" aria-label="主导航">
@@ -575,7 +631,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
           <span class="entry-icon">${ENTRY_ICONS.trophy}</span><span>奖杯</span>
         </button>
         <button type="button" class="entry ${activeTab === 'market' ? 'selected' : ''}" data-tab="market">
-          <span class="entry-icon">${ENTRY_ICONS.market}</span><span>市场</span>
+          <span class="entry-icon">${ENTRY_ICONS.market}${hasSupply ? '<em class="entry-dot" aria-hidden="true"></em>' : ''}</span><span>商店</span>
         </button>
       </nav>
       <div class="home-foot">
@@ -597,6 +653,9 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       btn.addEventListener('click', () => {
         sound.playClick();
         clearCeremony();
+        revealDeck = null;
+        revealBatch = null;
+        singleDetail = null;
         activeTab = btn.dataset.tab as TabView;
         mainView.scrollTop = 0;
         renderAll();
@@ -649,26 +708,40 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       revealAnimate = true;
 
       if (outcome.newlyUnlockedSynergies.length > 0) {
-        showToast(`激活羁绊：${outcome.newlyUnlockedSynergies.map((s) => s.definition.name).join('、')}！`);
+        showToast(`激活羁绊：${outcome.newlyUnlockedSynergies.map((s) => s.definition.name).join('、')}！（+${outcome.newlyUnlockedSynergies.length * 15} 星辰）`);
+      } else if (outcome.shopLeveledUp) {
+        sound.playLevelUp();
+        showToast(`商店升级至 Lv.${engine.getShopState().level}！已解锁新折扣与货架权益`);
       } else if (outcome.leveledUp > 0) {
         sound.playLevelUp();
         showToast(`等级提升至 Lv.${engine.getSave().player.level}！获赠升级宝箱！`);
       }
 
-      if (outcome.items.length === 1) {
-        const only = outcome.items[0];
+      if (count === 1) {
+        const first = outcome.items[0];
         revealBatch = null;
+        revealDeck = {
+          packId: pack.id,
+          packName: pack.name,
+          items: outcome.items,
+          index: 0,
+          totalNew: outcome.items.filter((it) => it.isNew).length,
+          leveledUp: outcome.leveledUp,
+          stardustEarned: outcome.stardustEarned,
+        };
         returnTabAfterDetail = 'home';
         singleDetail = {
-          card: only.card,
-          snapIndex: only.snapshotIndex,
-          score: only.score,
-          isNew: only.isNew,
-          triggeredPity: only.triggeredPity,
+          card: first.card,
+          snapIndex: first.snapshotIndex,
+          score: first.score,
+          isNew: first.isNew,
+          triggeredPity: first.triggeredPity,
+          stardustRefund: first.stardustRefund,
         };
       } else {
         const reduced = engine.getSave().settings.reducedMotion;
         const bestTier = Math.max(...outcome.items.map((it) => it.card.rarity)) as RarityTier;
+        revealDeck = null;
         revealBatch = {
           packId: pack.id,
           packName: pack.name,
@@ -676,6 +749,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
           items: outcome.items,
           totalNew: outcome.items.filter((it) => it.isNew).length,
           leveledUp: outcome.leveledUp,
+          stardustEarned: outcome.stardustEarned,
           bestTier,
           up: outcome.items.map(() => reduced),
           phase: reduced ? 'done' : 'beam',
@@ -715,7 +789,8 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       .map((n) => {
         const disabled = owned < n;
         const on = batchCount === n && !disabled;
-        return `<button type="button" class="multi-btn ${on ? 'on' : ''}" data-batch="${n}" ${disabled ? 'disabled' : ''}>${n}连</button>`;
+        const label = n === 1 ? '单开' : `${n}连`;
+        return `<button type="button" class="multi-btn ${on ? 'on' : ''}" data-batch="${n}" ${disabled ? 'disabled' : ''}>${label}</button>`;
       })
       .join('');
 
@@ -734,6 +809,14 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       .join('');
 
     const totalOpenCards = batchCount * pack.cardsPerPack;
+    const packPricing = engine.getPackShopPrice(pack);
+    const canQuickBuy = packPricing.unlocked && engine.getStardust() >= packPricing.price;
+    const quickBtnLabel = canQuickBuy ? `买1包 ✦${packPricing.price}` : '去商店';
+    const quickBtnTitle = canQuickBuy
+      ? `消耗 ${packPricing.price} 星辰直接购买 1 包「${pack.name}」`
+      : packPricing.unlocked
+        ? '星辰不足，前往商店领取补给或查看优惠'
+        : `该卡包需商店 Lv.${packPricing.unlockLevel} 解锁，点击前往商店`;
 
     mainView.innerHTML = `
       <section id="homeView" aria-labelledby="gameTitle">
@@ -768,7 +851,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
 
         <div class="multi-row">
           ${batchBtns}
-          <button type="button" class="multi-claim notranslate" translate="no" id="quickClaimBtn" title="免费补充此卡包">+5</button>
+          <button type="button" class="multi-claim notranslate" translate="no" id="quickClaimBtn" title="${escapeHtml(quickBtnTitle)}">${quickBtnLabel}</button>
         </div>
 
         <div class="tray-wrap">
@@ -884,7 +967,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
           if (engine.getPackCount(pack.id) >= batchCount) {
             performOpenPack(pack, batchCount);
           } else {
-            showToast('该卡包余量不足，点击 +5 或前往市场免费领取！');
+            showToast('该卡包余量不足，请用星辰购买或前往商店领取每轮补给！');
             packRenderer?.resetTear();
             packWrap.style.setProperty('--tear', '0%');
             packWrap.style.setProperty('--shine', '0');
@@ -918,10 +1001,24 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
 
     mainView.querySelector('#quickClaimBtn')?.addEventListener('click', () => {
       sound.playClick();
-      engine.claimPack(pack.id, 5);
-      renderHomeView();
-      renderSharedDock();
-      showToast(`已领取「${pack.name}」×5`);
+      if (canQuickBuy) {
+        const res = engine.buyCatalogPack(pack.id, 1);
+        if (res.ok) {
+          if (res.shopLeveledUp) {
+            sound.playLevelUp();
+            showToast(`购入「${pack.name}」×1，商店升级至 Lv.${engine.getShopState().level}！`);
+          } else {
+            showToast(`消耗 ${res.cost} 星辰购入「${pack.name}」×1`);
+          }
+          renderTopBar();
+          renderHomeView();
+          renderSharedDock();
+          return;
+        }
+      }
+      activeTab = 'market';
+      mainView.scrollTop = 0;
+      renderAll();
     });
 
     mainView.querySelectorAll<HTMLElement>('[data-batch]').forEach((btn) => {
@@ -953,6 +1050,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
   ): void {
     if (backTo !== 'reveal') {
       revealBatch = null;
+      revealDeck = null;
     }
     revealAnimate = false;
     returnTabAfterDetail = backTo;
@@ -991,7 +1089,11 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
     const dupCount = batch.items.length - batch.totalNew;
     const metaText = [
       batch.totalNew > 0 ? `新收录 ${batch.totalNew} 张` : '',
-      dupCount > 0 ? `重复 ${dupCount} 张` : '',
+      batch.stardustEarned > 0
+        ? `重复的卡换回 ${batch.stardustEarned} 星辰`
+        : dupCount > 0
+          ? `重复 ${dupCount} 张`
+          : '',
       batch.leveledUp > 0 ? `升级至 Lv.${engine.getSave().player.level}` : '',
     ]
       .filter(Boolean)
@@ -1001,7 +1103,11 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       .map((item, idx) => {
         const grade = RARITIES[item.card.rarity].key;
         const badge = moduleBadgeFor(item.card.moduleId);
-        const pillText = item.isNew ? '新收录' : `${item.score}分`;
+        const pillText = item.isNew
+          ? '新收录'
+          : item.stardustRefund && item.stardustRefund > 0
+            ? `+${item.stardustRefund} 星辰`
+            : `${item.score}分`;
         const isUp = batch.up[idx];
         return `
           <button type="button" class="batch-card ${grade} ${isUp ? 'up' : 'down'}" data-batch-idx="${idx}" style="--i:${idx}">
@@ -1009,7 +1115,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
               <span class="bc-face rarity-frame ${grade}">
                 <span class="batch-media-wrap">
                   ${renderCardMediaHtml(item.card, engine.getVisualMode(), badge, 'tile')}
-                  <span class="batch-pill notranslate ${item.isNew ? 'is-new' : ''}" translate="no">${pillText}</span>
+                  <span class="batch-pill notranslate ${item.isNew ? 'is-new' : item.stardustRefund ? 'is-dust' : ''}" translate="no">${pillText}</span>
                 </span>
                 ${item.card.rarity >= 3 ? '<span class="bc-holo" aria-hidden="true"></span>' : ''}
                 <span class="batch-card-name" title="${escapeHtml(item.card.name)}">${escapeHtml(item.card.name)}</span>
@@ -1576,7 +1682,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       return;
     }
 
-    const { card, snapIndex, score, isNew, triggeredPity } = singleDetail;
+    const { card, snapIndex, score, isNew, triggeredPity, stardustRefund } = singleDetail;
     const grade = RARITIES[card.rarity].key;
     const entry = engine.getSave().collection[card.id];
     const linked = card.linkedCardId ? engine.getCardById(card.linkedCardId) : undefined;
@@ -1600,30 +1706,75 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       holdReveal: holdForBuild,
     });
 
+    const isViewingDeckCard = Boolean(revealDeck && returnTabAfterDetail === 'home');
+    const deck = isViewingDeckCard ? revealDeck : null;
+    const deckTotal = deck ? deck.items.length : 1;
+    const deckIdx = deck ? deck.index : 0;
+    const remainingInDeck = deck ? Math.max(0, deckTotal - 1 - deckIdx) : 0;
+    const showStack = Boolean(deck && remainingInDeck > 0);
+    const stackLayers = Math.min(3, remainingInDeck);
+    const stackHtml = showStack
+      ? `<div class="card-stack" aria-hidden="true">${Array.from(
+          { length: stackLayers },
+          (_, k) => `<i class="stack-sheet" style="--d:${stackLayers - k}"></i>`,
+        ).join('')}</div>`
+      : '';
+
+    const deckProgressHtml =
+      deck && deckTotal > 1
+        ? `<span class="result-progress notranslate" translate="no">${deckIdx + 1} / ${deckTotal}</span>`
+        : '';
+
+    const deckDotsHtml =
+      deck && deckTotal > 1
+        ? `<span class="again-dots" aria-hidden="true">${deck.items
+            .map((_, i) => `<i class="${i <= deckIdx ? 'on' : ''}"></i>`)
+            .join('')}</span>`
+        : '';
+
+    const deckPack = deck ? engine.getPackById(deck.packId) : undefined;
+    const canOpenAnotherSingle = Boolean(deckPack && engine.getPackCount(deckPack.id) >= 1);
+    const primaryLabel =
+      deck && remainingInDeck > 0
+        ? '下一张'
+        : canOpenAnotherSingle
+          ? '再来一包'
+          : '返回开包';
+
     const backLabel =
       returnTabAfterDetail === 'reveal' && revealBatch
         ? '返回本轮结果'
-        : returnTabAfterDetail === 'binder'
-          ? '返回图鉴'
-          : '返回开包';
+        : returnTabAfterDetail === 'reveal' && revealDeck
+          ? '返回当前开包'
+          : returnTabAfterDetail === 'binder'
+            ? '返回图鉴'
+            : returnTabAfterDetail === 'market'
+              ? '返回商店'
+              : '返回开包';
 
     mainView.innerHTML = `
       <section class="result ${holdForBuild ? 'ceremony-hold' : ''}" id="resultView" aria-label="海战档案卡">
         <div class="result-bar">
           <button type="button" class="back" id="resultBack">${icon('back')}<span>${backLabel}</span></button>
+          ${deckProgressHtml}
           ${entry
         ? `<button type="button" class="icon-button favorite" id="favoriteButton" aria-label="收藏档案" aria-pressed="${entry.favorite ? 'true' : 'false'}">${icon('heart')}</button>`
         : '<span style="width:32px"></span>'
       }
         </div>
 
-        <div class="card-stage ${grade}">
+        <div class="card-stage ${grade} ${showStack ? 'with-stack' : ''}">
           <div class="pool" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="aura" aria-hidden="true"></div>
+          ${stackHtml}
           ${cardHtml}
         </div>
 
         <div class="share-row">
+          ${!isNew && stardustRefund && stardustRefund > 0
+        ? `<span class="share-button dust-gain notranslate" translate="no">重复转化 +${stardustRefund} ✦ 星辰</span>`
+        : ''
+      }
           <button type="button" class="share-button" data-action="inspect-specs">
             ${icon('specs')}<span>档案参数</span>
           </button>
@@ -1635,13 +1786,18 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
         ? `<button type="button" class="share-button" data-action="open-share">${icon('share')}<span>分享卡片</span></button>`
         : ''
       }
+          ${deck && deckTotal > 1 && remainingInDeck === 0
+        ? `<button type="button" class="share-button" id="deckSummaryBtn"><span>本包汇总 (${deckTotal}张)</span></button>`
+        : ''
+      }
         </div>
 
         ${returnTabAfterDetail === 'home'
         ? `<div class="cta-row">
                 <button type="button" class="primary" id="againButton">
                   <span class="lead">${icon('star')}</span>
-                  <span>下一包</span>
+                  <span>${primaryLabel}</span>
+                  ${deckDotsHtml}
                   <span class="arrow">${icon('arrow')}</span>
                 </button>
               </div>`
@@ -1661,6 +1817,26 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       raysEl?.classList.remove('go');
     }
 
+    const advanceDeckNext = () => {
+      if (!deck || deck.index >= deck.items.length - 1) return false;
+      clearCeremony();
+      sound.playFlip();
+      deck.index += 1;
+      const nextItem = deck.items[deck.index];
+      singleDetail = {
+        card: nextItem.card,
+        snapIndex: nextItem.snapshotIndex,
+        score: nextItem.score,
+        isNew: nextItem.isNew,
+        triggeredPity: nextItem.triggeredPity,
+        stardustRefund: nextItem.stardustRefund,
+      };
+      revealAnimate = true;
+      mainView.scrollTop = 0;
+      renderRevealView();
+      return true;
+    };
+
     mainView.querySelector('#resultBack')?.addEventListener('click', () => {
       sound.playClick();
       if (returnTabAfterDetail === 'reveal' && revealBatch) {
@@ -1670,9 +1846,26 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
         renderAll();
         return;
       }
+      if (returnTabAfterDetail === 'reveal' && revealDeck) {
+        clearCeremony();
+        const cur = revealDeck.items[revealDeck.index];
+        returnTabAfterDetail = 'home';
+        revealAnimate = false;
+        singleDetail = {
+          card: cur.card,
+          snapIndex: cur.snapshotIndex,
+          score: cur.score,
+          isNew: cur.isNew,
+          triggeredPity: cur.triggeredPity,
+        };
+        mainView.scrollTop = 0;
+        renderAll();
+        return;
+      }
       clearCeremony();
       singleDetail = null;
       revealBatch = null;
+      revealDeck = null;
       activeTab = returnTabAfterDetail;
       mainView.scrollTop = 0;
       renderAll();
@@ -1684,10 +1877,45 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       renderRevealView();
     });
 
-    mainView.querySelector('#againButton')?.addEventListener('click', () => {
+    mainView.querySelector('#deckSummaryBtn')?.addEventListener('click', () => {
+      if (!deck) return;
       sound.playClick();
       clearCeremony();
+      const bestTier = Math.max(...deck.items.map((it) => it.card.rarity)) as RarityTier;
+      revealBatch = {
+        packId: deck.packId,
+        packName: deck.packName,
+        packCount: 1,
+        items: deck.items,
+        totalNew: deck.totalNew,
+        leveledUp: deck.leveledUp,
+        stardustEarned: deck.stardustEarned,
+        bestTier,
+        up: deck.items.map(() => true),
+        phase: 'done',
+        next: deck.items.length,
+        waiting: -1,
+      };
+      revealDeck = null;
+      singleDetail = null;
+      mainView.scrollTop = 0;
+      renderAll();
+    });
+
+    mainView.querySelector('#againButton')?.addEventListener('click', () => {
+      if (deck && remainingInDeck > 0) {
+        advanceDeckNext();
+        return;
+      }
+      sound.playClick();
+      if (deckPack && canOpenAnotherSingle) {
+        clearCeremony();
+        performOpenPack(deckPack, 1);
+        return;
+      }
+      clearCeremony();
       revealBatch = null;
+      revealDeck = null;
       singleDetail = null;
       activeTab = 'home';
       mainView.scrollTop = 0;
@@ -1722,79 +1950,545 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       const targetId = linkBtn.dataset.cardId!;
       const targetCard = engine.getCardById(targetId);
       if (targetCard) {
-        openSingleCard(targetCard, 0, engine.computeScore(targetCard, 0), returnTabAfterDetail);
+        const backTarget: TabView = deck ? 'reveal' : returnTabAfterDetail;
+        openSingleCard(targetCard, 0, engine.computeScore(targetCard, 0), backTarget);
       }
     });
   }
 
-  function renderMarketView(): void {
-    const packs = engine.getAvailablePacks();
-    const shelves: PackShelf[] = ['featured', 'faction', 'legend', 'cinema', 'game', 'era', 'category', 'rare'];
+  function renderShopDirectGrid(): void {
+    const gridHost = mainView.querySelector<HTMLElement>('#shopDirectGrid');
+    const pagerHost = mainView.querySelector<HTMLElement>('#shopDirectPager');
+    if (!gridHost || !pagerHost) return;
 
-    const renderOffers = (list: PackDefinition[]) =>
-      list
-        .map((p) => {
-          const count = engine.getPackCount(p.id);
-          const poolCount = engine.getPackCardCount(p.id);
-          const theme = shelfThemeForFoil(p.foilStyle);
-          const thumb = getPackThumbDataUrl(p);
+    const save = engine.getSave();
+    const stardust = engine.getStardust();
+    const allMatched = engine.getFilteredCards({
+      moduleId: shopDirectModule,
+      category: shopDirectCategory,
+      rarity: shopDirectRarity,
+      search: shopDirectSearch,
+    });
+    const filtered = shopDirectUnownedOnly
+      ? allMatched.filter((c) => !save.collection[c.id])
+      : allMatched;
+
+    const pageSize = 12;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    if (shopDirectPage >= totalPages) shopDirectPage = totalPages - 1;
+    if (shopDirectPage < 0) shopDirectPage = 0;
+    const pageCards = filtered.slice(shopDirectPage * pageSize, (shopDirectPage + 1) * pageSize);
+
+    if (pageCards.length === 0) {
+      gridHost.innerHTML = `<p class="shop-empty">没有符合条件的卡牌，试试放宽筛选或取消「仅看未收录」。</p>`;
+      pagerHost.innerHTML = '';
+      return;
+    }
+
+    gridHost.innerHTML = pageCards
+      .map((card) => {
+        const grade = RARITIES[card.rarity].key;
+        const badge = moduleBadgeFor(card.moduleId);
+        const owned = Boolean(save.collection[card.id]);
+        const pricing = engine.getDirectCardPrice(card);
+        const canAfford = pricing.unlocked && stardust >= pricing.price;
+        const sub = `${badge.label} · ${FACTIONS[card.faction].short} · ${CATEGORIES[card.category].short}`;
+        const btnHtml = !pricing.unlocked
+          ? `<button type="button" class="shop-buy-btn is-locked" disabled>🔒 Lv.${pricing.unlockLevel} 解锁</button>`
+          : `<button type="button" class="shop-buy-btn ${canAfford ? '' : 'is-poor'}" data-direct-exchange="${card.id}">兑换 · ✦${pricing.price}</button>`;
+        const discHtml =
+          pricing.price < pricing.basePrice
+            ? `<s class="shop-orig-price">✦${pricing.basePrice}</s>`
+            : '';
+        return `
+          <div class="shop-card-item ${grade} ${!pricing.unlocked ? 'is-locked' : ''}">
+            <button type="button" class="shop-card-media" data-shop-preview="${card.id}" title="点击预览完整档案卡">
+              ${renderCardMediaHtml(card, engine.getVisualMode(), badge, 'tile')}
+              <span class="shop-card-tag ${owned ? 'is-owned' : 'is-new'}">${owned ? '已收录' : '未收录'}</span>
+            </button>
+            <div class="shop-card-info">
+              <strong title="${escapeHtml(card.name)}">${escapeHtml(card.name)}</strong>
+              <small>${escapeHtml(sub)}</small>
+              <div class="shop-price-line">${discHtml}${btnHtml}</div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    pagerHost.innerHTML =
+      totalPages > 1
+        ? `
+          <button type="button" class="pager-btn" id="shopDirPrev" ${shopDirectPage <= 0 ? 'disabled' : ''}>上一页</button>
+          <span class="pager-meta notranslate" translate="no">第 ${shopDirectPage + 1} / ${totalPages} 页 · 共 ${filtered.length.toLocaleString()} 张</span>
+          <button type="button" class="pager-btn" id="shopDirNext" ${shopDirectPage >= totalPages - 1 ? 'disabled' : ''}>下一页</button>
+        `
+        : `<span class="pager-meta notranslate" translate="no">共 ${filtered.length.toLocaleString()} 张可定向检索</span>`;
+
+    gridHost.querySelectorAll<HTMLElement>('[data-shop-preview]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sound.playClick();
+        const card = engine.getCardById(btn.dataset.shopPreview!);
+        if (card) {
+          openSingleCard(card, 0, engine.computeScore(card, 0), 'market');
+        }
+      });
+    });
+
+    gridHost.querySelectorAll<HTMLElement>('[data-direct-exchange]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cid = btn.dataset.directExchange!;
+        const card = engine.getCardById(cid);
+        if (!card) return;
+        const res = engine.exchangeDirectCard(cid);
+        if (!res.ok) {
+          sound.playClick();
+          showToast(res.error);
+          return;
+        }
+        sound.playReveal(card.rarity);
+        if (res.shopLeveledUp) {
+          sound.playLevelUp();
+          showToast(`成功兑换「${card.name}」（-${res.cost} 星辰）！商店升至 Lv.${engine.getShopState().level}！`);
+        } else {
+          showToast(`成功兑换「${card.name}」${res.isNew ? '（新收录！）' : ''}（-${res.cost} 星辰）`);
+        }
+        renderTopBar();
+        renderMarketView();
+        renderSharedDock();
+      });
+    });
+
+    pagerHost.querySelector('#shopDirPrev')?.addEventListener('click', () => {
+      sound.playClick();
+      shopDirectPage = Math.max(0, shopDirectPage - 1);
+      renderShopDirectGrid();
+    });
+    pagerHost.querySelector('#shopDirNext')?.addEventListener('click', () => {
+      sound.playClick();
+      shopDirectPage = Math.min(totalPages - 1, shopDirectPage + 1);
+      renderShopDirectGrid();
+    });
+  }
+
+  function renderMarketView(): void {
+    stopShopTimer();
+    const shop = engine.getShopState();
+    const cfg = engine.getShopLevelConfig(shop.level);
+    const nextCfg = engine.getNextShopLevelConfig(shop.level);
+    const stardust = engine.getStardust();
+    const refreshCost = engine.getManualRefreshCost();
+    const canClaimSupply = shop.supplyClaimedCycle < shop.cycleId;
+
+    const prevExp = cfg.expRequired;
+    const nextExp = nextCfg ? nextCfg.expRequired : cfg.expRequired;
+    const expPct = nextCfg
+      ? Math.max(4, Math.min(100, Math.round(((shop.exp - prevExp) / Math.max(1, nextExp - prevExp)) * 100)))
+      : 100;
+    const discountLabel = cfg.discountPct > 0 ? `全店 ${(100 - cfg.discountPct) / 10}折` : '标准定价';
+    const countdownText = formatCountdown(shop.nextRefreshAt - Date.now());
+
+    const refreshBtnText =
+      shop.freeRefreshesLeft > 0
+        ? `免费刷新 (${shop.freeRefreshesLeft})`
+        : `手动刷新 · ✦${refreshCost}`;
+
+    let bodyHtml = '';
+
+    if (shopSubTab === 'timed') {
+      // 1) Rotating Designated Pack Offers
+      const packOffersHtml = shop.packOffers
+        .map((offer) => {
+          const pack = engine.getPackById(offer.packId);
+          if (!pack) return '';
+          const theme = shelfThemeForFoil(pack.foilStyle);
+          const thumb = getPackThumbDataUrl(pack);
+          const owned = engine.getPackCount(pack.id);
+          const soldOut = offer.stock <= 0;
+          const canAfford = !soldOut && stardust >= offer.price;
+          const origHtml = offer.price < offer.basePrice ? `<s class="offer-orig">✦${offer.basePrice}</s>` : '';
           return `
-            <div class="offer ${theme}">
-              <button type="button" class="offer-pack" data-go-open="${p.id}" title="点击切换至该卡包并开包">
-                <img src="${thumb}" alt="${escapeHtml(p.name)}" />
+            <div class="offer ${theme} ${soldOut ? 'is-soldout' : ''}">
+              ${offer.tag ? `<span class="offer-ribbon">${escapeHtml(offer.tag)}</span>` : ''}
+              <button type="button" class="offer-pack" data-go-open="${pack.id}" title="点击切换至该卡包并开包">
+                <img src="${thumb}" alt="${escapeHtml(pack.name)}" />
                 <i class="offer-shine" aria-hidden="true"></i>
               </button>
-              <div class="offer-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
-              <div class="offer-sub">持有 ${count} · 池${poolCount}</div>
-              <button type="button" class="claim" data-claim-pack="${p.id}">领取 +3</button>
+              <div class="offer-name" title="${escapeHtml(pack.name)}">${escapeHtml(pack.name)}</div>
+              <div class="offer-sub">持有 ${owned} · 限购 ${offer.stock}/${offer.maxStock}</div>
+              <button type="button" class="claim ${canAfford ? '' : 'is-dim'}" data-buy-offer="${offer.id}" ${soldOut ? 'disabled' : ''}>
+                ${soldOut ? '本轮售罄' : `${origHtml}✦${offer.price} · ×${offer.bundleQty}`}
+              </button>
             </div>
           `;
         })
         .join('');
 
-    const groupsHtml = shelves
-      .map((shelf) => {
-        const list = packs.filter((p) => p.shelf === shelf);
-        if (list.length === 0) return '';
-        if (shelf === 'game') {
-          const byMod = new Map<string, PackDefinition[]>();
-          for (const p of list) {
-            const arr = byMod.get(p.moduleId) ?? [];
-            arr.push(p);
-            byMod.set(p.moduleId, arr);
+      // 2) Rotating Featured Single Cards
+      const save = engine.getSave();
+      const cardOffersHtml = shop.cardOffers
+        .map((offer) => {
+          const card = engine.getCardById(offer.cardId);
+          if (!card) return '';
+          const grade = RARITIES[card.rarity].key;
+          const badge = moduleBadgeFor(card.moduleId);
+          const owned = Boolean(save.collection[card.id]);
+          const canAfford = !offer.sold && stardust >= offer.price;
+          const origHtml = offer.price < offer.basePrice ? `<s class="shop-orig-price">✦${offer.basePrice}</s>` : '';
+          const sub = `${badge.label} · ${FACTIONS[card.faction].short} · ${CATEGORIES[card.category].short}`;
+          return `
+            <div class="shop-card-item ${grade} ${offer.sold ? 'is-sold' : ''}">
+              <button type="button" class="shop-card-media" data-shop-preview="${card.id}" title="点击预览完整档案卡">
+                ${renderCardMediaHtml(card, engine.getVisualMode(), badge, 'tile')}
+                <span class="shop-card-tag ${offer.rarity === 4 ? 'is-ur' : owned ? 'is-owned' : 'is-new'}">
+                  ${escapeHtml(offer.tag ?? (owned ? '已收录' : '未收录'))}
+                </span>
+              </button>
+              <div class="shop-card-info">
+                <strong title="${escapeHtml(card.name)}">${escapeHtml(card.name)}</strong>
+                <small>${escapeHtml(sub)}</small>
+                <div class="shop-price-line">
+                  ${origHtml}
+                  <button type="button" class="shop-buy-btn ${offer.sold ? 'is-sold' : canAfford ? '' : 'is-poor'}" data-buy-card-offer="${offer.id}" ${offer.sold ? 'disabled' : ''}>
+                    ${offer.sold ? '已兑换' : `兑换 · ✦${offer.price}`}
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      bodyHtml = `
+        <div class="market-group">限时特惠指定卡包<span>每轮随机 6 款 · 额外折上折</span></div>
+        <div class="market-row">${packOffersHtml}</div>
+        <div class="market-group">本期精选单卡兑换<span>${shop.cardOffers.length} 槽位 · 优先刷出未收录 · 最高 ${RARITIES[cfg.maxFeaturedRarity].key}</span></div>
+        <div class="shop-card-grid">${cardOffersHtml}</div>
+      `;
+    } else if (shopSubTab === 'packs') {
+      const packs = engine.getAvailablePacks();
+      const filterPills: Array<{ key: ShopPackFilter; label: string }> = [
+        { key: 'all', label: '全部卡包' },
+        { key: 'core', label: '综合 / 时代 / 品类' },
+        { key: 'faction', label: '各国海军' },
+        { key: 'legend', label: '神话传奇' },
+        { key: 'cinema', label: '航海影史' },
+        { key: 'game', label: '游戏专题' },
+      ];
+      const pillBar = filterPills
+        .map(
+          (fp) =>
+            `<button type="button" class="binder-toggle-pill ${shopPackFilter === fp.key ? 'on' : ''}" data-shop-pfilter="${fp.key}">${fp.label}</button>`,
+        )
+        .join('');
+
+      const matchesFilter = (p: PackDefinition): boolean => {
+        if (shopPackFilter === 'all') return true;
+        if (shopPackFilter === 'core') return p.shelf === 'featured' || p.shelf === 'era' || p.shelf === 'category' || p.shelf === 'rare';
+        return p.shelf === shopPackFilter;
+      };
+
+      const shelves: PackShelf[] = ['featured', 'faction', 'legend', 'cinema', 'game', 'era', 'category', 'rare'];
+      const renderPackCards = (list: PackDefinition[]) =>
+        list
+          .map((p) => {
+            const count = engine.getPackCount(p.id);
+            const poolCount = engine.getPackCardCount(p.id);
+            const theme = shelfThemeForFoil(p.foilStyle);
+            const thumb = getPackThumbDataUrl(p);
+            const pricing = engine.getPackShopPrice(p);
+            const bundle3Price = Math.max(1, Math.round(pricing.price * 3 * 0.92));
+            const canBuy1 = pricing.unlocked && stardust >= pricing.price;
+            const canBuy3 = pricing.unlocked && stardust >= bundle3Price;
+            return `
+              <div class="offer ${theme} ${pricing.unlocked ? '' : 'is-locked'}">
+                ${!pricing.unlocked ? `<span class="offer-lock-badge">🔒 商店 Lv.${pricing.unlockLevel}</span>` : ''}
+                <button type="button" class="offer-pack" data-go-open="${p.id}" title="点击切换至该卡包并开包">
+                  <img src="${thumb}" alt="${escapeHtml(p.name)}" />
+                  <i class="offer-shine" aria-hidden="true"></i>
+                </button>
+                <div class="offer-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
+                <div class="offer-sub">持有 ${count} · 池${poolCount}</div>
+                ${
+                  pricing.unlocked
+                    ? `<div class="offer-buy-pair">
+                        <button type="button" class="claim ${canBuy1 ? '' : 'is-dim'}" data-catalog-buy="${p.id}" data-qty="1">✦${pricing.price} ×1</button>
+                        <button type="button" class="claim sub-claim ${canBuy3 ? '' : 'is-dim'}" data-catalog-buy="${p.id}" data-qty="3">✦${bundle3Price} ×3</button>
+                      </div>`
+                    : `<button type="button" class="claim is-dim" disabled>需 Lv.${pricing.unlockLevel}</button>`
+                }
+              </div>
+            `;
+          })
+          .join('');
+
+      const groupsHtml = shelves
+        .map((shelf) => {
+          const list = packs.filter((p) => p.shelf === shelf && matchesFilter(p));
+          if (list.length === 0) return '';
+          if (shelf === 'game') {
+            const byMod = new Map<string, PackDefinition[]>();
+            for (const p of list) {
+              const arr = byMod.get(p.moduleId) ?? [];
+              arr.push(p);
+              byMod.set(p.moduleId, arr);
+            }
+            const manifests = new Map(engine.getAllManifests().map((m) => [m.id, m.name]));
+            return Array.from(byMod.entries())
+              .map(
+                ([modId, modPacks]) => `
+                  <div class="market-group">${escapeHtml(manifests.get(modId) ?? PACK_SHELVES[shelf])}<span>${modPacks.length} 款</span></div>
+                  <div class="market-row">${renderPackCards(modPacks)}</div>
+                `,
+              )
+              .join('');
           }
-          const manifests = new Map(engine.getAllManifests().map((m) => [m.id, m.name]));
-          return Array.from(byMod.entries())
-            .map(
-              ([modId, modPacks]) => `
-                <div class="market-group">${escapeHtml(manifests.get(modId) ?? PACK_SHELVES[shelf])}<span>${modPacks.length} 款</span></div>
-                <div class="market-row">${renderOffers(modPacks)}</div>
-              `,
-            )
-            .join('');
-        }
-        return `
-          <div class="market-group">${PACK_SHELVES[shelf]}<span>${list.length} 款</span></div>
-          <div class="market-row">${renderOffers(list)}</div>
-        `;
-      })
-      .join('');
+          return `
+            <div class="market-group">${PACK_SHELVES[shelf]}<span>${list.length} 款</span></div>
+            <div class="market-row">${renderPackCards(list)}</div>
+          `;
+        })
+        .join('');
+
+      bodyHtml = `
+        <div class="shop-filter-pills">${pillBar}</div>
+        ${groupsHtml || '<p class="shop-empty">当前筛选下暂无卡包。</p>'}
+      `;
+    } else {
+      const manifests = engine.getAllManifests().filter((m) => engine.getEnabledModuleIds().includes(m.id));
+      const modOpts = [
+        '<option value="all">全部模块</option>',
+        ...manifests.map((m) => `<option value="${m.id}" ${shopDirectModule === m.id ? 'selected' : ''}>${escapeHtml(m.name)}</option>`),
+      ].join('');
+      const catOpts = [
+        '<option value="all">全部品类</option>',
+        ...(['ship', 'equipment', 'figure', 'battle'] as const).map(
+          (k) => `<option value="${k}" ${shopDirectCategory === k ? 'selected' : ''}>${CATEGORIES[k].label}</option>`,
+        ),
+      ].join('');
+      const rarOpts = [
+        '<option value="all">全部稀有度</option>',
+        ...([4, 3, 2, 1, 0] as RarityTier[]).map(
+          (r) => `<option value="${r}" ${shopDirectRarity === r ? 'selected' : ''}>${RARITIES[r].key} · ${RARITIES[r].label}</option>`,
+        ),
+      ].join('');
+
+      bodyHtml = `
+        <div class="shop-direct-note">
+          <span>在全部 <strong>${engine.getTotalCatalogCount().toLocaleString()}</strong> 张已启用图鉴中检索并直兑指定卡牌（当前最高可直兑 <strong>${RARITIES[cfg.maxDirectExchangeRarity].key}</strong>，Lv.3 解锁 SSR、Lv.5 解锁 UR）</span>
+        </div>
+        <div class="binder-tools shop-direct-tools">
+          <input type="search" id="shopDirectSearch" class="binder-search" placeholder="输入舰名 / 人物 / 电影 / 角色名检索兑换..." value="${escapeHtml(shopDirectSearch)}" />
+          <div class="binder-selects">
+            <select id="shopDirMod">${modOpts}</select>
+            <select id="shopDirCat">${catOpts}</select>
+            <select id="shopDirRar">${rarOpts}</select>
+            <button type="button" class="binder-toggle-pill ${shopDirectUnownedOnly ? 'on' : ''}" id="shopDirUnowned">仅未收录</button>
+          </div>
+        </div>
+        <div class="shop-card-grid" id="shopDirectGrid"></div>
+        <div class="binder-pager" id="shopDirectPager"></div>
+      `;
+    }
 
     mainView.innerHTML = `
-      <section class="market" id="marketView" aria-labelledby="marketTitle">
-        <h2 id="marketTitle">市场</h2>
-        ${groupsHtml}
+      <section class="market shop-page" id="marketView" aria-labelledby="marketTitle">
+        <div class="shop-head-row">
+          <h2 id="marketTitle">商店</h2>
+          <span class="shop-dust-badge notranslate" translate="no"><i>✦</i><b>${stardust.toLocaleString()}</b> 星辰</span>
+        </div>
+
+        <div class="shop-hero">
+          <div class="shop-hero-top">
+            <div class="shop-lv-badge">
+              <strong class="notranslate" translate="no">商店 Lv.${shop.level}</strong>
+              <span class="shop-disc-pill">${discountLabel}</span>
+            </div>
+            <button type="button" class="shop-info-btn" id="shopLevelsBtn">等级权益表</button>
+          </div>
+
+          <div class="shop-exp-bar" aria-label="商店升级进度">
+            <i style="width:${expPct}%"></i>
+          </div>
+          <div class="shop-exp-meta">
+            <span>${escapeHtml(cfg.unlockSummary)}</span>
+            <b class="notranslate" translate="no">${nextCfg ? `${shop.exp} / ${nextCfg.expRequired}` : 'MAX'}</b>
+          </div>
+
+          <div class="shop-timer-row">
+            <span class="shop-timer-text">⏱ <strong id="shopCountdown" class="notranslate" translate="no">${countdownText}</strong> 后定时刷新</span>
+            <div class="shop-timer-actions">
+              <button type="button" class="shop-action-btn supply ${canClaimSupply ? 'ready' : ''}" id="shopSupplyBtn" ${canClaimSupply ? '' : 'disabled'}>
+                ${canClaimSupply ? `领补给 +${cfg.supplyStardust}✦` : '本轮补给已领'}
+              </button>
+              <button type="button" class="shop-action-btn refresh" id="shopRefreshBtn">${refreshBtnText}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-tabs" role="tablist" aria-label="商店分区">
+          <button type="button" class="shop-tab ${shopSubTab === 'timed' ? 'on' : ''}" data-shop-tab="timed">限时轮换</button>
+          <button type="button" class="shop-tab ${shopSubTab === 'packs' ? 'on' : ''}" data-shop-tab="packs">指定卡包</button>
+          <button type="button" class="shop-tab ${shopSubTab === 'cards' ? 'on' : ''}" data-shop-tab="cards">指定卡兑换</button>
+        </div>
+
+        ${bodyHtml}
       </section>
     `;
 
-    mainView.querySelectorAll<HTMLElement>('[data-claim-pack]').forEach((btn) => {
+    // Live 1-second countdown + automatic timed refresh when due
+    shopCountdownTimer = window.setInterval(() => {
+      if (activeTab !== 'market') {
+        stopShopTimer();
+        return;
+      }
+      const now = Date.now();
+      if (engine.refreshShopIfDue(now)) {
+        if (shopSubTab === 'timed') {
+          showToast('商店货架已定时自动刷新！');
+          renderMarketView();
+        } else {
+          showToast('限时轮换货架已自动刷新！');
+          const el = mainView.querySelector<HTMLElement>('#shopCountdown');
+          if (el) el.textContent = formatCountdown(engine.getShopState(now).nextRefreshAt - now);
+        }
+        renderSharedDock();
+        return;
+      }
+      const el = mainView.querySelector<HTMLElement>('#shopCountdown');
+      if (el) {
+        el.textContent = formatCountdown(engine.getShopState(now).nextRefreshAt - now);
+      }
+    }, 1000);
+
+    mainView.querySelector('#shopLevelsBtn')?.addEventListener('click', () => {
+      sound.playClick();
+      modals.openShopLevelsModal(engine);
+    });
+
+    mainView.querySelector('#shopSupplyBtn')?.addEventListener('click', () => {
+      const res = engine.claimShopSupply();
+      if (!res.ok) {
+        sound.playClick();
+        showToast(res.error);
+        return;
+      }
+      sound.playLevelUp();
+      showToast(
+        `已领取本轮补给：+${res.stardust} 星辰${res.bonusPack ? ` + 「${res.bonusPack.name}」×2` : ''}！`,
+      );
+      renderTopBar();
+      renderMarketView();
+      renderSharedDock();
+    });
+
+    mainView.querySelector('#shopRefreshBtn')?.addEventListener('click', () => {
+      const res = engine.manualRefreshShop();
+      if (!res.ok) {
+        sound.playClick();
+        showToast(res.error);
+        return;
+      }
+      sound.playFlip();
+      if (res.shopLeveledUp) {
+        sound.playLevelUp();
+        showToast(`货架已刷新！商店升至 Lv.${engine.getShopState().level}！`);
+      } else {
+        showToast(res.usedFree ? '已使用免费次数刷新商店货架！' : `消耗 ${res.cost} 星辰刷新商店货架！`);
+      }
+      renderTopBar();
+      renderMarketView();
+      renderSharedDock();
+    });
+
+    mainView.querySelectorAll<HTMLElement>('[data-shop-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         sound.playClick();
-        const pid = btn.dataset.claimPack!;
-        engine.claimPack(pid, 3);
+        shopSubTab = btn.dataset.shopTab as ShopSubTab;
+        renderMarketView();
+      });
+    });
+
+    mainView.querySelectorAll<HTMLElement>('[data-shop-pfilter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sound.playClick();
+        shopPackFilter = btn.dataset.shopPfilter as ShopPackFilter;
+        renderMarketView();
+      });
+    });
+
+    mainView.querySelectorAll<HTMLElement>('[data-buy-offer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const res = engine.buyShopPackOffer(btn.dataset.buyOffer!);
+        if (!res.ok) {
+          sound.playClick();
+          showToast(res.error);
+          return;
+        }
+        sound.playClick();
+        if (res.shopLeveledUp) {
+          sound.playLevelUp();
+          showToast(`购入「${res.pack.name}」×${res.qty}，商店升至 Lv.${engine.getShopState().level}！`);
+        } else {
+          showToast(`消耗 ${res.cost} 星辰购入「${res.pack.name}」×${res.qty}`);
+        }
+        renderTopBar();
         renderMarketView();
         renderSharedDock();
-        showToast(`已领取「${engine.getPackById(pid)?.name ?? pid}」×3`);
+      });
+    });
+
+    mainView.querySelectorAll<HTMLElement>('[data-catalog-buy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.catalogBuy!;
+        const qty = Number(btn.dataset.qty) || 1;
+        const res = engine.buyCatalogPack(pid, qty);
+        if (!res.ok) {
+          sound.playClick();
+          showToast(res.error);
+          return;
+        }
+        sound.playClick();
+        if (res.shopLeveledUp) {
+          sound.playLevelUp();
+          showToast(`购入「${res.pack.name}」×${res.qty}，商店升至 Lv.${engine.getShopState().level}！`);
+        } else {
+          showToast(`消耗 ${res.cost} 星辰购入「${res.pack.name}」×${res.qty}`);
+        }
+        renderTopBar();
+        renderMarketView();
+        renderSharedDock();
+      });
+    });
+
+    mainView.querySelectorAll<HTMLElement>('[data-buy-card-offer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const res = engine.exchangeShopCardOffer(btn.dataset.buyCardOffer!);
+        if (!res.ok) {
+          sound.playClick();
+          showToast(res.error);
+          return;
+        }
+        sound.playReveal(res.card.rarity);
+        if (res.shopLeveledUp) {
+          sound.playLevelUp();
+          showToast(`成功兑换「${res.card.name}」（-${res.cost} 星辰）！商店升至 Lv.${engine.getShopState().level}！`);
+        } else {
+          showToast(`成功兑换「${res.card.name}」${res.isNew ? '（新收录！）' : ''}（-${res.cost} 星辰）`);
+        }
+        renderTopBar();
+        renderMarketView();
+        renderSharedDock();
+      });
+    });
+
+    mainView.querySelectorAll<HTMLElement>('[data-shop-preview]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sound.playClick();
+        const card = engine.getCardById(btn.dataset.shopPreview!);
+        if (card) {
+          openSingleCard(card, 0, engine.computeScore(card, 0), 'market');
+        }
       });
     });
 
@@ -1802,7 +2496,6 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       btn.addEventListener('click', () => {
         sound.playClick();
         const pid = btn.dataset.goOpen!;
-        if (engine.getPackCount(pid) <= 0) engine.claimPack(pid, 1);
         selectedPackId = pid;
         batchCount = 1;
         activeTab = 'home';
@@ -1810,6 +2503,41 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
         renderAll();
       });
     });
+
+    if (shopSubTab === 'cards') {
+      renderShopDirectGrid();
+      const searchEl = mainView.querySelector<HTMLInputElement>('#shopDirectSearch');
+      let searchDebounce = 0;
+      searchEl?.addEventListener('input', () => {
+        shopDirectSearch = searchEl.value;
+        shopDirectPage = 0;
+        window.clearTimeout(searchDebounce);
+        searchDebounce = window.setTimeout(() => renderShopDirectGrid(), 120);
+      });
+      mainView.querySelector<HTMLSelectElement>('#shopDirMod')?.addEventListener('change', (e) => {
+        shopDirectModule = (e.target as HTMLSelectElement).value;
+        shopDirectPage = 0;
+        renderShopDirectGrid();
+      });
+      mainView.querySelector<HTMLSelectElement>('#shopDirCat')?.addEventListener('change', (e) => {
+        shopDirectCategory = (e.target as HTMLSelectElement).value as CollectionFilter['category'];
+        shopDirectPage = 0;
+        renderShopDirectGrid();
+      });
+      mainView.querySelector<HTMLSelectElement>('#shopDirRar')?.addEventListener('change', (e) => {
+        const v = (e.target as HTMLSelectElement).value;
+        shopDirectRarity = v === 'all' ? 'all' : (Number(v) as RarityTier);
+        shopDirectPage = 0;
+        renderShopDirectGrid();
+      });
+      mainView.querySelector('#shopDirUnowned')?.addEventListener('click', () => {
+        sound.playClick();
+        shopDirectUnownedOnly = !shopDirectUnownedOnly;
+        shopDirectPage = 0;
+        mainView.querySelector('#shopDirUnowned')?.classList.toggle('on', shopDirectUnownedOnly);
+        renderShopDirectGrid();
+      });
+    }
   }
 
   function renderBinderCardsArea(): void {
@@ -2113,6 +2841,9 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
 
   function renderMain(): void {
     destroyPackStage();
+    if (activeTab !== 'market') {
+      stopShopTimer();
+    }
     const isWideBatch = activeTab === 'reveal' && !singleDetail && Boolean(revealBatch);
     root.classList.toggle('wide-reveal', isWideBatch);
     if (activeTab !== 'reveal') {
@@ -2137,7 +2868,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
     'pointerdown',
     (e) => {
       if (!e.isPrimary || e.button > 0 || modalRoot.innerHTML !== '') return;
-      if (e.target instanceof HTMLElement && e.target.closest('#soundButton')) return;
+      if (e.target instanceof HTMLElement && e.target.closest('#soundButton, #stardustPill')) return;
       if (activeTab === 'reveal' && singleCeremonyLive && skipSingleCeremony()) {
         skipClickUntil = performance.now() + 450;
         return;
@@ -2165,21 +2896,30 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
     'keydown',
     (e) => {
       if (e.repeat || modalRoot.innerHTML !== '') return;
-      if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape') {
-        if (activeTab === 'reveal' && singleCeremonyLive && skipSingleCeremony()) {
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape' || e.key === 'ArrowRight') {
+        if (activeTab === 'reveal' && singleCeremonyLive && e.key !== 'ArrowRight' && skipSingleCeremony()) {
           e.preventDefault();
           return;
         }
-        if (activeTab === 'reveal' && !singleDetail && activeBatchTapHandler?.(null)) {
+        if (activeTab === 'reveal' && !singleDetail && e.key !== 'ArrowRight' && activeBatchTapHandler?.(null)) {
           e.preventDefault();
           return;
         }
-        if (e.key === 'Escape' && activeTab === 'reveal' && singleDetail && returnTabAfterDetail === 'reveal' && revealBatch) {
+        if (
+          (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') &&
+          activeTab === 'reveal' &&
+          !singleCeremonyLive &&
+          revealDeck &&
+          returnTabAfterDetail === 'home' &&
+          revealDeck.index < revealDeck.items.length - 1
+        ) {
           e.preventDefault();
-          clearCeremony();
-          singleDetail = null;
-          mainView.scrollTop = 0;
-          renderAll();
+          mainView.querySelector<HTMLButtonElement>('#againButton')?.click();
+          return;
+        }
+        if (e.key === 'Escape' && activeTab === 'reveal' && singleDetail && returnTabAfterDetail === 'reveal' && (revealBatch || revealDeck)) {
+          e.preventDefault();
+          mainView.querySelector<HTMLButtonElement>('#resultBack')?.click();
         }
       }
     },

@@ -178,4 +178,101 @@ describe('OpenCard Naval Gacha Engine', () => {
     expect(Array.isArray(searchRes)).toBe(true);
     expect(elapsedMs).toBeLessThan(1500);
   });
+
+  it('runs shop levels, timed auto-refresh, manual refresh, duplicate stardust & designated pack/card exchange', () => {
+    const registry = createDefaultRegistry();
+    const save = createInitialSave();
+    const engine = createGachaEngine(registry, save, () => 0.31);
+
+    const t0 = 1_700_000_000_000;
+    const shop = engine.getShopState(t0);
+    expect(shop.level).toBe(1);
+    expect(shop.packOffers.length).toBeGreaterThan(0);
+    expect(shop.cardOffers.length).toBe(4);
+    expect(shop.nextRefreshAt).toBe(t0 + 30 * 60 * 1000);
+
+    // Claim per-cycle free supply once, reject duplicate claim in same cycle
+    const dustBefore = engine.getStardust();
+    const sup1 = engine.claimShopSupply(t0);
+    expect(sup1.ok).toBe(true);
+    expect(engine.getStardust()).toBeGreaterThan(dustBefore);
+    const sup2 = engine.claimShopSupply(t0);
+    expect(sup2.ok).toBe(false);
+
+    // Timed auto-refresh triggers once nextRefreshAt passes and resets supply & cycleId
+    const prevCycle = shop.cycleId;
+    const dueAt = shop.nextRefreshAt + 1;
+    expect(engine.refreshShopIfDue(t0 + 10_000)).toBe(false);
+    expect(engine.refreshShopIfDue(dueAt)).toBe(true);
+    expect(engine.getShopState(dueAt).cycleId).toBe(prevCycle + 1);
+    expect(engine.claimShopSupply(dueAt).ok).toBe(true);
+
+    // Manual refresh uses free slot first, then charges stardust
+    const rFree = engine.manualRefreshShop(dueAt + 5000);
+    expect(rFree.ok).toBe(true);
+    if (rFree.ok) expect(rFree.usedFree).toBe(true);
+    const rPaid = engine.manualRefreshShop(dueAt + 6000);
+    expect(rPaid.ok).toBe(true);
+    if (rPaid.ok) {
+      expect(rPaid.usedFree).toBe(false);
+      expect(rPaid.cost).toBeGreaterThan(0);
+    }
+
+    // Buy a rotating designated pack offer -> decrements stock, grants packs, raises shop exp
+    const firstOffer = engine.getShopState(dueAt + 6000).packOffers[0];
+    const buyOffer = engine.buyShopPackOffer(firstOffer.id, dueAt + 6000);
+    expect(buyOffer.ok).toBe(true);
+    expect(firstOffer.stock).toBe(firstOffer.maxStock - 1);
+
+    // Exchange a rotating featured single card -> adds card to collection & marks sold
+    const firstCardOffer = engine.getShopState(dueAt + 6000).cardOffers.find(
+      (c) => c.price <= engine.getStardust(),
+    );
+    expect(firstCardOffer).toBeDefined();
+    if (firstCardOffer) {
+      const ex = engine.exchangeShopCardOffer(firstCardOffer.id, dueAt + 6000);
+      expect(ex.ok).toBe(true);
+      expect(firstCardOffer.sold).toBe(true);
+      expect(engine.getSave().collection[firstCardOffer.cardId]).toBeDefined();
+    }
+
+    // Level-gate enforcement: UR direct exchange requires Shop Lv.5
+    const urCard = registry.getCards(false).find((c) => c.rarity === 4)!;
+    const lockedDirect = engine.exchangeDirectCard(urCard.id);
+    expect(lockedDirect.ok).toBe(false);
+
+    // Spending stardust levels shop up and unlocks higher shelves & UR direct exchange
+    engine.getSave().stardust = 5000;
+    const buyBig = engine.buyCatalogPack('hist:pack:all_eras', 10);
+    expect(buyBig.ok).toBe(true);
+    // Push shop exp to Lv.5+ via multiple purchases and verify UR direct exchange succeeds
+    for (let i = 0; i < 6; i++) {
+      engine.buyCatalogPack('hist:pack:all_eras', 10);
+    }
+    expect(engine.getShopState(dueAt + 7000).level).toBeGreaterThanOrEqual(5);
+    const urDirect = engine.exchangeDirectCard(urCard.id);
+    expect(urDirect.ok).toBe(true);
+    expect(engine.getSave().collection[urCard.id]).toBeDefined();
+
+    // Duplicate card pull refunds stardust
+    const preOpenDust = engine.getStardust();
+    engine.claimPack('hist:pack:all_eras', 2);
+    // Pre-populate all cards in pool as owned to guarantee duplicate refund
+    for (const c of registry.getCards(false).slice(0, 500)) {
+      engine.getSave().collection[c.id] = {
+        cardId: c.id,
+        bestScore: 100,
+        bestSnapshotIdx: 0,
+        count: 1,
+        firstObtainedAt: t0,
+        favorite: false,
+      };
+    }
+    const openRes = engine.openPack('hist:pack:all_eras', 1);
+    const dupItems = openRes.items.filter((i) => !i.isNew);
+    if (dupItems.length > 0) {
+      expect(openRes.stardustEarned).toBeGreaterThan(0);
+      expect(engine.getStardust()).toBeGreaterThan(preOpenDust);
+    }
+  });
 });

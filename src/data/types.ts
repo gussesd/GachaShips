@@ -232,6 +232,53 @@ export interface CollectionEntry {
   favorite: boolean;
 }
 
+export interface ShopPackOffer {
+  id: string;
+  packId: string;
+  price: number;
+  basePrice: number;
+  bundleQty: number;
+  stock: number;
+  maxStock: number;
+  tag?: string;
+}
+
+export interface ShopCardOffer {
+  id: string;
+  cardId: string;
+  rarity: RarityTier;
+  price: number;
+  basePrice: number;
+  sold: boolean;
+  tag?: string;
+}
+
+export interface ShopLevelConfig {
+  level: number;
+  expRequired: number;
+  discountPct: number; // e.g. 0, 5, 10, 25 -> multiplier (100 - discountPct) / 100
+  refreshMinutes: number;
+  featuredCardSlots: number;
+  maxFeaturedRarity: RarityTier;
+  maxDirectExchangeRarity: RarityTier;
+  freeRefreshesPerCycle: number;
+  stockBonus: number;
+  supplyStardust: number;
+  unlockSummary: string;
+}
+
+export interface ShopStateV1 {
+  exp: number;
+  level: number;
+  cycleId: number;
+  nextRefreshAt: number;
+  freeRefreshesLeft: number;
+  paidRefreshesUsed: number;
+  supplyClaimedCycle: number;
+  packOffers: ShopPackOffer[];
+  cardOffers: ShopCardOffer[];
+}
+
 export interface SaveDataV1 {
   schemaVersion: 1;
   updatedAt: number;
@@ -251,6 +298,8 @@ export interface SaveDataV1 {
     streakDays: number;
     lastOpenDate: string;
   };
+  stardust?: number;
+  shop?: ShopStateV1;
   pity: {
     sinceSR: number;
     sinceSSR: number;
@@ -268,6 +317,7 @@ export interface DrawResultItem {
   score: number;
   isNew: boolean;
   triggeredPity: 'none' | 'SR' | 'SSR' | 'UR';
+  stardustRefund?: number;
 }
 
 export interface CollectionFilter {
