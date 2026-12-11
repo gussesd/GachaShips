@@ -193,57 +193,68 @@ export function rollShopOffers(
     shop.opensInCycle = 0;
     shop.freeRefreshesLeft = cfg.freeRefreshesPerCycle;
     shop.paidRefreshesUsed = 0;
+  } else {
+    // Manual refresh also resets this round's free-claim offers and open-progress counter
+    shop.opensInCycle = 0;
   }
 
   const unlockedPacks = availablePacks.filter((p) => getPackShopPricing(p, shop.level).unlocked);
   const packPool = unlockedPacks.length > 0 ? unlockedPacks : [...availablePacks];
 
-  // 0) Build 3 slow, paced, conditional Free Offers every 5 minutes (only in Shop)
-  if (isTimedCycleReset || !Array.isArray(shop.freeOffers) || shop.freeOffers.length === 0) {
-    const corePack =
-      availablePacks.find((p) => p.id === 'hist:pack:all_eras') ?? packPool[0];
-    const themeCandidates = packPool.filter((p) => p.id !== corePack?.id);
-    const themePack =
-      themeCandidates.length > 0
-        ? themeCandidates[Math.min(themeCandidates.length - 1, Math.floor(rng() * themeCandidates.length))]
-        : corePack;
+  // 0) Build 3 conditional Free Offers on BOTH timed 5-min refresh and manual refresh (only in Shop)
+  const prevThemePackId = (shop.freeOffers ?? []).find(
+    (o) => o.kind === 'pack' && (o.requiredOpens ?? 0) === 1,
+  )?.packId;
+  const rollTag = `${shop.cycleId}_${now.toString(36)}_${shop.paidRefreshesUsed}_${shop.freeRefreshesLeft}`;
+  const corePack =
+    availablePacks.find((p) => p.id === 'hist:pack:all_eras') ?? packPool[0];
+  const allThemeCandidates = packPool.filter((p) => p.id !== corePack?.id);
+  const distinctThemeCandidates =
+    !isTimedCycleReset && prevThemePackId && allThemeCandidates.length > 1
+      ? allThemeCandidates.filter((p) => p.id !== prevThemePackId)
+      : allThemeCandidates;
+  const themeCandidates =
+    distinctThemeCandidates.length > 0 ? distinctThemeCandidates : allThemeCandidates;
+  const themePack =
+    themeCandidates.length > 0
+      ? themeCandidates[Math.min(themeCandidates.length - 1, Math.floor(rng() * themeCandidates.length))]
+      : corePack;
 
-    const freeOffers: ShopFreeOffer[] = [];
-    if (corePack) {
-      freeOffers.push({
-        id: `free_core_${shop.cycleId}`,
-        kind: 'pack',
-        title: corePack.name,
-        subtitle: '每5分钟限领 1 包',
-        packId: corePack.id,
-        qty: 1,
-        requiredOpens: 0,
-        claimed: false,
-      });
-    }
-    if (themePack) {
-      freeOffers.push({
-        id: `free_theme_${shop.cycleId}`,
-        kind: 'pack',
-        title: themePack.name,
-        subtitle: `${shelfTagLabel(themePack.shelf)} · 需本轮开包 1 次`,
-        packId: themePack.id,
-        qty: 1,
-        requiredOpens: 1,
-        claimed: false,
-      });
-    }
+  const freeOffers: ShopFreeOffer[] = [];
+  if (corePack) {
     freeOffers.push({
-      id: `free_dust_${shop.cycleId}`,
-      kind: 'stardust',
-      title: '活跃星辰津贴',
-      subtitle: '需本轮开包 2 次解锁',
-      qty: cfg.supplyStardust,
-      requiredOpens: 2,
+      id: `free_core_${rollTag}`,
+      kind: 'pack',
+      title: corePack.name,
+      subtitle: '本轮限领 1 包',
+      packId: corePack.id,
+      qty: 1,
+      requiredOpens: 0,
       claimed: false,
     });
-    shop.freeOffers = freeOffers;
   }
+  if (themePack) {
+    freeOffers.push({
+      id: `free_theme_${rollTag}`,
+      kind: 'pack',
+      title: themePack.name,
+      subtitle: `${shelfTagLabel(themePack.shelf)} · 需本轮开包 1 次`,
+      packId: themePack.id,
+      qty: 1,
+      requiredOpens: 1,
+      claimed: false,
+    });
+  }
+  freeOffers.push({
+    id: `free_dust_${rollTag}`,
+    kind: 'stardust',
+    title: '活跃星辰津贴',
+    subtitle: '需本轮开包 2 次解锁',
+    qty: cfg.supplyStardust,
+    requiredOpens: 2,
+    claimed: false,
+  });
+  shop.freeOffers = freeOffers;
 
   // 1) Roll 6 rotating designated-type pack offers across unlocked shelves
 

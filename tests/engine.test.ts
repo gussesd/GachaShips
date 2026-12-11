@@ -205,6 +205,15 @@ describe('OpenCard Naval Gacha Engine', () => {
     engine.openPack(freeCoreOffer.packId!, 1);
     expect(engine.claimShopFreeOffer(freeThemeOffer.id, t0).ok).toBe(true);
 
+    // Slot-3 stardust allowance grants +100 stardust once >=2 packs opened in cycle
+    const freeDustOffer = shop.freeOffers!.find((o) => o.kind === 'stardust')!;
+    expect(freeDustOffer.qty).toBe(100);
+    expect(engine.claimShopFreeOffer(freeDustOffer.id, t0).ok).toBe(false);
+    engine.openPack(freeThemeOffer.packId!, 1);
+    const dustPreAllowance = engine.getStardust();
+    expect(engine.claimShopFreeOffer(freeDustOffer.id, t0).ok).toBe(true);
+    expect(engine.getStardust()).toBe(dustPreAllowance + 100);
+
     // Test openAllPendingChests claims all accumulated chests in one click
     engine.getSave().player.pendingChests = 4;
     const totalPacksPreChest = engine.getTotalPackCount();
@@ -212,14 +221,6 @@ describe('OpenCard Naval Gacha Engine', () => {
     expect(engine.getSave().player.pendingChests).toBe(0);
     expect(wonChests.reduce((sum, w) => sum + w.qty, 0)).toBe(4);
     expect(engine.getTotalPackCount()).toBe(totalPacksPreChest + 4);
-
-    // Claim per-cycle free supply once, reject duplicate claim in same cycle
-    const dustBefore = engine.getStardust();
-    const sup1 = engine.claimShopSupply(t0);
-    expect(sup1.ok).toBe(true);
-    expect(engine.getStardust()).toBeGreaterThan(dustBefore);
-    const sup2 = engine.claimShopSupply(t0);
-    expect(sup2.ok).toBe(false);
 
     // Timed auto-refresh triggers once nextRefreshAt passes and restocks free offers & resets cycleId
     const prevCycle = shop.cycleId;
@@ -229,11 +230,25 @@ describe('OpenCard Naval Gacha Engine', () => {
     expect(engine.getShopState(dueAt).cycleId).toBe(prevCycle + 1);
     expect(engine.hasUnclaimedFreeOffers(dueAt)).toBe(true);
     expect(engine.claimShopSupply(dueAt).ok).toBe(true);
+    expect(engine.claimShopSupply(dueAt).ok).toBe(false);
 
-    // Manual refresh uses free slot first, then charges stardust
+    // Manual refresh uses free slot first, ALSO resets freeOffers & opensInCycle, then paid refresh charges stardust
+    const preManualCore = engine.getShopState(dueAt + 1000).freeOffers!.find(
+      (o) => o.kind === 'pack' && (o.requiredOpens ?? 0) === 0,
+    )!;
+    expect(engine.claimShopFreeOffer(preManualCore.id, dueAt + 1000).ok).toBe(true);
     const rFree = engine.manualRefreshShop(dueAt + 5000);
     expect(rFree.ok).toBe(true);
     if (rFree.ok) expect(rFree.usedFree).toBe(true);
+    const afterManualShop = engine.getShopState(dueAt + 5000);
+    expect(afterManualShop.opensInCycle).toBe(0);
+    expect(afterManualShop.freeOffers!.every((o) => !o.claimed)).toBe(true);
+    const postManualCore = afterManualShop.freeOffers!.find(
+      (o) => o.kind === 'pack' && (o.requiredOpens ?? 0) === 0,
+    )!;
+    expect(postManualCore.id).not.toBe(preManualCore.id);
+    expect(engine.claimShopFreeOffer(postManualCore.id, dueAt + 5500).ok).toBe(true);
+
     const rPaid = engine.manualRefreshShop(dueAt + 6000);
     expect(rPaid.ok).toBe(true);
     if (rPaid.ok) {

@@ -389,6 +389,13 @@ export class GachaEngine {
     if (!this.save.shop) {
       this.save.shop = createInitialShopState(now, this.save.player.totalPacks * PACK_OPEN_SHOP_EXP);
     }
+    // Keep any unclaimed stardust allowance synced with current level config (e.g. upgraded to +100)
+    const cfg = getShopLevelConfig(this.save.shop.level);
+    for (const offer of this.save.shop.freeOffers ?? []) {
+      if (offer.kind === 'stardust' && !offer.claimed && offer.qty !== cfg.supplyStardust) {
+        offer.qty = cfg.supplyStardust;
+      }
+    }
     return this.save.shop;
   }
 

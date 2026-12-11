@@ -266,8 +266,8 @@ export const SHOP_LEVELS: readonly ShopLevelConfig[] = [
     maxDirectExchangeRarity: 2,
     freeRefreshesPerCycle: 1,
     stockBonus: 0,
-    supplyStardust: 25,
-    unlockSummary: '每 5 分钟刷新免费福利（条件阶梯领取），开放综合/时代/品类包及 N~SR 兑换',
+    supplyStardust: 100,
+    unlockSummary: '每 5 分钟及手动刷新同步重置免费福利（含 +100 星辰补贴），开放综合/时代/品类包及 N~SR 兑换',
   },
   {
     level: 2,
@@ -279,7 +279,7 @@ export const SHOP_LEVELS: readonly ShopLevelConfig[] = [
     maxDirectExchangeRarity: 2,
     freeRefreshesPerCycle: 1,
     stockBonus: 0,
-    supplyStardust: 28,
+    supplyStardust: 100,
     unlockSummary: '解锁全部各国海军阵营指定包（免费主题包可刷出阵营包），精选扩至 5 槽',
   },
   {
@@ -292,7 +292,7 @@ export const SHOP_LEVELS: readonly ShopLevelConfig[] = [
     maxDirectExchangeRarity: 3,
     freeRefreshesPerCycle: 1,
     stockBonus: 1,
-    supplyStardust: 32,
+    supplyStardust: 100,
     unlockSummary: '解锁神话传奇/航海影史指定包、SSR 单卡兑换与全店 95 折',
   },
   {
@@ -305,7 +305,7 @@ export const SHOP_LEVELS: readonly ShopLevelConfig[] = [
     maxDirectExchangeRarity: 3,
     freeRefreshesPerCycle: 1,
     stockBonus: 1,
-    supplyStardust: 36,
+    supplyStardust: 100,
     unlockSummary: '解锁全部游戏专题模块指定包（WoWS/碧蓝/舰C/舰R）与 92 折',
   },
   {
@@ -318,7 +318,7 @@ export const SHOP_LEVELS: readonly ShopLevelConfig[] = [
     maxDirectExchangeRarity: 4,
     freeRefreshesPerCycle: 2,
     stockBonus: 1,
-    supplyStardust: 40,
+    supplyStardust: 100,
     unlockSummary: '解锁 UR 至臻指定卡定向直兑、每轮免费刷新增至 2 次与 9 折',
   },
   {
@@ -331,7 +331,7 @@ export const SHOP_LEVELS: readonly ShopLevelConfig[] = [
     maxDirectExchangeRarity: 4,
     freeRefreshesPerCycle: 2,
     stockBonus: 2,
-    supplyStardust: 44,
+    supplyStardust: 100,
     unlockSummary: '限时精选单卡开放 UR 限时现身、全店 88 折与限购库存 +2',
   },
   {
@@ -344,8 +344,8 @@ export const SHOP_LEVELS: readonly ShopLevelConfig[] = [
     maxDirectExchangeRarity: 4,
     freeRefreshesPerCycle: 2,
     stockBonus: 2,
-    supplyStardust: 48,
-    unlockSummary: '全店 85 折、高稀有精选单卡概率提升与星辰津贴微增',
+    supplyStardust: 100,
+    unlockSummary: '全店 85 折、高稀有精选单卡概率提升与限购库存 +2',
   },
   {
     level: 8,
@@ -357,7 +357,7 @@ export const SHOP_LEVELS: readonly ShopLevelConfig[] = [
     maxDirectExchangeRarity: 4,
     freeRefreshesPerCycle: 2,
     stockBonus: 3,
-    supplyStardust: 52,
+    supplyStardust: 100,
     unlockSummary: '精选单卡扩至 10 槽、全店 82 折与每轮限购 +3',
   },
   {
@@ -370,7 +370,7 @@ export const SHOP_LEVELS: readonly ShopLevelConfig[] = [
     maxDirectExchangeRarity: 4,
     freeRefreshesPerCycle: 3,
     stockBonus: 3,
-    supplyStardust: 56,
+    supplyStardust: 100,
     unlockSummary: '每轮免费刷新增至 3 次与全店 78 折',
   },
   {
@@ -383,7 +383,7 @@ export const SHOP_LEVELS: readonly ShopLevelConfig[] = [
     maxDirectExchangeRarity: 4,
     freeRefreshesPerCycle: 3,
     stockBonus: 4,
-    supplyStardust: 60,
-    unlockSummary: '满级皇家港务商店：75 折、每 5 分钟必出未收录 SSR/UR 与最高津贴',
+    supplyStardust: 100,
+    unlockSummary: '满级皇家港务商店：75 折、每轮必出未收录 SSR/UR 与每轮 3 次免费刷新',
   },
 ];

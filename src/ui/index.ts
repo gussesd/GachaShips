@@ -2185,7 +2185,7 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
 
       bodyHtml = `
         <div class="market-group market-group-free">
-          本轮免费领取<span>每 5 分钟刷新 · 本轮已开 ${opensInCycle} 包</span>
+          本轮免费领取<span>每 5 分钟或点击刷新重置 · 本轮已开 ${opensInCycle} 包</span>
           ${eligibleFreeCount > 1 ? `<button type="button" class="free-all-btn" id="claimAllFreeBtn">一键领取(${eligibleFreeCount})</button>` : ''}
         </div>
         <div class="market-row">${freeOffersHtml}</div>
@@ -2444,9 +2444,9 @@ export function mountAppUI(root: HTMLElement, engine: GachaEngine): AppUIHandle 
       sound.playFlip();
       if (res.shopLeveledUp) {
         sound.playLevelUp();
-        showToast(`货架已刷新！商店升至 Lv.${engine.getShopState().level}！`);
+        showToast(`全店与免费领取已刷新！商店升至 Lv.${engine.getShopState().level}！`);
       } else {
-        showToast(res.usedFree ? '已使用免费次数刷新商店货架！' : `消耗 ${res.cost} 星辰刷新商店货架！`);
+        showToast(res.usedFree ? '已免费刷新全店货架与本轮免费领取！' : `消耗 ${res.cost} 星辰刷新全店货架与本轮免费领取！`);
       }
       renderTopBar();
       renderMarketView();
